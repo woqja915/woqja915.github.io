@@ -878,14 +878,14 @@ NY.panel.init('jump',{
     {id:'aim',name:'긴 조준선',icon:'🎯',kind:'perm',price:300,desc:'조준할 때 날아갈 길 점선이 2.5배 길게 보여요'}
   ],
   ach:[
-    {id:'first',title:'냥슝 새내기',desc:'레벨 하나를 처음 깨요',coins:20,ok:P=>jget(P).clear>=1},
-    {id:'lv4',title:'거실 냥슝대장',desc:'레벨 4개를 깨요',coins:40,ok:P=>jget(P).clear>=4},
-    {id:'all',title:'생선 되찾은 냥슝',desc:'8레벨을 모두 깨요',coins:100,ok:P=>jget(P).clear>=8},
-    {id:'st12',title:'별 줍는 냥슝',desc:'생선 별을 12개 모아요',coins:50,ok:P=>jget(P).stars>=12},
-    {id:'st24',title:'와르르 별빛냥',desc:'생선 별 24개를 모두 모아요',coins:150,ok:P=>jget(P).stars>=24},
-    {id:'solo',title:'한 방 냥슝',desc:'고양이 한 마리로 레벨을 3번 깨요',coins:60,ok:P=>jget(P).solo>=3},
-    {id:'score',title:'찍찍단 천적냥',desc:'레벨별 최고 점수 합계 50,000점을 넘겨요',coins:80,ok:P=>jget(P).best>=50000},
-    {id:'plays',title:'와르르 단골냥',desc:'고양이 대포를 30판 해요',coins:40,ok:P=>jget(P).plays>=30}
+    {id:'first',title:'대포 입문',desc:'레벨 하나를 처음 깨요',coins:20,ok:P=>jget(P).clear>=1},
+    {id:'lv4',title:'거실 정복자',desc:'레벨 4개를 깨요',coins:40,ok:P=>jget(P).clear>=4},
+    {id:'all',title:'생선 탈환',desc:'8레벨을 모두 깨요',coins:100,ok:P=>jget(P).clear>=8},
+    {id:'st12',title:'별 수집가',desc:'생선 별을 12개 모아요',coins:50,ok:P=>jget(P).stars>=12},
+    {id:'st24',title:'완벽주의자',desc:'생선 별 24개를 모두 모아요',coins:150,ok:P=>jget(P).stars>=24},
+    {id:'solo',title:'한 발의 명수',desc:'고양이 한 마리로 레벨을 3번 깨요',coins:60,ok:P=>jget(P).solo>=3},
+    {id:'score',title:'쥐잡이 명사수',desc:'레벨별 최고 점수 합계 50,000점을 넘겨요',coins:80,ok:P=>jget(P).best>=50000},
+    {id:'plays',title:'대포 단골',desc:'고양이 대포를 30판 해요',coins:40,ok:P=>jget(P).plays>=30}
   ],
   rec:P=>{const r=jget(P);return[['깬 레벨',r.clear+' / 8'],['생선 별',r.stars+' / 24'],['최고 점수 합계',r.best.toLocaleString()+'점'],['한 판 수',r.plays.toLocaleString()+'판'],['깬 판 수',r.wins.toLocaleString()+'판'],['한 마리로 깬 판',r.solo.toLocaleString()+'판'],['한 마리 더 쓴 횟수',r.extra.toLocaleString()+'번']]}
 });

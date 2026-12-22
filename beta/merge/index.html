@@ -317,13 +317,13 @@ NY.panel.init('merge',{
     {id:'guide',name:'떨어질 자리 안내선',desc:'고양이가 떨어져 닿을 자리를 미리 흐릿하게 보여 줘요. 한 번 사면 계속 써요',price:250,icon:'🎯',kind:'perm'}
   ],
   ach:[
-    {id:'p1',title:'새내기 뚱냥 집사',desc:'고양이 키우기를 한 판 해 봐요',ok:P=>(P.mergePlays|0)>=1,coins:20},
-    {id:'s1000',title:'말랑 뚱냥',desc:'한 판에 1,000점을 넘겨요',ok:P=>(P.mergeBest|0)>=1000,coins:30},
-    {id:'t5',title:'턱시도 뚱냥 집사',desc:'턱시도냥을 만들어요',ok:P=>(P.mergeTop|0)>=5,coins:40},
-    {id:'p20',title:'성실한 뚱냥 집사',desc:'고양이 키우기를 20판 해요',ok:P=>(P.mergePlays|0)>=20,coins:60},
-    {id:'s3000',title:'포동포동 뚱냥',desc:'한 판에 3,000점을 넘겨요',ok:P=>(P.mergeBest|0)>=3000,coins:80},
-    {id:'t9',title:'통통 뚱냥 박사',desc:'통통냥을 만들어요',ok:P=>(P.mergeTop|0)>=9,coins:100},
-    {id:'king',title:'뚱냥왕의 친구',desc:'뚱냥왕을 만들어요',ok:P=>(P.mergeTop|0)>=10,coins:150}
+    {id:'p1',title:'키우기 입문',desc:'고양이 키우기를 한 판 해 봐요',ok:P=>(P.mergePlays|0)>=1,coins:20},
+    {id:'s1000',title:'천점 돌파',desc:'한 판에 1,000점을 넘겨요',ok:P=>(P.mergeBest|0)>=1000,coins:30},
+    {id:'t5',title:'턱시도 육성가',desc:'턱시도냥을 만들어요',ok:P=>(P.mergeTop|0)>=5,coins:40},
+    {id:'p20',title:'꾸준한 집사',desc:'고양이 키우기를 20판 해요',ok:P=>(P.mergePlays|0)>=20,coins:60},
+    {id:'s3000',title:'3천점 돌파',desc:'한 판에 3,000점을 넘겨요',ok:P=>(P.mergeBest|0)>=3000,coins:80},
+    {id:'t9',title:'노련한 육성가',desc:'통통냥을 만들어요',ok:P=>(P.mergeTop|0)>=9,coins:100},
+    {id:'king',title:'전설의 집사',desc:'뚱냥왕을 만들어요',ok:P=>(P.mergeTop|0)>=10,coins:150}
   ],
   rec:P=>[['최고 점수',(P.mergeBest|0).toLocaleString()+'점'],['한 판 수',(P.mergePlays|0).toLocaleString()+'판'],['쌓은 점수',(P.mergeSum|0).toLocaleString()+'점'],
     ['가장 크게 키운 고양이',P.mergePlays?catName(P.mergeTop):'아직 없어요'],['뚱냥왕 만든 횟수',(P.mergeKings|0).toLocaleString()+'번']]

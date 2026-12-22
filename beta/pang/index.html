@@ -380,13 +380,13 @@ const PANG_SHOP=[
  {id:'hint',name:'반짝 힌트',desc:'힌트가 3.5초 대신 1.5초 만에 반짝여요 (영구)',price:250,icon:'✨',kind:'perm'}
 ];
 const PANG_ACH=[
- {id:'p1',title:'퐁퐁 새내기',desc:'고양이 맞추기을 한 판 끝까지 해요',ok:P=>(P.pangPlays|0)>=1,coins:20},
- {id:'p2',title:'퐁퐁 콤보냥',desc:'한 판에서 4콤보를 만들어요',ok:P=>(P.pangCombo|0)>=4,coins:30},
- {id:'p3',title:'퐁퐁 반짝냥',desc:'한 판에서 2,000점을 넘겨요',ok:P=>(P.pangBest|0)>=2000,coins:40},
- {id:'p4',title:'퐁퐁 단골손님',desc:'고양이 맞추기을 20판 해요',ok:P=>(P.pangPlays|0)>=20,coins:60},
- {id:'p5',title:'퐁퐁 폭탄냥',desc:'특수 블록을 모두 50번 터뜨려요',ok:P=>(P.pangSp|0)>=50,coins:80},
- {id:'p6',title:'퐁퐁 콤보왕',desc:'한 판에서 7콤보를 만들어요',ok:P=>(P.pangCombo|0)>=7,coins:100},
- {id:'p7',title:'퐁퐁 전설냥',desc:'한 판에서 4,500점을 넘겨요',ok:P=>(P.pangBest|0)>=4500,coins:150}
+ {id:'p1',title:'맞추기 입문',desc:'고양이 맞추기를 한 판 끝까지 해요',ok:P=>(P.pangPlays|0)>=1,coins:20},
+ {id:'p2',title:'콤보 메이커',desc:'한 판에서 4콤보를 만들어요',ok:P=>(P.pangCombo|0)>=4,coins:30},
+ {id:'p3',title:'2천점 돌파',desc:'한 판에서 2,000점을 넘겨요',ok:P=>(P.pangBest|0)>=2000,coins:40},
+ {id:'p4',title:'맞추기 단골',desc:'고양이 맞추기를 20판 해요',ok:P=>(P.pangPlays|0)>=20,coins:60},
+ {id:'p5',title:'폭발 전문가',desc:'특수 블록을 모두 50번 터뜨려요',ok:P=>(P.pangSp|0)>=50,coins:80},
+ {id:'p6',title:'콤보 마스터',desc:'한 판에서 7콤보를 만들어요',ok:P=>(P.pangCombo|0)>=7,coins:100},
+ {id:'p7',title:'맞추기 명인',desc:'한 판에서 4,500점을 넘겨요',ok:P=>(P.pangBest|0)>=4500,coins:150}
 ];
 const num=v=>(v|0).toLocaleString();
 NY.panel.init('pang',{shop:PANG_SHOP,ach:PANG_ACH,rec:P=>{const n=P.pangPlays|0;return[

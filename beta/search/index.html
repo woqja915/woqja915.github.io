@@ -3194,9 +3194,10 @@ async function renderRank(){
   });
   if(live)rnote(RGK&&list.length?RG_NOTE[RGK]+' · 랭킹을 열 때 내 기록이 올라가요':list.length?(canWrite?'':'이 링크로 들어온 사람은 랭킹을 보기만 할 수 있어요. 내 기록은 이 기기에만 저장돼요.'):`아직 ${typeof rtab==='number'?rtab+'×'+rtab+' ':''}기록이 없어요. 첫 번째가 되어보세요!`);
 }
+const OLDT={"퐁퐁 새내기": "맞추기 입문", "퐁퐁 콤보냥": "콤보 메이커", "퐁퐁 반짝냥": "2천점 돌파", "퐁퐁 단골손님": "맞추기 단골", "퐁퐁 폭탄냥": "폭발 전문가", "퐁퐁 콤보왕": "콤보 마스터", "퐁퐁 전설냥": "맞추기 명인", "새내기 뚱냥 집사": "키우기 입문", "말랑 뚱냥": "천점 돌파", "턱시도 뚱냥 집사": "턱시도 육성가", "성실한 뚱냥 집사": "꾸준한 집사", "포동포동 뚱냥": "3천점 돌파", "통통 뚱냥 박사": "노련한 육성가", "뚱냥왕의 친구": "전설의 집사", "냥슝 새내기": "대포 입문", "거실 냥슝대장": "거실 정복자", "생선 되찾은 냥슝": "생선 탈환", "별 줍는 냥슝": "별 수집가", "와르르 별빛냥": "완벽주의자", "한 방 냥슝": "한 발의 명수", "찍찍단 천적냥": "쥐잡이 명사수", "와르르 단골냥": "대포 단골", "첫 질주": "첫 100m", "골목 질주냥": "골목 러너", "바람 가르는 질주": "바람의 러너", "질주의 전설": "1km 러너", "생선 질주 수집가": "생선 수집가", "동네 한 바퀴 질주": "동네 한 바퀴", "쉬지 않는 질주냥": "장거리 러너", "매일매일 질주": "꾸준한 러너", "방 꾸미기 새내기": "첫 인테리어", "방 물건 수집가": "소품 수집가", "포근포근 방 장인": "인테리어 장인", "꿈의 방 건축냥": "드림 하우스", "방 손님 맞이꾼": "손님맞이", "손님 북적 방": "만석의 방", "방 밥당번": "성실한 밥당번"};
 function myDoc(){const best={};SIZES.forEach(s=>{if(okT(P.best[s]))best[s]=P.best[s]});
   let top=-1;STAGES.forEach(st=>{if(!st.master&&starsOf(st.i)>0)top=st.i});
-  return{nick:(P.nick||'').slice(0,12),title:P.eq.title&&TT_BY[P.eq.title]?TT_BY[P.eq.title].name:(typeof P.gtitle==='string'?P.gtitle.slice(0,30):''),best,solved:P.solved|0,perfect:P.perfect|0,
+  return{nick:(P.nick||'').slice(0,12),title:P.eq.title&&TT_BY[P.eq.title]?TT_BY[P.eq.title].name:(typeof P.gtitle==='string'?(OLDT[P.gtitle]||P.gtitle).slice(0,30):''),best,solved:P.solved|0,perfect:P.perfect|0,
     stg:clearedCount(),stgl:top>=0?stgLabel(stgOf(top)):'',stars:totalStars(),tier:myTier(),gold:P.gold|0,...(HUB&&!noG?{g:(g=>{if(noRun)delete g.run;return g})(gameBest())}:{}),lv:(migrateXP(),lvOf(P.xp)),nc:P.eq.name&&P.eq.name!=='base'?P.eq.name:'',at:Date.now()}}
 let noLv=false,noG=false,noRun=false;
 function pushScore(){
@@ -3998,6 +3999,7 @@ $('adsend').onclick=async()=>{
 const NOTES=[
   {v:'2026-12-24b',t:'✏️ 게임 이름이 바뀌었어요',items:[
     '냥이 퐁퐁 → <b>고양이 맞추기</b>, 뚱냥 만들기 → <b>고양이 키우기</b>, 냥슝 와르르 → <b>고양이 대포</b>, 냥냥 질주 → <b>골목 달리기</b>, 냥이네 방 → <b>고양이 방</b>',
+    '게임 칭호 이름도 더 깔끔하게 바꿨어요. 이미 받은 칭호와 대표 칭호는 새 이름으로 그대로 이어져요.',
     '이름만 바뀌었고 기록·레벨·아이템은 그대로예요.']},
   {v:'2026-12-24',t:'🐾 캣타워 메뉴 · 게임마다 상점과 칭호',items:[
     '📅 출석 체크, 🏆 종합 랭킹, 🎁 선물함, ⚙️ 옵션(이름·쿠폰·구글 연결)이 캣타워 첫 화면으로 옮겨 왔어요.',

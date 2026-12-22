@@ -698,14 +698,14 @@ cv.addEventListener('pointerdown',e=>{
 const rOf=P=>{const r=norm(P.room);r.best=Math.max(r.best|0,cozyOf(r));return r};
 const nGuest=r=>Object.keys(r.guests).length;
 const ACH=[
- {id:'r_first',title:'방 꾸미기 새내기',desc:'방 물건을 처음으로 하나 사요',ok:P=>rOf(P).own.length>=3,coins:20},
- {id:'r_own10',title:'방 물건 수집가',desc:'방 물건을 10개 모아요',ok:P=>rOf(P).own.length>=10,coins:50},
+ {id:'r_first',title:'첫 인테리어',desc:'방 물건을 처음으로 하나 사요',ok:P=>rOf(P).own.length>=3,coins:20},
+ {id:'r_own10',title:'소품 수집가',desc:'방 물건을 10개 모아요',ok:P=>rOf(P).own.length>=10,coins:50},
  {id:'r_cozy100',title:'아늑한 방 주인',desc:'방의 아늑함을 100까지 올려요',ok:P=>rOf(P).best>=100,coins:30},
- {id:'r_cozy200',title:'포근포근 방 장인',desc:'방의 아늑함을 200까지 올려요',ok:P=>rOf(P).best>=200,coins:70},
- {id:'r_cozy300',title:'꿈의 방 건축냥',desc:'방의 아늑함을 300까지 올려요',ok:P=>rOf(P).best>=300,coins:120},
- {id:'r_guest3',title:'방 손님 맞이꾼',desc:'손님 고양이 3마리를 방에 맞이해요',ok:P=>nGuest(rOf(P))>=3,coins:50},
- {id:'r_guest6',title:'손님 북적 방',desc:'손님 고양이 6마리를 모두 맞이해요',ok:P=>nGuest(rOf(P))>=GUESTS.length,coins:150},
- {id:'r_feed7',title:'방 밥당번',desc:'냥이에게 밥을 7일 줘요',ok:P=>rOf(P).fedN>=7,coins:60}
+ {id:'r_cozy200',title:'인테리어 장인',desc:'방의 아늑함을 200까지 올려요',ok:P=>rOf(P).best>=200,coins:70},
+ {id:'r_cozy300',title:'드림 하우스',desc:'방의 아늑함을 300까지 올려요',ok:P=>rOf(P).best>=300,coins:120},
+ {id:'r_guest3',title:'손님맞이',desc:'손님 고양이 3마리를 방에 맞이해요',ok:P=>nGuest(rOf(P))>=3,coins:50},
+ {id:'r_guest6',title:'만석의 방',desc:'손님 고양이 6마리를 모두 맞이해요',ok:P=>nGuest(rOf(P))>=GUESTS.length,coins:150},
+ {id:'r_feed7',title:'성실한 밥당번',desc:'냥이에게 밥을 7일 줘요',ok:P=>rOf(P).fedN>=7,coins:60}
 ];
 const REC=P=>{const r=rOf(P),placed=SK.filter(k=>r.slots[k]&&r.slots[k]!==DEF_SLOTS[k]).length;
   return [['지금 아늑함',cozyOf(r)],['최고 아늑함',r.best],['가진 물건',`${r.own.length} / ${ITEMS.length}개`],['방에 놓은 물건',placed+'개'],

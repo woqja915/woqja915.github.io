@@ -609,14 +609,14 @@ const SHOP=[
   {id:'boost',name:'출발 로켓',desc:'판마다 처음 100m를 두 배 빠르게, 부딪쳐도 괜찮게 달려요 (시작 창에서 켜고 끌 수 있어요)',price:300,icon:'🚀',kind:'perm'}
 ];
 const ACH=[
-  {id:'d100',title:'첫 질주',desc:'한 판에 100m 달리기',ok:P=>(P.runBest|0)>=100,coins:20},
-  {id:'d300',title:'골목 질주냥',desc:'한 판에 300m 달리기',ok:P=>(P.runBest|0)>=300,coins:40},
-  {id:'d600',title:'바람 가르는 질주',desc:'한 판에 600m 달리기',ok:P=>(P.runBest|0)>=600,coins:80},
-  {id:'d1000',title:'질주의 전설',desc:'한 판에 1000m 달리기',ok:P=>(P.runBest|0)>=1000,coins:150},
-  {id:'c50',title:'생선 질주 수집가',desc:'한 판에 생선 코인 50개 줍기',ok:P=>(P.runCoinMax|0)>=50,coins:60},
-  {id:'t5k',title:'동네 한 바퀴 질주',desc:'모두 합쳐 5,000m 달리기',ok:P=>(P.runTotal|0)>=5000,coins:60},
-  {id:'t20k',title:'쉬지 않는 질주냥',desc:'모두 합쳐 20,000m 달리기',ok:P=>(P.runTotal|0)>=20000,coins:120},
-  {id:'p30',title:'매일매일 질주',desc:'골목 달리기 30판 달리기',ok:P=>(P.runPlays|0)>=30,coins:50}
+  {id:'d100',title:'첫 100m',desc:'한 판에 100m 달리기',ok:P=>(P.runBest|0)>=100,coins:20},
+  {id:'d300',title:'골목 러너',desc:'한 판에 300m 달리기',ok:P=>(P.runBest|0)>=300,coins:40},
+  {id:'d600',title:'바람의 러너',desc:'한 판에 600m 달리기',ok:P=>(P.runBest|0)>=600,coins:80},
+  {id:'d1000',title:'1km 러너',desc:'한 판에 1000m 달리기',ok:P=>(P.runBest|0)>=1000,coins:150},
+  {id:'c50',title:'생선 수집가',desc:'한 판에 생선 코인 50개 줍기',ok:P=>(P.runCoinMax|0)>=50,coins:60},
+  {id:'t5k',title:'동네 한 바퀴',desc:'모두 합쳐 5,000m 달리기',ok:P=>(P.runTotal|0)>=5000,coins:60},
+  {id:'t20k',title:'장거리 러너',desc:'모두 합쳐 20,000m 달리기',ok:P=>(P.runTotal|0)>=20000,coins:120},
+  {id:'p30',title:'꾸준한 러너',desc:'골목 달리기 30판 달리기',ok:P=>(P.runPlays|0)>=30,coins:50}
 ];
 const REC=P=>[['최고 거리',(P.runBest|0).toLocaleString()+'m'],['달린 판 수',(P.runPlays|0).toLocaleString()+'판'],['모두 합친 거리',(P.runTotal|0).toLocaleString()+'m'],
   ['한 판 최다 생선 코인',(P.runCoinMax|0).toLocaleString()+'개'],['주운 생선 코인 합계',(P.runCoinSum|0).toLocaleString()+'개'],['부활 방석으로 일어난 횟수',(P.runRevives|0).toLocaleString()+'번']];

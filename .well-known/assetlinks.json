@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.woqja915.nyangsearch",
+    "sha256_cert_fingerprints": [
+      "50:18:82:CE:38:58:0E:70:1B:07:E4:F8:D4:3B:A3:66:11:BA:53:58:BF:45:D1:EA:27:C2:66:03:F8:C6:D9:A8"
+    ]
+  }
+}]

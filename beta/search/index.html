@@ -1005,7 +1005,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 </div>
 <nav class="tmenu" aria-label="메인 메뉴">
 <button class="tbtn play" id="tplay"><span class="ti"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="tl"><b id="tplayl">플레이</b><small id="tplays"></small></span></button>
-<button class="tbtn" id="tpang" type="button" hidden><span class="ti"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3.4" fill="currentColor"/><circle cx="16" cy="9" r="3.4" fill="currentColor" opacity=".7"/><circle cx="12" cy="16" r="3.4" fill="currentColor" opacity=".85"/></svg></span><span class="tl"><b>냥이 퐁퐁</b><small>같은 고양이 3마리 이어 터뜨리기 · 새 게임</small></span></button>
+<button class="tbtn" id="tpang" type="button" hidden><span class="ti"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3.4" fill="currentColor"/><circle cx="16" cy="9" r="3.4" fill="currentColor" opacity=".7"/><circle cx="12" cy="16" r="3.4" fill="currentColor" opacity=".85"/></svg></span><span class="tl"><b>고양이 맞추기</b><small>같은 고양이 3마리 이어 터뜨리기 · 새 게임</small></span></button>
 <button class="tbtn att" id="tatt"><span class="ti"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 14.5l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tl"><b>출석 체크</b><small id="tatts"></small></span><span class="dot" id="tattdot" hidden></span></button>
 <button class="tbtn att gift" id="tgift" hidden><span class="ti"><svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 9h19M12 9v11.5M12 9c-1.5-3.6-6.2-4.6-6.2-1.8C5.8 9 12 9 12 9zm0 0c1.5-3.6 6.2-4.6 6.2-1.8C18.2 9 12 9 12 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="tl"><b>선물함</b><small id="tgifts">비어 있어요</small></span><span class="dot" id="tgiftdot" hidden></span></button>
 <button class="tbtn" id="tshop"><span class="ti"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="tl"><b>상점</b><small>게임 전에 준비해요</small></span></button>
@@ -3132,9 +3132,9 @@ let DB=null,UA=null,UID=null,rows=[],rtab='stage',canWrite=true,writing=Promise.
 const okT=v=>typeof v==='number'&&v>0&&v<360000;
 function rnote(t){$('rnote').textContent=t;$('rnote').hidden=!t}
 // 다른 게임 최고 기록 (캣타워 안에서만 보여요). 기록은 같은 기기 저장소에서 읽어 랭킹에 올려요
-const RG=[['search','냥서치'],['pang','냥이 퐁퐁'],['merge','뚱냥 만들기'],['jump','냥슝 와르르'],['run','냥냥 질주'],['room','냥이네 방']];
+const RG=[['search','냥서치'],['pang','고양이 맞추기'],['merge','고양이 키우기'],['jump','고양이 대포'],['run','골목 달리기'],['room','고양이 방']];
 const RG_UNIT={pang:'점',merge:'점',jump:'점',run:'m',room:'아늑함'};
-const RG_NOTE={run:'냥냥 질주 한 판 최고 거리',pang:'냥이 퐁퐁 한 판 최고 점수',merge:'뚱냥 만들기 한 판 최고 점수',jump:'냥슝 와르르 8레벨 최고 점수 합계',room:'냥이네 방 최고 아늑함'};
+const RG_NOTE={run:'골목 달리기 한 판 최고 거리',pang:'고양이 맞추기 한 판 최고 점수',merge:'고양이 키우기 한 판 최고 점수',jump:'고양이 대포 8레벨 최고 점수 합계',room:'고양이 방 최고 아늑함'};
 function gameBest(){const j=P.jump&&Array.isArray(P.jump.best)?P.jump.best:[];
   const n=v=>Math.max(0,Math.min(9999999,Math.floor(+v||0)));
   return{pang:n(P.pangBest),merge:n(P.mergeBest),jump:n(j.reduce((a,b)=>a+(+b||0),0)),room:n(P.room&&(P.room.best||P.room.cozy)),run:n(P.runBest)}}
@@ -3996,6 +3996,9 @@ $('adsend').onclick=async()=>{
 
 /* ---------- 업데이트 소식 (새 소식은 맨 위에 추가하고 v를 바꿔요) ---------- */
 const NOTES=[
+  {v:'2026-12-24b',t:'✏️ 게임 이름이 바뀌었어요',items:[
+    '냥이 퐁퐁 → <b>고양이 맞추기</b>, 뚱냥 만들기 → <b>고양이 키우기</b>, 냥슝 와르르 → <b>고양이 대포</b>, 냥냥 질주 → <b>골목 달리기</b>, 냥이네 방 → <b>고양이 방</b>',
+    '이름만 바뀌었고 기록·레벨·아이템은 그대로예요.']},
   {v:'2026-12-24',t:'🐾 캣타워 메뉴 · 게임마다 상점과 칭호',items:[
     '📅 출석 체크, 🏆 종합 랭킹, 🎁 선물함, ⚙️ 옵션(이름·쿠폰·구글 연결)이 캣타워 첫 화면으로 옮겨 왔어요.',
     '🛒 게임마다 <b>상점</b>이 생겼어요. 퐁퐁 시간 +10초, 뚱냥 콩 망치, 냥슝 한 마리 더, 질주 부활 방석 등!',

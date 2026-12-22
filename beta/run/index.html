@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>냥냥 질주</title>
+<title>골목 달리기</title>
 <meta name="theme-color" content="#7cc4ff">
 <link rel="icon" href="../icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -81,7 +81,7 @@ button.itm{cursor:pointer}
 <span class="lvb" id="lv">질주 Lv.1</span>
 <button class="mute" id="mute" type="button" aria-label="소리 켜기/끄기">🔊</button>
 </div>
-<h1>냥냥 질주</h1>
+<h1>골목 달리기</h1>
 <div class="beta" id="beta" hidden>🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요</div>
 <div class="hud">
 <div><small>목숨</small><b class="heart" id="heart">♥</b></div>
@@ -89,13 +89,13 @@ button.itm{cursor:pointer}
 <div><small>최고 기록</small><b id="best">0m</b></div>
 <button id="pause" type="button" aria-label="잠깐 멈추기" title="잠깐 멈추기">⏸</button>
 </div>
-<div class="wrap" id="wrap"><canvas id="cv" aria-label="냥냥 질주 게임 화면"></canvas></div>
+<div class="wrap" id="wrap"><canvas id="cv" aria-label="골목 달리기 게임 화면"></canvas></div>
 <p class="help" id="help">누르면 점프 · 길게 누르면 높이 점프 · 아래로 쓸면 숙이기</p>
 </div>
 
 <div class="modal on" id="startm" role="dialog" aria-modal="true" aria-labelledby="st">
 <div class="card">
-<h2 id="st">냥냥 질주</h2>
+<h2 id="st">골목 달리기</h2>
 <p>치즈냥이가 동네 골목을 신나게 달려요! 생선 코인을 주우며 최대한 멀리 가 봐요.</p>
 <ul class="how">
 <li><b>화면 누르기</b>(<kbd>스페이스</kbd>·<kbd>↑</kbd>): 점프해요. <b>길게 누르면</b> 더 높이 뛰어요.</li>
@@ -201,7 +201,7 @@ let uid=1;
 // 상점 물건: invT 무적 남은 시간, revived 이번 판 부활 썼는지, magT 자석 남은 시간, boost 출발 부스트 중
 let autoOffAt=0,invT=0,revived=false,reviveOK=true,magT=0,boost=false,used={},useMag=false,useBoost=localStorage.getItem('nyang-run-boost')!=='0';
 function loadBest(){const P=NY.load();return P.runBest|0}
-function topUI(){const P=NY.load();renderItems(P);markAch(P);$('coins').textContent=P.coins|0;$('lv').textContent='질주 Lv.'+NY.lvOf((P.gxp||{}).run|0);$('lv').title='종합 Lv.'+NY.lvOf(P.xp);bestM=P.runBest|0;$('best').textContent=bestM+'m';$('sbest').textContent=bestM?`최고 기록 ${bestM}m · ${P.runPlays|0}판 달렸어요`:'첫 기록에 도전해요!'}
+function topUI(){const P=NY.load();renderItems(P);markAch(P);$('coins').textContent=P.coins|0;$('lv').textContent='달리기 Lv.'+NY.lvOf((P.gxp||{}).run|0);$('lv').title='종합 Lv.'+NY.lvOf(P.xp);bestM=P.runBest|0;$('best').textContent=bestM+'m';$('sbest').textContent=bestM?`최고 기록 ${bestM}m · ${P.runPlays|0}판 달렸어요`:'첫 기록에 도전해요!'}
 if(NY.BETA)$('beta').hidden=false;
 
 function reset(s){
@@ -354,9 +354,9 @@ function finish(){
   $('erw').innerHTML=`<div><span>주운 생선 코인</span><b>${got}개</b></div>`+
     `<div><span>코인</span><b>+${coinR}${got>COIN_CAP?' (한 판 최대)':''}</b></div><div><span>경험치</span><b>+${xp}</b></div>`+
     (res.lv1>res.lv0?`<div class="up"><span>종합 레벨 업! Lv.${res.lv1}</span><b>코인 +${res.up}</b></div>`:'')+
-    (res.g1>res.g0?`<div class="up g"><span>냥냥 질주 레벨 업! Lv.${res.g1}</span><b>코인 +${res.gup}</b></div>`:'')+
+    (res.g1>res.g0?`<div class="up g"><span>골목 달리기 레벨 업! Lv.${res.g1}</span><b>코인 +${res.gup}</b></div>`:'')+
     `<div style="display:block"><span>종합 Lv.${x.L} · ${x.cur}/${x.need}</span><div class="xpb"><i style="width:${x.pct}%"></i></div></div>`+
-    `<div style="display:block"><span>냥냥 질주 Lv.${gi.L} · ${gi.cur}/${gi.need}</span><div class="xpb g"><i style="width:${gi.pct}%"></i></div></div>`;
+    `<div style="display:block"><span>골목 달리기 Lv.${gi.L} · ${gi.cur}/${gi.need}</span><div class="xpb g"><i style="width:${gi.pct}%"></i></div></div>`;
   if(rec)sRec();else sEnd();
   topUI();$('endm').classList.add('on');
 }
@@ -616,7 +616,7 @@ const ACH=[
   {id:'c50',title:'생선 질주 수집가',desc:'한 판에 생선 코인 50개 줍기',ok:P=>(P.runCoinMax|0)>=50,coins:60},
   {id:'t5k',title:'동네 한 바퀴 질주',desc:'모두 합쳐 5,000m 달리기',ok:P=>(P.runTotal|0)>=5000,coins:60},
   {id:'t20k',title:'쉬지 않는 질주냥',desc:'모두 합쳐 20,000m 달리기',ok:P=>(P.runTotal|0)>=20000,coins:120},
-  {id:'p30',title:'매일매일 질주',desc:'냥냥 질주 30판 달리기',ok:P=>(P.runPlays|0)>=30,coins:50}
+  {id:'p30',title:'매일매일 질주',desc:'골목 달리기 30판 달리기',ok:P=>(P.runPlays|0)>=30,coins:50}
 ];
 const REC=P=>[['최고 거리',(P.runBest|0).toLocaleString()+'m'],['달린 판 수',(P.runPlays|0).toLocaleString()+'판'],['모두 합친 거리',(P.runTotal|0).toLocaleString()+'m'],
   ['한 판 최다 생선 코인',(P.runCoinMax|0).toLocaleString()+'개'],['주운 생선 코인 합계',(P.runCoinSum|0).toLocaleString()+'개'],['부활 방석으로 일어난 횟수',(P.runRevives|0).toLocaleString()+'번']];

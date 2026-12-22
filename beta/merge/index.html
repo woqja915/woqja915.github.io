@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>뚱냥 만들기</title>
+<title>고양이 키우기</title>
 <meta name="theme-color" content="#8fd16b">
 <link rel="icon" href="../icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,16 +71,16 @@ h1{margin:4px 0 0;text-align:center;font:400 30px/1.1 Jua,sans-serif;color:#fff;
 <span class="lvb" id="lv">Lv.1</span>
 <button class="mute" id="mute" type="button" aria-label="소리 켜기/끄기">🔊</button>
 </div>
-<h1>뚱냥 만들기</h1>
+<h1>고양이 키우기</h1>
 <div class="beta" id="beta" hidden>🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요</div>
 <div class="hud"><div><small>점수</small><b id="score">0</b></div><div><small>최고 점수</small><b id="best">0</b></div><div class="next" id="nxb" title="다음 고양이"><small>다음</small><canvas id="nx" width="76" height="76"></canvas><span class="bd" id="swn" hidden></span></div><button class="ham" id="ham" type="button" hidden aria-label="콩 망치 쓰기"><span>🔨<small>망치</small></span><span class="bd" id="hmn">0</span></button></div>
-<div class="wrap" id="wrap"><canvas id="cv" aria-label="뚱냥 만들기 게임판"></canvas></div>
+<div class="wrap" id="wrap"><canvas id="cv" aria-label="고양이 키우기 게임판"></canvas></div>
 <div class="evo" id="evo"></div>
 </div>
 
 <div class="modal on" id="startm" role="dialog" aria-modal="true" aria-labelledby="st">
 <div class="card">
-<h2 id="st">뚱냥 만들기</h2>
+<h2 id="st">고양이 키우기</h2>
 <p>고양이를 떨어뜨려서 <b>같은 고양이 두 마리</b>가 닿으면 한 단계 큰 고양이가 돼요.</p>
 <ul class="how">
 <li>화면을 좌우로 움직여 자리를 정하고, 손을 떼면 떨어져요.</li>
@@ -179,7 +179,7 @@ let kings=0,hasGuide=false,balls=[],aimX=BW/2,cur=0,nxt=0,score=0,playing=false,
 const rnd=n=>Math.floor(Math.random()*n);
 const pick=()=>{const top=Math.min(4,Math.max(2,maxT-1));return rnd(top+1)};   // 떨어뜨리는 고양이는 1~5단계
 function drawNext(){const n=$('nx').getContext('2d');n.clearRect(0,0,76,76);drawCat(n,nxt,38,42,Math.min(26,T[nxt].r*.9+6))}
-function topUI(){const P=NY.load();itemUI(P);$('coins').textContent=P.coins|0;$('lv').textContent='뚱냥 Lv.'+NY.lvOf((P.gxp||{}).merge|0);$('best').textContent=(P.mergeBest|0).toLocaleString()}
+function topUI(){const P=NY.load();itemUI(P);$('coins').textContent=P.coins|0;$('lv').textContent='키우기 Lv.'+NY.lvOf((P.gxp||{}).merge|0);$('best').textContent=(P.mergeBest|0).toLocaleString()}
 if(NY.BETA)$('beta').hidden=false;
 function addBall(k,x,y,vx=0,vy=0,r0){const b={id:uid++,k,r:r0||T[k].r,tr:T[k].r,hi:0,x,y,px:x-vx,py:y-vy,a:0,born:performance.now(),m:T[k].r*T[k].r,merged:false,blink:0};balls.push(b);return b}
 function drop(){
@@ -276,9 +276,9 @@ function finish(){
   $('emsg').textContent=`가장 크게 키운 고양이: ${T[maxT].n}`+(score>best0?(best0?` · 이전 최고 ${best0.toLocaleString()}점을 넘었어요!`:' · 첫 기록이에요!'):` · 최고 ${best0.toLocaleString()}점`);
   $('erw').innerHTML=`<div><span>코인</span><b>+${coins}</b></div><div><span>경험치</span><b>+${xp}</b></div>`+
     (res.lv1>res.lv0?`<div class="up"><span>종합 레벨 업! Lv.${res.lv1}</span><b>코인 +${res.up}</b></div>`:'')+
-    (res.g1>res.g0?`<div class="up g"><span>뚱냥 만들기 레벨 업! Lv.${res.g1}</span><b>코인 +${res.gup}</b></div>`:'')+
+    (res.g1>res.g0?`<div class="up g"><span>고양이 키우기 레벨 업! Lv.${res.g1}</span><b>코인 +${res.gup}</b></div>`:'')+
     `<div style="display:block"><span>종합 Lv.${x.L} · ${x.cur}/${x.need}</span><div class="xpb"><i style="width:${x.pct}%"></i></div></div>`+
-    `<div style="display:block"><span>뚱냥 만들기 Lv.${gx.L} · ${gx.cur}/${gx.need}</span><div class="xpb g"><i style="width:${gx.pct}%"></i></div></div>`;
+    `<div style="display:block"><span>고양이 키우기 Lv.${gx.L} · ${gx.cur}/${gx.need}</span><div class="xpb g"><i style="width:${gx.pct}%"></i></div></div>`;
   topUI();setTimeout(()=>$('endm').classList.add('on'),700);
 }
 $('go').onclick=()=>{tone(660,.06);start()};
@@ -317,10 +317,10 @@ NY.panel.init('merge',{
     {id:'guide',name:'떨어질 자리 안내선',desc:'고양이가 떨어져 닿을 자리를 미리 흐릿하게 보여 줘요. 한 번 사면 계속 써요',price:250,icon:'🎯',kind:'perm'}
   ],
   ach:[
-    {id:'p1',title:'새내기 뚱냥 집사',desc:'뚱냥 만들기를 한 판 해 봐요',ok:P=>(P.mergePlays|0)>=1,coins:20},
+    {id:'p1',title:'새내기 뚱냥 집사',desc:'고양이 키우기를 한 판 해 봐요',ok:P=>(P.mergePlays|0)>=1,coins:20},
     {id:'s1000',title:'말랑 뚱냥',desc:'한 판에 1,000점을 넘겨요',ok:P=>(P.mergeBest|0)>=1000,coins:30},
     {id:'t5',title:'턱시도 뚱냥 집사',desc:'턱시도냥을 만들어요',ok:P=>(P.mergeTop|0)>=5,coins:40},
-    {id:'p20',title:'성실한 뚱냥 집사',desc:'뚱냥 만들기를 20판 해요',ok:P=>(P.mergePlays|0)>=20,coins:60},
+    {id:'p20',title:'성실한 뚱냥 집사',desc:'고양이 키우기를 20판 해요',ok:P=>(P.mergePlays|0)>=20,coins:60},
     {id:'s3000',title:'포동포동 뚱냥',desc:'한 판에 3,000점을 넘겨요',ok:P=>(P.mergeBest|0)>=3000,coins:80},
     {id:'t9',title:'통통 뚱냥 박사',desc:'통통냥을 만들어요',ok:P=>(P.mergeTop|0)>=9,coins:100},
     {id:'king',title:'뚱냥왕의 친구',desc:'뚱냥왕을 만들어요',ok:P=>(P.mergeTop|0)>=10,coins:150}

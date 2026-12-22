@@ -20,6 +20,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;b
 .top{display:flex;align-items:center;gap:8px}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:#2a1608cc;color:#fff7ef;font:400 16px Jua,sans-serif}
 .pill .c{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe58a,#f0a500);box-shadow:inset 0 0 0 1.5px #a86a00}
+.rkb{text-decoration:none;font-size:15px;padding:6px 12px}
 .lvb{padding:2px 10px;border-radius:999px;background:linear-gradient(135deg,#7c4dff,#2f9bff);color:#fff;font:400 14px Jua,sans-serif}
 .sp{flex:1}
 .hero{display:flex;flex-direction:column;align-items:center;margin:14px 0 6px}
@@ -65,6 +66,9 @@ h1{margin:4px 0 0;font:400 clamp(44px,13vw,64px)/1 Jua,sans-serif;color:#fff7ef;
 .c3 .play{background:#3d7d22}
 .c4 .art{background:linear-gradient(150deg,#bfe9ff,#7fd6c2)}
 .c4 .play{background:#1f6f80}.c4 .glv{color:#2f9bb0}.c4 .glv b{background:#2f9bb0}
+.card.c6{animation-delay:.28s}
+.c6 .art{background:linear-gradient(180deg,#7cc4ff 0,#cfeaff 62%,#b9b2a6 62%)}
+.c6 .play{background:#2c6db5}.c6 .glv{color:#2c6db5}.c6 .glv b{background:#2c6db5}
 .wide{margin:0 auto;max-width:560px;width:100%;background:#fff7ef}
 @media(min-width:600px){.wide{max-width:760px;flex-direction:row}.wide .art{width:44%;height:auto;min-height:170px}}
 .c5 .art{background:linear-gradient(180deg,#fff1dc 0 64%,#d9a066 64%)}
@@ -81,7 +85,7 @@ h1{margin:4px 0 0;font:400 clamp(44px,13vw,64px)/1 Jua,sans-serif;color:#fff7ef;
 </head>
 <body>
 <div class="app">
-<div class="top"><span class="sp"></span><span class="pill"><span class="c"></span><b id="coins">0</b></span><span class="lvb" id="lv">Lv.1</span></div>
+<div class="top"><a class="pill rkb" href="search/#rank" aria-label="랭킹 보기">🏆 랭킹</a><span class="sp"></span><span class="pill"><span class="c"></span><b id="coins">0</b></span><span class="lvb" id="lv">Lv.1</span></div>
 <div class="hero">
 <svg class="tower" viewBox="0 0 160 200" aria-hidden="true">
 <rect x="74" y="40" width="12" height="150" rx="3" fill="#c98b5a"/><path d="M74 60h12M74 80h12M74 100h12M74 120h12M74 140h12M74 160h12" stroke="#9c6236" stroke-width="2"/>
@@ -148,6 +152,23 @@ h1{margin:4px 0 0;font:400 clamp(44px,13vw,64px)/1 Jua,sans-serif;color:#fff7ef;
 <div class="body"><h2>냥슝 와르르</h2><p>고양이를 뛰어오르게 해 상자 탑을 무너뜨리고, 찍찍단에게서 생선을 되찾아요.</p>
 <div class="glv" id="l4"></div><div class="stat"><span id="s4"></span><span class="play">하러 가기 ›</span></div></div>
 </button>
+<button class="card c6" id="g6" type="button">
+<div class="art"><span class="tag new">달리기 · NEW</span>
+<svg viewBox="0 0 140 120"><g stroke="#2a1608" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M0 92h140" fill="none"/>
+<rect x="104" y="64" width="26" height="28" fill="#e0aa66"/><path d="M117 64v28" stroke="#f4d29a" stroke-width="5"/><rect x="104" y="64" width="26" height="28" fill="none"/>
+<circle cx="62" cy="34" r="8" fill="#ffd34d" stroke="#a86a00"/><circle cx="80" cy="26" r="8" fill="#ffd34d" stroke="#a86a00"/><circle cx="98" cy="30" r="8" fill="#ffd34d" stroke="#a86a00"/>
+<path d="M18 66q-14-2-14-18" fill="none" stroke-width="7"/><path d="M18 66q-14-2-14-18" fill="none" stroke="#ffa94d" stroke-width="3.5"/>
+<path d="M22 74l-8 12M30 74l-2 14M46 74l8 12M52 72l12 8" fill="none" stroke-width="6"/><path d="M22 74l-8 12M30 74l-2 14M46 74l8 12M52 72l12 8" fill="none" stroke="#ffa94d" stroke-width="3"/>
+<ellipse cx="36" cy="64" rx="22" ry="13" fill="#ffa94d"/>
+<path d="M48 46l2-14 8 9M64 44l6-12 2 13" fill="#ffa94d"/><ellipse cx="60" cy="52" rx="13" ry="11" fill="#ffa94d"/></g>
+<g fill="#2a1608"><ellipse cx="65" cy="50" rx="2" ry="2.6"/></g><circle cx="72" cy="54" r="2" fill="#ff7ea8"/>
+<path d="M26 56l2 6M34 54l2 6M42 55l1 6" stroke="#e8862a" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M6 30h18M0 40h14M10 20h12" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>
+</div>
+<div class="body"><h2>냥냥 질주</h2><p>점점 빨라지는 골목길을 달려요. 장애물을 뛰어넘고 생선 코인을 주워요!</p>
+<div class="glv" id="l6"></div><div class="stat"><span id="s6"></span><span class="play">하러 가기 ›</span></div></div>
+</button>
 </div>
 <h2 class="sect">꾸미기</h2>
 <button class="card c5 wide" id="g5" type="button">
@@ -179,7 +200,8 @@ function show(){
   $('coins').textContent=P.coins|0;$('lv').textContent='종합 Lv.'+x.L;
   $('xp').innerHTML=`캣타워 종합 Lv.${x.L} · 다음 레벨까지 ${x.need-x.cur} 경험치<div class="bar"><i style="width:${x.pct}%"></i></div>`;
   const gl=(id,k)=>{const g=NY.xpInfo((P.gxp||{})[k]|0);$(id).innerHTML=`<b>Lv.${g.L}</b><span class="bar"><i style="width:${g.pct}%"></i></span><small>${g.cur}/${g.need}</small>`};
-  gl('l1','search');gl('l2','pang');gl('l3','merge');gl('l4','jump');
+  gl('l1','search');gl('l2','pang');gl('l3','merge');gl('l4','jump');gl('l6','run');
+  $('s6').textContent=(P.runBest|0)?`최고 ${(P.runBest|0).toLocaleString()}m`:'처음 해 봐요';
   const J=P.jump&&typeof P.jump==='object'?P.jump:null,st=J&&Array.isArray(J.stars)?J.stars:[];
   const jStars=st.reduce((a,b)=>a+(b|0),0),jClear=st.filter(v=>(v|0)>0).length;
   $('s4').textContent=jClear?`별 ${jStars}/24 · 레벨 ${jClear}/8 깸`:'처음 해 봐요';
@@ -197,6 +219,7 @@ $('g2').onclick=()=>location.href='pang/';
 $('g3').onclick=()=>location.href='merge/';
 $('g4').onclick=()=>location.href='jump/';
 $('g5').onclick=()=>location.href='room/';
+$('g6').onclick=()=>location.href='run/';
 show();addEventListener('pageshow',show);
 }
 </script>

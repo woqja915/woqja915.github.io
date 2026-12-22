@@ -332,6 +332,9 @@ claude-share{vertical-align:middle;margin-left:6px}
 .case{position:relative}
 #toy{position:absolute;right:-6px;bottom:-14px;width:46px;height:46px;pointer-events:none;animation:roll 3.6s ease-in-out infinite alternate;z-index:2}
 #toy[hidden]{display:none}
+#rgames[hidden],#rtabs[hidden]{display:none}
+.ttlsticky #rgames:not([hidden])+#rtabs{margin-top:6px}
+#rgames button{flex:1;min-width:0;padding-left:4px;padding-right:4px;white-space:nowrap}
 @keyframes roll{from{transform:translateX(-8px) rotate(-40deg)}to{transform:translateX(8px) rotate(40deg)}}
 #board.won~#toy,.won+#toy{animation:hop .6s ease-in-out 3}
 @media(prefers-reduced-motion:reduce){#toy{animation:none}}
@@ -1154,6 +1157,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <div class="modal" id="rankm" role="dialog" aria-modal="true" aria-label="랭킹">
 <div class="card" id="rankcard">
 <h2>랭킹</h2>
+<div class="tabs" id="rgames" role="tablist" aria-label="게임 고르기" hidden></div>
 <div class="tabs" id="rtabs" role="tablist" aria-label="랭킹 종류"></div>
 <div class="rkg" id="rkg" hidden><span>🏆 랭킹에 이름을 올리려면 <b>구글 로그인</b>을 해 주세요. 로그인 전 기록은 이 기기에만 저장돼요.</span><button class="btn" id="rkgbtn" type="button">구글 로그인</button></div>
 <ol class="rank" id="rank"></ol>
@@ -1567,6 +1571,7 @@ const togHTML=id=>`<button class="tog" role="switch" aria-checked="${pOn(id)}" d
 const BETA=location.pathname.startsWith('/beta/');
 const KEY=BETA?'nyang-beta-v1':'nyang-puzzle-v1';   // 시험판은 기록을 따로 저장해요
 // 캣타워 안에서 열렸을 때(게임 사이트·시험판): 캣타워 버튼, 종합/게임 레벨 따로 보이기
+const RANK_JUMP=location.hash==='#rank';   // 캣타워 랭킹 버튼으로 들어옴: 출석 창은 띄우지 않아요
 const HUB=BETA||(location.hostname==='woqja915.github.io'&&/\/search\/(index\.html)?$/.test(location.pathname));
 
 const $=id=>document.getElementById(id);
@@ -3112,7 +3117,20 @@ function fbDB(){
 let DB=null,UA=null,UID=null,rows=[],rtab='stage',canWrite=true,writing=Promise.resolve(),synced=false,live=false;
 const okT=v=>typeof v==='number'&&v>0&&v<360000;
 function rnote(t){$('rnote').textContent=t;$('rnote').hidden=!t}
-function renderTabs(){$('rtabs').innerHTML=[['stage','단계'],['lv','레벨'],['solved','많이 푼 집사'],['gold','황금 생선'],...SIZES.map(s=>[s,`${s}×${s}`])].map(([k,t])=>`<button role="tab" data-t="${k}" aria-selected="${String(k)===String(rtab)}">${t}</button>`).join('')}
+// 다른 게임 최고 기록 (캣타워 안에서만 보여요). 기록은 같은 기기 저장소에서 읽어 랭킹에 올려요
+const RG=[['search','냥서치'],['pang','퐁퐁'],['merge','뚱냥'],['jump','냥슝'],['room','냥이네 방']];
+const RG_UNIT={pang:'점',merge:'점',jump:'점',room:'아늑함'};
+const RG_NOTE={pang:'냥이 퐁퐁 한 판 최고 점수',merge:'뚱냥 만들기 한 판 최고 점수',jump:'냥슝 와르르 8레벨 최고 점수 합계',room:'냥이네 방 최고 아늑함'};
+function gameBest(){const j=P.jump&&Array.isArray(P.jump.best)?P.jump.best:[];
+  const n=v=>Math.max(0,Math.min(9999999,Math.floor(+v||0)));
+  return{pang:n(P.pangBest),merge:n(P.mergeBest),jump:n(j.reduce((a,b)=>a+(+b||0),0)),room:n(P.room&&(P.room.best||P.room.cozy))}}
+const gHas=g=>Object.values(g).some(v=>v>0);
+let rgame='search';
+function renderTabs(){$('rgames').hidden=!HUB;
+  $('rgames').innerHTML=RG.map(([k,t])=>`<button role="tab" data-g="${k}" aria-selected="${k===rgame}">${t}</button>`).join('');
+  $('rtabs').hidden=rgame!=='search';
+  $('rtabs').innerHTML=[['stage','단계'],['lv','레벨'],['solved','많이 푼 집사'],['gold','황금 생선'],...SIZES.map(s=>[s,`${s}×${s}`])].map(([k,t])=>`<button role="tab" data-t="${k}" aria-selected="${String(k)===String(rtab)}">${t}</button>`).join('')}
+$('rgames').addEventListener('click',e=>{const g=e.target.closest('button')?.dataset.g;if(!g)return;rgame=g;renderTabs();renderRank()});
 $('rtabs').addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.t;if(!t)return;rtab=isNaN(+t)?t:+t;renderTabs();renderRank()});
 let FBM=false;
 const isG=()=>{const a=fbAuthGet();return!!(a&&a.google)};
@@ -3121,7 +3139,9 @@ const named=r=>typeof r.nick==='string'&&!!r.nick.trim()&&!/^집사#[0-9A-Z]{4}$
 function rkgSync(){$('rkg').hidden=!(FBM&&G_ON&&!isG())}
 async function renderRank(){
   const ol=$('rank');rkgSync();
-  let list=rtab==='solved'?rows.filter(r=>(r.solved|0)>0).sort((a,b)=>b.solved-a.solved)
+  const RGK=rgame!=='search'?rgame:null;
+  let list=RGK?rows.filter(r=>(r.g?.[RGK]|0)>0).sort((a,b)=>(b.g[RGK]|0)-(a.g[RGK]|0))
+    :rtab==='solved'?rows.filter(r=>(r.solved|0)>0).sort((a,b)=>b.solved-a.solved)
     :rtab==='stage'?rows.filter(r=>(r.stg|0)>0).sort((a,b)=>(b.stg|0)-(a.stg|0)||(b.stars|0)-(a.stars|0))
     :rtab==='lv'?rows.filter(r=>(r.lv|0)>0).sort((a,b)=>(b.lv|0)-(a.lv|0)||(b.stars|0)-(a.stars|0)||(b.solved|0)-(a.solved|0))
     :rtab==='gold'?rows.filter(r=>(r.gold|0)>0).sort((a,b)=>(b.gold|0)-(a.gold|0))
@@ -3148,23 +3168,25 @@ async function renderRank(){
     if(typeof r.title==='string'&&TITLE_SET.has(r.title)){const w=document.createElement('span');w.innerHTML=ttlHTML(r.title,TT_NAME[r.title].tier);sub.append(w.firstChild)}
     nm.append(top);if(sub.childNodes.length)nm.append(sub);
     const v=document.createElement('span');v.className='v';
-    if(rtab==='stage'){const a=document.createElement('b'),c=document.createElement('small');a.textContent=r.stgl||'';c.textContent=`★${r.stars|0}`;v.append(a,c)}
+    if(RGK)v.textContent=`${(r.g[RGK]|0).toLocaleString()}${RG_UNIT[RGK]==='점'?'점':''}`;
+    else if(rtab==='stage'){const a=document.createElement('b'),c=document.createElement('small');a.textContent=r.stgl||'';c.textContent=`★${r.stars|0}`;v.append(a,c)}
     else if(rtab==='gold'){v.innerHTML=GFISH+'<span>'+(r.gold|0)+'</span>';v.style.cssText='display:flex;align-items:center;gap:4px'}
     else v.textContent=rtab==='solved'?`${r.solved|0}판`:rtab==='lv'?`Lv.${r.lv|0}`:fmt(r.best[rtab]);
     li.append(no,nm,v);ol.append(li);
   });
-  if(live)rnote(list.length?(canWrite?'':'이 링크로 들어온 사람은 랭킹을 보기만 할 수 있어요. 내 기록은 이 기기에만 저장돼요.'):`아직 ${typeof rtab==='number'?rtab+'×'+rtab+' ':''}기록이 없어요. 첫 번째가 되어보세요!`);
+  if(live)rnote(RGK&&list.length?RG_NOTE[RGK]+' · 냥서치를 열 때 내 기록이 올라가요':list.length?(canWrite?'':'이 링크로 들어온 사람은 랭킹을 보기만 할 수 있어요. 내 기록은 이 기기에만 저장돼요.'):`아직 ${typeof rtab==='number'?rtab+'×'+rtab+' ':''}기록이 없어요. 첫 번째가 되어보세요!`);
 }
 function myDoc(){const best={};SIZES.forEach(s=>{if(okT(P.best[s]))best[s]=P.best[s]});
   let top=-1;STAGES.forEach(st=>{if(!st.master&&starsOf(st.i)>0)top=st.i});
   return{nick:(P.nick||'').slice(0,12),title:P.eq.title&&TT_BY[P.eq.title]?TT_BY[P.eq.title].name:'',best,solved:P.solved|0,perfect:P.perfect|0,
-    stg:clearedCount(),stgl:top>=0?stgLabel(stgOf(top)):'',stars:totalStars(),tier:myTier(),gold:P.gold|0,lv:(migrateXP(),lvOf(P.xp)),nc:P.eq.name&&P.eq.name!=='base'?P.eq.name:'',at:Date.now()}}
-let noLv=false;
+    stg:clearedCount(),stgl:top>=0?stgLabel(stgOf(top)):'',stars:totalStars(),tier:myTier(),gold:P.gold|0,...(HUB&&!noG?{g:gameBest()}:{}),lv:(migrateXP(),lvOf(P.xp)),nc:P.eq.name&&P.eq.name!=='base'?P.eq.name:'',at:Date.now()}}
+let noLv=false,noG=false;
 function pushScore(){
   if(!DB||!UID||!canWrite||!synced)return;
   if(FBM&&!isG())return;   // 구글 로그인한 사람만 랭킹에 올라가요
   const body=myDoc();if(noLv)delete body.lv;
   writing=writing.then(()=>DB.doc('scores/'+UID).set(body)).catch(async e=>{
+    if(e?.code==='invalid_argument'&&'g' in body&&!noG){noG=true;delete body.g;try{await DB.doc('scores/'+UID).set(body);return}catch(e2){e=e2}}   // 규칙이 아직 다른 게임 기록을 모르면 빼고 올려요
     if(e?.code==='invalid_argument'&&'lv' in body&&!noLv){noLv=true;delete body.lv;try{await DB.doc('scores/'+UID).set(body);return}catch(e2){e=e2}}
     if(e?.code==='invalid_argument'){canWrite=false;renderRank()}});
 }
@@ -3177,10 +3199,11 @@ function syncMine(){
     if((!P.nick||P.nickAuto)&&typeof mine.nick==='string'&&mine.nick.trim()){P.nick=mine.nick.slice(0,12);delete P.nickAuto;try{renderMe()}catch(e){}}
     migrateStages();saveP();renderRec();
     if((mine.lv|0)!==lvOf(P.xp))changed=true;   // 레벨이 랭킹과 다르면 바로 올려요
+    if(HUB){const g=gameBest();if(Object.keys(g).some(k=>(mine.g?.[k]|0)!==g[k]))changed=true}
   }
   $('nick').value=P.nick||'';
   synced=true;
-  if(changed&&(P.solved|0)>0)pushScore();
+  if(changed&&((P.solved|0)>0||(HUB&&gHas(gameBest()))))pushScore();
 }
 $('nickf').addEventListener('submit',e=>{e.preventDefault();const nv=$('nick').value.trim(),[nok,nm]=nkCheck(nv);if(!nok){toast(nm);return}if(!nickPay(nv))return;P.nick=nv;delete P.nickAuto;saveP();try{renderMe()}catch(e){}
   if(!DB){toast('랭킹에 연결되지 않았어요');return}
@@ -3405,7 +3428,7 @@ function showTitle(){
   root.classList.add('attitle');$('title').inert=false;document.querySelector('main').inert=true;
   renderTitle();renderFish();renderAtt();tapHint();$('title').scrollTop=0;
   if(!P.nick&&!P.nickAsked){setTimeout(()=>{if(onTitle&&!topModal())openNick(true)},600)}
-  else if(attState().can&&P.attShown!==todayKey()){P.attShown=todayKey();setTimeout(()=>{if(onTitle){renderAtt();openModal('attm')}},700)}document.activeElement?.blur?.();
+  else if(attState().can&&P.attShown!==todayKey()&&!RANK_JUMP){P.attShown=todayKey();setTimeout(()=>{if(onTitle){renderAtt();openModal('attm')}},700)}document.activeElement?.blur?.();
 }
 function hideTitle(){
   navGuard();
@@ -3464,6 +3487,9 @@ $('dclose').onclick=()=>closeModal('diffm');
 $('oclose').onclick=()=>closeModal('oddsm');
 $('tshop').onclick=()=>openShop();
 $('trank').onclick=()=>{renderRank?.();openModal('rankm')};
+// 캣타워의 '랭킹' 버튼: search/#rank 로 들어오면 랭킹을 열어요 (출석 창은 다음에 다시 떠요)
+if(RANK_JUMP){history.replaceState(null,'',location.pathname+location.search);
+  setTimeout(()=>{document.querySelectorAll('.modal.on').forEach(m=>{if(m.id==='rankm')return;try{closeModal(m.id)}catch(e){m.classList.remove('on')}});renderTabs();renderRank?.();openModal('rankm')},900)}
 $('tttl').onclick=()=>openTtl();
 $('ttlclose').onclick=$('ttlback').onclick=()=>closeModal('ttlm');
 $('ttlseg').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;ttlF=b.dataset.f;sfx('tap');renderTtl();$('ttlm').querySelector('.card').scrollTop=0});
@@ -3511,6 +3537,7 @@ function addBack(id,closeId,title,extra){
   if(cb){const t=cb.closest('.tools');(t&&t.children.length===1?t:cb).hidden=true}
 }
 [['vol','vclose'],['shop','sclose',0,'shoptabs'],['recm','rcclose'],['rankm','rkclose',0,'rtabs'],['helpm','hclose','게임 방법'],['attm',null],['diffm','dclose'],['oddsm','oclose']].forEach(a=>{try{addBack(...a)}catch(e){console.warn(e)}});
+try{$('rtabs').before($('rgames'))}catch(e){}   // 랭킹: 게임 고르기 줄을 종류 줄 위에 붙여요
 $('ttlclose').closest('.tools').hidden=true;
 $('wnext').insertAdjacentHTML('beforebegin','<button class="btn" id="wmenu" style="background:#2a160814;color:inherit">메뉴</button>');
 $('wmenu').onclick=()=>showTitle();
@@ -3552,7 +3579,7 @@ function openNick(first){
 }
 function nkClose(){
   closeModal('nickm');
-  if(nkFirst&&onTitle&&attState().can&&P.attShown!==todayKey()){P.attShown=todayKey();setTimeout(()=>{if(onTitle){renderAtt();openModal('attm')}},500)}
+  if(nkFirst&&onTitle&&attState().can&&P.attShown!==todayKey()&&!RANK_JUMP){P.attShown=todayKey();setTimeout(()=>{if(onTitle){renderAtt();openModal('attm')}},500)}
   nkFirst=false;
 }
 function nkSkip(){

@@ -13,6 +13,7 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 html{height:calc(100% + env(safe-area-inset-top));background-color:#6fbf4a}   /* 아이폰 홈 화면 앱: 상태 표시줄 높이만큼 짧게 잡혀 아래가 비던 문제 */
+html{overflow:hidden;overscroll-behavior:none}  /* 아이폰: 화면이 살짝 밀려 위쪽이 흐려지던 문제 */
 body{background:radial-gradient(circle at 50% 0%,#e9ffd6,#a8e07f 50%,#6fbf4a);color:var(--ink);font:16px/1.5 "Gowun Dodum",system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 .app{height:100%;box-sizing:border-box;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 14px max(10px,env(safe-area-inset-bottom))}
 .top{display:flex;align-items:center;gap:8px}
@@ -334,5 +335,6 @@ fit();topUI();raf=requestAnimationFrame(loop);
 window.__M={get balls(){return balls},get score(){return score},get playing(){return playing},drop:x=>{aimX=x;drop()},add:(k,x,y)=>addBall(k,x,y),get nxt(){return nxt},get hasGuide(){return hasGuide},useHammer,useSwap,get canDrop(){return canDrop},finish,T};
 }
 </script>
+<script>addEventListener('scroll',()=>{if(scrollY)scrollTo(0,0)},{passive:true});</script>
 </body>
 </html>

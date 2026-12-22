@@ -13,6 +13,7 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
 html{height:calc(100% + env(safe-area-inset-top));background-color:#e0a872}   /* 아이폰 홈 화면 앱 */
+html{overflow:hidden;overscroll-behavior:none}body{overflow-y:auto;overscroll-behavior:none}  /* 아이폰: 화면이 살짝 밀려 위쪽이 흐려지던 문제 */
 body{height:100%}
 body{background:#f3d3a8 radial-gradient(circle at 50% 0%,#fff1dc,#f3d3a8 55%,#e0a872);color:var(--ink);font:16px/1.5 "Gowun Dodum",system-ui,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .app{max-width:520px;margin:0 auto;display:flex;flex-direction:column;min-height:100%;box-sizing:border-box;justify-content:center;padding:max(10px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
@@ -738,5 +739,6 @@ window.__R={get P(){return norm(NY.load().room)},items:ITEMS,buy,place,remove:re
   get xpDay(){return norm(NY.load().room).xpDay},guests:GUESTS,ach:ACH,rec:REC};
 }
 </script>
+<script>addEventListener('scroll',()=>{if(scrollY)scrollTo(0,0)},{passive:true});</script>
 </body>
 </html>

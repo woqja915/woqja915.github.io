@@ -32,6 +32,6 @@
     return{lv0,lv1,up,g0,g1,gup};
   }
   const xpInfo=x=>{const L=lvOf(x),a=lvAt(L),b=lvAt(L+1);return{L,cur:(x|0)-a,need:b-a,pct:Math.round(((x|0)-a)/(b-a)*100)}};
-    const GAMES={search:'냥서치',pang:'냥냥 팡',merge:'뚱냥 만들기'};
+    const GAMES={search:'냥서치',pang:'냥냥 팡',merge:'뚱냥 만들기',room:'냥이네 방',jump:'냥슝 와르르'};
   window.NY={GAMES,BETA,KEY,lvAt,lvOf,load,update,reward,xpInfo,home:'../'};
 })();

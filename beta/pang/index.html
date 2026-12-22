@@ -31,7 +31,7 @@ h1{margin:6px 0 2px;text-align:center;font:400 34px/1.1 Jua,sans-serif;color:#ff
 .tbar.low i{background:#e0243a;animation:blink .5s infinite alternate}
 @keyframes blink{to{opacity:.4}}
 .wrap{flex:1;display:grid;place-items:center;min-height:0}
-.board{position:relative;width:min(100%,62vh,480px);aspect-ratio:1;border-radius:22px;background:#fff7efdd;box-shadow:0 10px 30px #0003,inset 0 0 0 3px #ffffffaa;touch-action:none;overflow:hidden}
+.board{position:relative;width:min(100%,62vh,calc(100dvh - 240px),480px);min-width:200px;aspect-ratio:1;border-radius:22px;background:#fff7efdd;box-shadow:0 10px 30px #0003,inset 0 0 0 3px #ffffffaa;touch-action:none;overflow:hidden}
 .board .bg{position:absolute;border-radius:12px;background:#2a160809}
 .tile{position:absolute;left:0;top:0;transition:transform .17s ease-out;will-change:transform}
 .tile.fall{transition:transform .26s cubic-bezier(.3,1.25,.55,1)}
@@ -52,7 +52,7 @@ h1{margin:6px 0 2px;text-align:center;font:400 34px/1.1 Jua,sans-serif;color:#ff
 .help{margin:10px 0 0;text-align:center;font-size:13px;color:#2a1608cc}
 .modal{position:fixed;inset:0;display:none;place-items:center;background:#2a160866;padding:16px;z-index:10}
 .modal.on{display:grid}
-.card{width:min(100%,380px);background:var(--panel);border-radius:24px;padding:22px 20px;text-align:center;box-shadow:0 12px 40px #0005;animation:cardIn .3s var(--e-boing)}
+.card{max-height:calc(100dvh - 32px);overflow:auto;width:min(100%,380px);background:var(--panel);border-radius:24px;padding:22px 20px;text-align:center;box-shadow:0 12px 40px #0005;animation:cardIn .3s var(--e-boing)}
 @keyframes cardIn{from{transform:scale(.8);opacity:0}}
 .card h2{margin:0 0 6px;font:400 28px Jua,sans-serif}
 .card p{margin:6px 0}
@@ -95,7 +95,7 @@ h1{margin:6px 0 2px;text-align:center;font:400 34px/1.1 Jua,sans-serif;color:#ff
 <li><b>5마리</b>를 이으면 <b>털실 뭉치</b> → 바꾼 고양이가 전부 팡!</li>
 <li>연달아 터지면 <b>콤보</b> 점수가 올라가요.</li>
 </ul>
-<p style="font-size:14px;opacity:.8">점수만큼 코인과 경험치를 받아요. 냥서치와 같은 코인·레벨이에요.</p>
+<p style="font-size:14px;opacity:.8">점수만큼 코인과 경험치를 받아요. 캣타워의 다른 게임과 같은 코인이에요.</p>
 <button class="btn" id="go" type="button">시작하기</button>
 <button class="btn sub" id="shome" type="button">냥서치로 돌아가기</button>
 </div>
@@ -320,7 +320,7 @@ function start(){
 }
 function finish(){
   if(over)return;over=true;playing=false;clearInterval(timer);clearHint();setSel(null);sEnd();
-  const coins=Math.min(80,Math.floor(score/150)),xp=Math.min(40,5+Math.floor(score/400));
+  const coins=Math.min(80,Math.floor(score/60)),xp=score>0?Math.min(40,5+Math.floor(score/250)):0;
   let res,best0;
   const P=NY.update(p=>{best0=p.pangBest|0;p.pangBest=Math.max(best0,score);p.pangPlays=(p.pangPlays|0)+1;res=NY.reward(p,coins,xp,'pang')});
   const x=NY.xpInfo(P.xp),g=NY.xpInfo(P.gxp.pang);

@@ -34,7 +34,7 @@ h1{margin:4px 0 0;text-align:center;font:400 30px/1.1 Jua,sans-serif;color:#fff;
 .evo span{align-self:center;font-size:11px;opacity:.5}
 .modal{position:fixed;inset:0;display:none;place-items:center;background:#2a160866;padding:16px;z-index:10}
 .modal.on{display:grid}
-.card{width:min(100%,380px);background:var(--panel);border-radius:24px;padding:22px 20px;text-align:center;box-shadow:0 12px 40px #0005;animation:cardIn .3s var(--e-boing)}
+.card{max-height:calc(100dvh - 32px);overflow:auto;width:min(100%,380px);background:var(--panel);border-radius:24px;padding:22px 20px;text-align:center;box-shadow:0 12px 40px #0005;animation:cardIn .3s var(--e-boing)}
 @keyframes cardIn{from{transform:scale(.8);opacity:0}}
 .card h2{margin:0 0 6px;font:400 28px Jua,sans-serif}
 .card p{margin:6px 0}
@@ -151,7 +151,7 @@ let W=360,H=540,S=1,dpr=1;   // 화면 크기와 배율 (물리는 360×540 기�
 const BW=360,BH=540,TOP=78;  // TOP: 이 선을 넘으면 위험
 function fit(){
   const wr=$('wrap').getBoundingClientRect();
-  const w=Math.min(wr.width,wr.height*BW/BH);S=w/BW;W=w;H=w*BH/BW;dpr=Math.min(3,devicePixelRatio||1);
+  const w=Math.min(wr.width,wr.height*BW/BH);S=w/BW;W=w;H=w*BH/BW;dpr=Math.min(2,devicePixelRatio||1);
   cv.style.width=W+'px';cv.style.height=H+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
 }
 addEventListener('resize',()=>{fit();draw()});
@@ -163,7 +163,7 @@ const pick=()=>{const top=Math.min(4,Math.max(2,maxT-1));return rnd(top+1)};   /
 function drawNext(){const n=$('nx').getContext('2d');n.clearRect(0,0,76,76);drawCat(n,nxt,38,42,Math.min(26,T[nxt].r*.9+6))}
 function topUI(){const P=NY.load();$('coins').textContent=P.coins|0;$('lv').textContent='뚱냥 Lv.'+NY.lvOf((P.gxp||{}).merge|0);$('best').textContent=(P.mergeBest|0).toLocaleString()}
 if(NY.BETA)$('beta').hidden=false;
-function addBall(k,x,y,vx=0,vy=0){const b={id:uid++,k,r:T[k].r,x,y,px:x-vx,py:y-vy,a:0,born:performance.now(),m:T[k].r*T[k].r,merged:false,blink:0};balls.push(b);return b}
+function addBall(k,x,y,vx=0,vy=0,r0){const b={id:uid++,k,r:r0||T[k].r,tr:T[k].r,hi:0,x,y,px:x-vx,py:y-vy,a:0,born:performance.now(),m:T[k].r*T[k].r,merged:false,blink:0};balls.push(b);return b}
 function drop(){
   if(!playing||!canDrop)return;canDrop=false;
   const r=T[cur].r;const x=Math.max(r+4,Math.min(BW-r-4,aimX));
@@ -174,13 +174,15 @@ function drop(){
 function step(dt){
   const G=1500,sub=4,h=dt/sub;
   for(let s=0;s<sub;s++){
-    for(const b of balls){const vx=(b.x-b.px)*.996,vy=(b.y-b.py)*.996;b.px=b.x;b.py=b.y;b.x+=vx;b.y+=vy+G*h*h;b.a+=vx/b.r}
+    for(const b of balls){let vx=(b.x-b.px)*.996,vy=(b.y-b.py)*.996;const sp=Math.hypot(vx,vy),MX=4;if(sp>MX){vx*=MX/sp;vy*=MX/sp}   // 합칠 때 옆 고양이가 튀어 날아가지 않게
+      if(b.r<b.tr)b.r=Math.min(b.tr,b.r+(b.tr-b.r)*.12+.05);
+      b.px=b.x;b.py=b.y;b.x+=vx;b.y+=vy+G*h*h;b.a+=vx/b.r}
     for(let it=0;it<3;it++){
       for(let i=0;i<balls.length;i++){const a=balls[i];if(a.merged)continue;
         for(let j=i+1;j<balls.length;j++){const b=balls[j];if(b.merged)continue;
           const dx=b.x-a.x,dy=b.y-a.y,rr=a.r+b.r,d2=dx*dx+dy*dy;if(d2>=rr*rr||d2===0)continue;
           if(a.k===b.k){merge(a,b);break}
-          const d=Math.sqrt(d2),ov=(rr-d),nx=dx/d,ny=dy/d,ta=b.m/(a.m+b.m),tb=a.m/(a.m+b.m);
+          const d=Math.sqrt(d2),ov=Math.min(rr-d,2.5),nx=dx/d,ny=dy/d,ta=b.m/(a.m+b.m),tb=a.m/(a.m+b.m);
           a.x-=nx*ov*ta;a.y-=ny*ov*ta;b.x+=nx*ov*tb;b.y+=ny*ov*tb}}
       for(const b of balls){if(b.merged)continue;
         if(b.x<b.r){b.x=b.r;b.px=b.x+(b.x-b.px)*.3}if(b.x>BW-b.r){b.x=BW-b.r;b.px=b.x+(b.x-b.px)*.3}
@@ -194,14 +196,14 @@ function merge(a,b){
   const x=(a.x*a.m+b.x*b.m)/(a.m+b.m),y=(a.y*a.m+b.y*b.m)/(a.m+b.m);
   const vx=((a.x-a.px)+(b.x-b.px))/2,vy=((a.y-a.py)+(b.y-b.py))/2;
   if(a.k===T.length-1){score+=PTS(a.k)*10;sKing();pops.push({x,y,r:a.r*1.6,t:0,txt:'뚱냥왕 둘이 만나 하늘로! +'+PTS(a.k)*10})}
-  else{const k=a.k+1;const nb=addBall(k,x,y,vx,vy);nb.born=performance.now()-2000;nb.pop=1;score+=PTS(k);maxT=Math.max(maxT,k);sMerge(k);pops.push({x,y,r:T[k].r,t:0,txt:'+'+PTS(k)});
+  else{const k=a.k+1;const nb=addBall(k,x,y,vx,vy,Math.max(a.r,b.r));nb.born=performance.now()-2000;nb.pop=1;score+=PTS(k);maxT=Math.max(maxT,k);sMerge(k);pops.push({x,y,r:T[k].r,t:0,txt:'+'+PTS(k)});
     if(k===T.length-1)pops.push({x:BW/2,y:BH*.4,r:0,t:0,txt:'👑 뚱냥왕 탄생!',big:1})}
   $('score').textContent=score.toLocaleString();
 }
 function checkDanger(dt){
   const now=performance.now();
-  const hi=balls.some(b=>now-b.born>1200&&b.y-b.r<TOP&&Math.abs(b.y-b.py)<1.5);
-  danger=hi?danger+dt:Math.max(0,danger-dt*2);
+  let m=0;for(const b of balls){b.hi=(now-b.born>1500&&b.y-b.r<TOP)?b.hi+dt:0;m=Math.max(m,b.hi)}
+  danger=m;
   if(danger>3)finish();
 }
 /* ---------- 그리기 ---------- */
@@ -224,8 +226,8 @@ function draw(){
   if(danger>0&&playing){g.fillStyle=`rgba(224,36,58,${Math.min(.18,danger/12)})`;g.fillRect(0,0,BW,TOP)}
 }
 function loop(t){
-  const dt=Math.min(1/30,(t-last)/1000||0);last=t;
-  if(playing){step(dt);checkDanger(dt)}
+  const dt=Math.min(.1,(t-last)/1000||0);last=t;
+  if(playing){const n=Math.max(1,Math.ceil(dt/(1/60)-.01));for(let i=0;i<n&&playing;i++)step(dt/n);checkDanger(dt)}
   draw();raf=requestAnimationFrame(loop);
 }
 /* ---------- 조작 ---------- */
@@ -245,7 +247,7 @@ function start(){
 }
 function finish(){
   if(over)return;over=true;playing=false;sEnd();
-  const coins=Math.min(100,Math.floor(score/40)),xp=Math.min(45,5+Math.floor(score/80));
+  const coins=Math.min(100,Math.floor(score/40)),xp=score>0?Math.min(45,5+Math.floor(score/80)):0;
   let res,best0;
   const P=NY.update(p=>{best0=p.mergeBest|0;p.mergeBest=Math.max(best0,score);p.mergePlays=(p.mergePlays|0)+1;p.mergeTop=Math.max(p.mergeTop|0,maxT);res=NY.reward(p,coins,xp,'merge')});
   const x=NY.xpInfo(P.xp),gx=NY.xpInfo(P.gxp.merge);

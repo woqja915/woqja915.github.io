@@ -96,6 +96,7 @@ h1{margin:6px 0 2px;text-align:center;font:400 34px/1.1 Jua,sans-serif;color:#ff
 </ul>
 <p style="font-size:14px;opacity:.8">점수만큼 코인과 경험치를 받아요. 냥서치와 같은 코인·레벨이에요.</p>
 <button class="btn" id="go" type="button">시작하기</button>
+<button class="btn sub" id="shome" type="button">냥서치로 돌아가기</button>
 </div>
 </div>
 
@@ -333,8 +334,9 @@ function finish(){
 $('go').onclick=()=>{tone(660,.06);start()};
 $('again').onclick=()=>{tone(660,.06);start()};
 const home=()=>{location.href=NY.home};
-$('back').onclick=()=>{if(playing&&!confirm('지금 판을 그만두고 냥서치로 돌아갈까요? 이번 판 점수는 받지 못해요.'))return;home()};
-$('ehome').onclick=home;
+if(NY.BETA){$('back').textContent='‹ 캣타워';$('ehome').textContent=$('shome').textContent='캣타워로 돌아가기'}
+$('back').onclick=()=>{if(playing&&!confirm('지금 판을 그만두고 나갈까요? 이번 판 점수는 받지 못해요.'))return;home()};
+$('ehome').onclick=$('shome').onclick=home;
 addEventListener('resize',()=>{if(G.length)layout()});
 topUI();layout();
 window.__T={get G(){return G},findMove,trySwap,get score(){return score},set timeLeft(v){timeLeft=v},get busy(){return busy},get playing(){return playing}};

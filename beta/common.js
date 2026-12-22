@@ -29,9 +29,101 @@
     let g0=0,g1=0,gup=0;
     if(game){P.gxp=P.gxp||{};g0=lvOf(P.gxp[game]);P.gxp[game]=(P.gxp[game]|0)+xp;g1=lvOf(P.gxp[game]);for(let L=g0+1;L<=g1;L++)gup+=5+2*L}
     P.coins=(P.coins|0)+coins+up+gup;
+    if(game){P.gst=P.gst&&typeof P.gst==='object'?P.gst:{};const g=P.gst[game]=P.gst[game]&&typeof P.gst[game]==='object'?P.gst[game]:{};
+      g.n=(g.n|0)+1;g.coins=(g.coins|0)+coins+gup;g.xp=(g.xp|0)+xp;g.last=Date.now()}   // 게임별 기록: 판 수, 번 코인, 경험치
     return{lv0,lv1,up,g0,g1,gup};
   }
   const xpInfo=x=>{const L=lvOf(x),a=lvAt(L),b=lvAt(L+1);return{L,cur:(x|0)-a,need:b-a,pct:Math.round(((x|0)-a)/(b-a)*100)}};
     const GAMES={search:'냥서치',pang:'냥이 퐁퐁',merge:'뚱냥 만들기',room:'냥이네 방',jump:'냥슝 와르르',run:'냥냥 질주'};
-  window.NY={GAMES,BETA,KEY,lvAt,lvOf,load,update,reward,xpInfo,home:'../'};
+
+  /* ---------- 캣타워 창: 냥서치의 출석·랭킹·선물함·옵션 화면을 투명한 창으로 띄워요 ----------
+     kind: att | rank | gift | opt | notes, g: 랭킹 게임(total|search|pang|merge|jump|run|room) */
+  function svc(kind,o={}){
+    if(document.getElementById('nysvc'))return;
+    const base=o.base!=null?o.base:'../';
+    const w=document.createElement('div');w.id='nysvc';
+    w.style.cssText='position:fixed;inset:0;z-index:9999;background:#2a160840;display:grid;place-items:center';
+    w.innerHTML='<div style="font:400 18px Jua,sans-serif;color:#fff;text-shadow:0 2px 6px #0008">불러오는 중…</div>';
+    const f=document.createElement('iframe');f.title='캣타워';f.src=base+'search/?svc='+kind+(o.g?'&g='+o.g:'')+(o.auto?'&auto=1':'');
+    if(o.auto){w.style.background='transparent';w.style.pointerEvents='none';f.style.pointerEvents='none';w.firstChild.textContent=''}
+    f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:transparent;opacity:0;transition:opacity .15s';
+    f.setAttribute('allowtransparency','true');w.append(f);document.body.append(w);
+    const done=()=>{removeEventListener('message',on);w.remove();o.onclose&&o.onclose()};
+    const on=e=>{if(e.origin!==location.origin||e.source!==f.contentWindow)return;const m=e.data&&e.data.ny;
+      if(m==='ready'){f.style.opacity='1';w.style.background='transparent';w.style.pointerEvents='';f.style.pointerEvents='';w.firstChild&&w.firstChild.remove()}
+      if(m==='close')done()};
+    addEventListener('message',on);
+    setTimeout(()=>{if(w.isConnected&&f.style.opacity!=='1'){if(o.auto)return done();f.style.display='none';w.firstChild.textContent='열지 못했어요 · 눌러서 닫기';w.onclick=done}},12000);
+  }
+
+  /* ---------- 게임별 상점 · 칭호 · 기록 ----------
+     NY.panel.init(game,{shop,ach,rec}) 뒤에 NY.panel.open('shop'|'ach'|'rec'), 상점 물건은 NY.inv / NY.use 로 써요.
+     shop: [{id,name,desc,price,icon,kind:'cons'|'perm',max}]  ach: [{id,title,desc,ok:P=>bool,coins}]  rec: P=>[[이름,값],…] */
+  const inv=(game,id,P)=>{P=P||load();return((P.inv||{})[game]||{})[id]|0};
+  function use(game,id){let ok=false;update(P=>{const g=(P.inv=P.inv||{})[game]=P.inv[game]||{};if((g[id]|0)>0){g[id]--;ok=true}});return ok}
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let PC=null,PG='',pcb=null;
+  function css(){if(document.getElementById('nypcss'))return;const st=document.createElement('style');st.id='nypcss';st.textContent=`
+#nyp{position:fixed;inset:0;z-index:9000;display:none;place-items:center;background:#2a160866;padding:16px}
+#nyp.on{display:grid}
+#nyp .c{width:min(440px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:#fff7ef;color:#2a1608;border-radius:24px;padding:18px 16px 14px;box-shadow:0 10px 0 #0002,0 20px 40px #0004;font:15px/1.45 "Gowun Dodum",system-ui,sans-serif}
+#nyp h2{margin:0 0 4px;font:400 24px Jua,sans-serif;text-align:center}
+#nyp .sub{margin:0 0 12px;text-align:center;font-size:13px;opacity:.75}
+#nyp .it{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:10px;margin-bottom:8px;box-shadow:0 2px 0 #0001}
+#nyp .ic{width:44px;height:44px;border-radius:12px;background:#ffe9c7;display:grid;place-items:center;font-size:24px}
+#nyp .it b{display:block;font:400 17px Jua,sans-serif}
+#nyp .it small{display:block;font-size:12.5px;opacity:.75}
+#nyp .bt{all:unset;cursor:pointer;min-width:70px;text-align:center;padding:8px 10px;border-radius:12px;background:#ff9f4a;color:#fff;font:400 15px Jua,sans-serif;white-space:nowrap}
+#nyp .bt.off{background:#2a160826;color:#2a160899;cursor:default}
+#nyp .bt.on{background:#3aa55a}
+#nyp .it.got{opacity:.6}
+#nyp .rr{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;background:#fff;border-radius:12px;margin-bottom:6px}
+#nyp .rr span{opacity:.75}#nyp .rr b{font:400 17px Jua,sans-serif}
+#nyp .x{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;text-align:center;margin-top:10px;padding:12px;border-radius:16px;background:#2a1608;color:#fff;font:400 18px Jua,sans-serif}
+#nyp .pill{display:inline-flex;gap:6px;align-items:center;padding:4px 12px;border-radius:999px;background:#2a1608;color:#fff;font:400 15px Jua,sans-serif}
+#nyp .ttl{display:inline-block;padding:1px 8px;border-radius:999px;background:linear-gradient(135deg,#ffd36b,#ff9f4a);color:#2a1608;font-size:12px;margin-left:4px}`;document.head.append(st)}
+  function pInit(game,cfg){PG=game;PC=cfg||{};css();
+    if(!document.getElementById('nyp')){const d=document.createElement('div');d.id='nyp';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.innerHTML='<div class="c"></div>';
+      d.addEventListener('click',e=>{if(e.target===d)close();const b=e.target.closest('[data-a]');if(b)act(b.dataset.a,b.dataset.id)});document.body.append(d)}}
+  let cur='';
+  function close(){const d=document.getElementById('nyp');if(d)d.classList.remove('on');cur='';pcb&&pcb()}
+  const toast=m=>{let t=document.getElementById('nyptoast');if(!t){t=document.createElement('div');t.id='nyptoast';t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9100;background:#2a1608;color:#fff;padding:10px 16px;border-radius:14px;font:15px "Gowun Dodum",sans-serif;max-width:90vw;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none';document.body.append(t)}
+    t.textContent=m;t.style.opacity='1';clearTimeout(t._h);t._h=setTimeout(()=>t.style.opacity='0',1800)};
+  function act(a,id){
+    if(a==='close')return close();
+    if(a==='buy'){const it=(PC.shop||[]).find(x=>x.id===id);if(!it)return;let msg='';
+      update(P=>{const g=(P.inv=P.inv||{})[PG]=P.inv[PG]||{};const have=g[id]|0,max=it.kind==='perm'?1:(it.max||9);
+        if(have>=max){msg=it.kind==='perm'?'이미 가지고 있어요':`${it.name}은(는) ${max}개까지 가질 수 있어요`;return}
+        if((P.coins|0)<it.price){msg=`코인이 ${it.price-(P.coins|0)}개 모자라요`;return}
+        P.coins-=it.price;g[id]=have+1;msg=`${it.name}을(를) 샀어요!`});toast(msg);render()}
+    if(a==='claim'){const it=(PC.ach||[]).find(x=>x.id===id);if(!it)return;let msg='';
+      update(P=>{const g=(P.ach=P.ach||{})[PG]=P.ach[PG]||{};if(g[id]||!it.ok(P))return;g[id]=Date.now();P.coins=(P.coins|0)+(it.coins|0);msg=`업적 달성! 코인 ${it.coins|0}개와 칭호 「${it.title}」을 받았어요`});if(msg)toast(msg);render()}
+    if(a==='equip'){const it=(PC.ach||[]).find(x=>x.id===id);if(!it)return;
+      update(P=>{if(P.gtitle===it.title){P.gtitle=''}else{P.gtitle=it.title;P.eq=P.eq&&typeof P.eq==='object'?P.eq:{};P.eq.title=''}});
+      toast(load().gtitle?`대표 칭호를 「${it.title}」(으)로 바꿨어요. 랭킹에 보여요`:'대표 칭호를 뗐어요');render()}
+  }
+  function render(){
+    const d=document.getElementById('nyp');if(!d||!cur)return;const P=load(),c=d.firstChild,name=GAMES[PG]||'';let h='';
+    if(cur==='shop'){
+      h=`<h2>${esc(name)} 상점</h2><p class="sub"><span class="pill">🪙 ${(P.coins|0).toLocaleString()}</span> · 코인은 캣타워의 모든 게임이 같이 써요</p>`;
+      h+=(PC.shop||[]).map(it=>{const have=inv(PG,it.id,P),max=it.kind==='perm'?1:(it.max||9),full=have>=max;
+        return`<div class="it"><span class="ic">${it.icon||'🎁'}</span><div><b>${esc(it.name)}</b><small>${esc(it.desc)}${it.kind==='perm'?(have?' · 가지고 있어요':''):` · 보유 ${have}/${max}`}</small></div>`+
+          (full?`<span class="bt off">${it.kind==='perm'?'보유 중':'가득'}</span>`:`<button class="bt${(P.coins|0)<it.price?' off':''}" data-a="buy" data-id="${it.id}">🪙${it.price}</button>`)+'</div>'}).join('')||'<p class="sub">아직 파는 물건이 없어요</p>';
+    }
+    if(cur==='ach'){const g=(P.ach||{})[PG]||{};const n=(PC.ach||[]).filter(x=>g[x.id]).length;
+      h=`<h2>${esc(name)} 칭호 · 업적</h2><p class="sub">업적을 이루면 코인과 칭호를 받아요 (${n}/${(PC.ach||[]).length}) · 대표 칭호는 랭킹에 보여요</p>`;
+      h+=(PC.ach||[]).map(it=>{const got=!!g[it.id],can=!got&&it.ok(P),eq=P.gtitle===it.title;
+        const bt=got?`<button class="bt${eq?' on':''}" data-a="equip" data-id="${it.id}">${eq?'대표 칭호':'칭호 걸기'}</button>`:can?`<button class="bt" data-a="claim" data-id="${it.id}">받기 🪙${it.coins|0}</button>`:`<span class="bt off">🪙${it.coins|0}</span>`;
+        return`<div class="it${got?'':' '}"><span class="ic">${got?'🏅':can?'🎁':'🔒'}</span><div><b>${esc(it.title)}</b><small>${esc(it.desc)}</small></div>${bt}</div>`}).join('');
+    }
+    if(cur==='rec'){const st=(P.gst||{})[PG]||{},x=xpInfo((P.gxp||{})[PG]|0);
+      const rows=[[name+' 레벨',`Lv.${x.L} (${x.cur}/${x.need})`],...(PC.rec?PC.rec(P):[]),['이 게임에서 번 코인',(st.coins|0).toLocaleString()],['받은 경험치',(st.xp|0).toLocaleString()]];
+      h=`<h2>${esc(name)} 기록</h2><p class="sub">이 기기에 저장된 내 기록이에요</p>`+rows.map(([k,v])=>`<div class="rr"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('');
+    }
+    c.innerHTML=h+'<button class="x" data-a="close">닫기</button>';
+  }
+  function open(kind,cb){if(kind==='rank'){svc('rank',{g:PG,onclose:cb});return}pcb=cb||null;cur=kind;render();document.getElementById('nyp').classList.add('on')}
+  // 대표 칭호 목록 (냥서치 랭킹이 이 이름만 보여 줘요: 냥서치 index.html의 GT_NAMES와 같게)
+  const panel={init:pInit,open,close,render};
+  window.NY={GAMES,BETA,KEY,lvAt,lvOf,load,update,reward,xpInfo,home:'../',svc,panel,inv,use};
 })();

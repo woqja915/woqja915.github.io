@@ -46,16 +46,16 @@ button.chip:focus-visible,.back:focus-visible,.mute:focus-visible{outline:3px so
 .filter.on{display:flex}
 .filter button{all:unset;cursor:pointer;padding:0 6px;font-size:15px}
 .list{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 6px;scroll-snap-type:x proximity;scrollbar-width:thin}
-.it{all:unset;cursor:pointer;flex:none;width:88px;scroll-snap-align:start;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 2px #2a160822;padding:4px 4px 6px;text-align:center;position:relative}
-.it.sel{box-shadow:inset 0 0 0 3px #e8862a;background:#fff4e2}
-.it:focus-visible{outline:2px solid #2a1608}
-.it img{display:block;width:80px;height:64px;margin:0 auto}
-.it .nm{display:block;font:400 13px/1.2 Jua,sans-serif;height:31px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
-.it .pr{display:flex;align-items:center;justify-content:center;gap:3px;font:400 13px Jua,sans-serif;margin-top:2px}
-.it .pr.own{color:#3d7d22}.it .pr.on{color:#c2185b}
-.it .cz{display:block;font-size:11px;color:#2a160899;line-height:1.2}
-.it.lock img{filter:grayscale(1) opacity(.45)}
-.it .lk{position:absolute;top:22px;left:50%;transform:translateX(-50%);font-size:20px}
+.list .it{all:unset;cursor:pointer;flex:none;width:88px;scroll-snap-align:start;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 2px #2a160822;padding:4px 4px 6px;text-align:center;position:relative}
+.list .it.sel{box-shadow:inset 0 0 0 3px #e8862a;background:#fff4e2}
+.list .it:focus-visible{outline:2px solid #2a1608}
+.list .it img{display:block;width:80px;height:64px;margin:0 auto}
+.list .it .nm{display:block;font:400 13px/1.2 Jua,sans-serif;height:31px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.list .it .pr{display:flex;align-items:center;justify-content:center;gap:3px;font:400 13px Jua,sans-serif;margin-top:2px}
+.list .it .pr.own{color:#3d7d22}.list .it .pr.on{color:#c2185b}
+.list .it .cz{display:block;font-size:11px;color:#2a160899;line-height:1.2}
+.list .it.lock img{filter:grayscale(1) opacity(.45)}
+.list .it .lk{position:absolute;top:22px;left:50%;transform:translateX(-50%);font-size:20px}
 .act{display:flex;align-items:center;gap:8px;min-height:58px;padding:6px 6px 0;border-top:2px dashed #2a160818}
 .act .info{flex:1;font-size:13px;line-height:1.35}
 .act .info b{font:400 16px Jua,sans-serif}
@@ -94,6 +94,10 @@ button.chip:focus-visible,.back:focus-visible,.mute:focus-visible{outline:3px so
 .gc small{display:block;font-size:11.5px;line-height:1.3;color:#2a1608bb;word-break:keep-all}
 .gc .ok{color:#3d7d22;font:400 12px Jua,sans-serif}
 @media(max-width:360px){.gb{grid-template-columns:repeat(2,1fr)}}
+.gbar{display:flex;justify-content:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+.gbar button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:3px;padding:5px 12px;border-radius:999px;background:#fff7ef;color:var(--ink);box-shadow:0 3px 0 #8a4a1c33;font:400 14px Jua,sans-serif;white-space:nowrap}
+.gbar button:focus-visible{outline:2px solid #2a1608;outline-offset:2px}
+@media(max-height:860px){.app{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}.beta{margin-top:4px}.head{margin:4px 0}.panel{margin-top:8px}.list{padding:6px 2px 4px}.act{min-height:50px}.gbar{margin-top:5px}.gbar button{padding:3px 11px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
@@ -129,6 +133,11 @@ button.chip:focus-visible,.back:focus-visible,.mute:focus-visible{outline:3px so
 <div class="filter" id="filter"><span id="filterT"></span><button type="button" id="filterX" aria-label="자리 고르기 그만">✕</button></div>
 <div class="list" id="list"></div>
 <div class="act" id="act"></div>
+</div>
+<div class="gbar" id="gbar">
+<button type="button" id="gRank">🏆 랭킹</button>
+<button type="button" id="gAch">🏅 칭호</button>
+<button type="button" id="gRec">📊 기록</button>
 </div>
 </div>
 <div class="toast" id="toast" aria-live="polite"></div>
@@ -234,7 +243,7 @@ function norm(r){
   SK.forEach(k=>{const id=s0[k];if(id&&own.includes(id)&&fits(IT[id],k)&&!used.has(id)){slots[k]=id;used.add(id)}else slots[k]=DEF_SLOTS[k]});
   const guests={};if(r.guests&&typeof r.guests==='object')GUESTS.forEach(g=>{if(r.guests[g.id])guests[g.id]=+r.guests[g.id]||1});
   const xd=r.xpDay&&typeof r.xpDay==='object'?{d:String(r.xpDay.d||''),n:r.xpDay.n|0}:{d:'',n:0};
-  return {v:1,own,slots,guests,fed:typeof r.fed==='string'?r.fed:'',gift:typeof r.gift==='string'?r.gift:'',xpDay:xd,cozy:r.cozy|0,best:r.best|0,seen:r.seen?1:0};
+  return {v:1,own,slots,guests,fed:typeof r.fed==='string'?r.fed:'',gift:typeof r.gift==='string'?r.gift:'',xpDay:xd,cozy:r.cozy|0,best:r.best|0,fedN:Math.max(r.fedN|0,r.fed?1:0),seen:r.seen?1:0};
 }
 const cozyOf=R=>SK.reduce((a,k)=>a+(R.slots[k]?IT[R.slots[k]].c:0),0);
 function fix(p){const R=norm(p.room);R.cozy=cozyOf(R);R.best=Math.max(R.best|0,R.cozy);p.room=R;return R}
@@ -619,7 +628,7 @@ function removeSlot(slot){
   return ok;
 }
 function feed(){
-  let ok=false,gx=null;save((p,r)=>{if(r.fed===today())return;r.fed=today();ok=true;gx=giveXp(p,r,10)});
+  let ok=false,gx=null;save((p,r)=>{if(r.fed===today())return;r.fed=today();r.fedN=(r.fedN|0)+1;ok=true;gx=giveXp(p,r,10)});
   if(!ok){toast('오늘은 밥을 먹었어요. 내일 또 줘요!');sNo();return false}
   bowl={x:200,full:1};fedNow=true;tone(700,.06);tone(900,.08,'sine',.1,.08);xpNote(gx,'밥을 줬어요');
   if(cat.st!=='flee'){if(cat.act&&cat.act.end)cat.act.end();cat.act=null;cat.y=GY;fedNow=false;go({id:'bowl'});cat.target='bowl'}
@@ -685,6 +694,28 @@ cv.addEventListener('pointerdown',e=>{
   slotF=hitK;const cur=R.slots[hitK];selId=cur&&cur!==DEF_SLOTS[hitK]?cur:null;renderList();
 });
 
+/* ---------- 랭킹 · 칭호 · 기록 ---------- */
+const rOf=P=>{const r=norm(P.room);r.best=Math.max(r.best|0,cozyOf(r));return r};
+const nGuest=r=>Object.keys(r.guests).length;
+const ACH=[
+ {id:'r_first',title:'방 꾸미기 새내기',desc:'방 물건을 처음으로 하나 사요',ok:P=>rOf(P).own.length>=3,coins:20},
+ {id:'r_own10',title:'방 물건 수집가',desc:'방 물건을 10개 모아요',ok:P=>rOf(P).own.length>=10,coins:50},
+ {id:'r_cozy100',title:'아늑한 방 주인',desc:'방의 아늑함을 100까지 올려요',ok:P=>rOf(P).best>=100,coins:30},
+ {id:'r_cozy200',title:'포근포근 방 장인',desc:'방의 아늑함을 200까지 올려요',ok:P=>rOf(P).best>=200,coins:70},
+ {id:'r_cozy300',title:'꿈의 방 건축냥',desc:'방의 아늑함을 300까지 올려요',ok:P=>rOf(P).best>=300,coins:120},
+ {id:'r_guest3',title:'방 손님 맞이꾼',desc:'손님 고양이 3마리를 방에 맞이해요',ok:P=>nGuest(rOf(P))>=3,coins:50},
+ {id:'r_guest6',title:'손님 북적 방',desc:'손님 고양이 6마리를 모두 맞이해요',ok:P=>nGuest(rOf(P))>=GUESTS.length,coins:150},
+ {id:'r_feed7',title:'방 밥당번',desc:'냥이에게 밥을 7일 줘요',ok:P=>rOf(P).fedN>=7,coins:60}
+];
+const REC=P=>{const r=rOf(P),placed=SK.filter(k=>r.slots[k]&&r.slots[k]!==DEF_SLOTS[k]).length;
+  return [['지금 아늑함',cozyOf(r)],['최고 아늑함',r.best],['가진 물건',`${r.own.length} / ${ITEMS.length}개`],['방에 놓은 물건',placed+'개'],
+    ['만난 손님',`${nGuest(r)} / ${GUESTS.length}마리`],['밥 준 날',(r.fedN|0)+'일']]};
+NY.panel.init('room',{shop:[],ach:ACH,rec:REC});
+const panelBack=()=>{R=norm(NY.load().room);topUI();renderList()};
+$('gRank').onclick=()=>{tone(660,.06);NY.panel.open('rank',panelBack)};
+$('gAch').onclick=()=>{tone(660,.06);NY.panel.open('ach',panelBack)};
+$('gRec').onclick=()=>{tone(660,.06);NY.panel.open('rec',panelBack)};
+
 /* ---------- 시작 ---------- */
 const home=()=>{location.href=NY.home};
 $('back').onclick=home;$('ihome').onclick=home;
@@ -704,7 +735,7 @@ requestAnimationFrame(frame);
 window.__R={get P(){return norm(NY.load().room)},items:ITEMS,buy,place,remove:removeSlot,feed,openGift,get cozy(){return cozyOf(R)},
   get cat(){return {x:cat.x,y:cat.y,state:cat.st,target:cat.target,pose:cat.pose}},checkGuests,act:forceAct,pet:petCat,
   setToday(d){dayOverride=d;topUI();renderList()},get today(){return today()},select(id){selId=id;setDeco(true,true)},deco:setDeco,
-  get xpDay(){return norm(NY.load().room).xpDay},guests:GUESTS};
+  get xpDay(){return norm(NY.load().room).xpDay},guests:GUESTS,ach:ACH,rec:REC};
 }
 </script>
 </body>

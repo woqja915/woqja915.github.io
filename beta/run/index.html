@@ -53,7 +53,21 @@ h1{margin:4px 0 0;text-align:center;font:400 30px/1.1 Jua,sans-serif;color:#fff;
 .newrec{display:inline-block;margin:2px 0 4px;padding:2px 12px;border-radius:999px;background:#e0243a;color:#fff;font:400 16px Jua,sans-serif;animation:pop .5s var(--e-boing) both .2s}
 @keyframes pop{from{transform:scale(.3);opacity:0}}
 kbd{font:inherit;padding:0 5px;border-radius:5px;background:#2a160814;border:1px solid #2a160833}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 0}
+.mini.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mini button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;padding:7px 2px;border-radius:12px;background:#2a160812;color:var(--ink);font:400 14px Jua,sans-serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini button:active{transform:translateY(1px)}
+.mini button .dot{position:absolute;top:3px;right:5px;width:8px;height:8px;border-radius:50%;background:#e0243a}
+.items{display:grid;gap:6px;margin:8px 0 0;text-align:left}
+.items:empty{display:none}
+.itm{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:12px;background:#2a16080d;font-size:13.5px;line-height:1.3}
+button.itm{cursor:pointer}
+.itm .ic{font-size:20px;flex:none}
+.itm .tx{flex:1}
+.itm .sw{flex:none;padding:2px 9px;border-radius:999px;background:#2a160826;color:#2a1608aa;font:400 13px Jua,sans-serif}
+.itm.on{background:#dcecff}.itm.on .sw{background:#2c6db5;color:#fff}
 @media (max-height:700px){h1{display:none}}
+@media (max-height:760px){.card{padding:16px 16px}.card h2{font-size:24px}.card p{margin:4px 0;font-size:14.5px;line-height:1.4}.how{font-size:13.5px;line-height:1.4;margin:6px 0}.how li{margin:2px 0}.itm{padding:4px 10px}.btn{padding:11px;font-size:19px;margin-top:8px}.mini{margin-top:8px}}
 @media (max-height:560px){.beta{display:none}.help{display:none}}
 @media (prefers-reduced-motion:reduce){.card,.newrec{animation:none}}
 </style>
@@ -90,7 +104,9 @@ kbd{font:inherit;padding:0 5px;border-radius:5px;background:#2a160814;border:1px
 <li>주운 <b>생선 코인</b>은 그대로 캣타워 코인이 돼요. 멀리 갈수록 경험치도 많이 받아요.</li>
 </ul>
 <p class="best" id="sbest">최고 기록 0m</p>
+<div class="items" id="sitems"></div>
 <button class="btn" id="go" type="button">달리기 시작</button>
+<div class="mini"><button type="button" data-p="rank">🏆 랭킹</button><button type="button" data-p="shop">🛒 상점</button><button type="button" data-p="ach">🏅 칭호</button><button type="button" data-p="rec">📊 기록</button></div>
 <button class="btn sub" id="shome" type="button">캣타워로 돌아가기</button>
 </div>
 </div>
@@ -112,6 +128,7 @@ kbd{font:inherit;padding:0 5px;border-radius:5px;background:#2a160814;border:1px
 <p id="emsg"></p>
 <div class="rw" id="erw"></div>
 <button class="btn" id="again" type="button">한 판 더</button>
+<div class="mini two"><button type="button" data-p="rank">🏆 랭킹</button><button type="button" data-p="ach">🏅 칭호</button></div>
 <button class="btn sub" id="ehome" type="button">캣타워로 돌아가기</button>
 </div>
 </div>
@@ -181,8 +198,10 @@ const KIND={
 let state='menu',t=0,ticks=0,catX=0,y=0,vy=0,onGround=true,holding=false,holdT=0,jumpBuf=0,jumpQ=false,duckHeld=false,duckT=0,ducking=false,hiJump=false;
 let obs=[],coins=[],fx=[],got=0,coinStreak=0,coinStreakT=0,nextT=0,lastNeed='jump',deadT=0,mile=0,bestM=0,result=null,paused=false,manual=false,auto=false,autoHoldT=0,deathCause='';
 let uid=1;
+// 상점 물건: invT 무적 남은 시간, revived 이번 판 부활 썼는지, magT 자석 남은 시간, boost 출발 부스트 중
+let autoOffAt=0,invT=0,revived=false,reviveOK=true,magT=0,boost=false,used={},useMag=false,useBoost=localStorage.getItem('nyang-run-boost')!=='0';
 function loadBest(){const P=NY.load();return P.runBest|0}
-function topUI(){const P=NY.load();$('coins').textContent=P.coins|0;$('lv').textContent='질주 Lv.'+NY.lvOf((P.gxp||{}).run|0);$('lv').title='종합 Lv.'+NY.lvOf(P.xp);bestM=P.runBest|0;$('best').textContent=bestM+'m';$('sbest').textContent=bestM?`최고 기록 ${bestM}m · ${P.runPlays|0}판 달렸어요`:'첫 기록에 도전해요!'}
+function topUI(){const P=NY.load();renderItems(P);markAch(P);$('coins').textContent=P.coins|0;$('lv').textContent='질주 Lv.'+NY.lvOf((P.gxp||{}).run|0);$('lv').title='종합 Lv.'+NY.lvOf(P.xp);bestM=P.runBest|0;$('best').textContent=bestM+'m';$('sbest').textContent=bestM?`최고 기록 ${bestM}m · ${P.runPlays|0}판 달렸어요`:'첫 기록에 도전해요!'}
 if(NY.BETA)$('beta').hidden=false;
 
 function reset(s){
@@ -191,8 +210,13 @@ function reset(s){
   obs=[];coins=[];fx=[];got=0;coinStreak=0;coinStreakT=0;nextT=2.2;lastNeed='jump';deadT=0;mile=0;result=null;paused=false;deathCause='';autoHoldT=0;
   bestM=loadBest();
 }
-function start(s){
-  reset(s);state='run';acc=0;last=performance.now();
+function start(s,o){
+  reset(s);o=o||{};
+  invT=0;revived=false;magT=0;boost=false;reviveOK=o.revive!==false;used={magnet:0,boost:0,revive:0};
+  if((o.magnet!=null?o.magnet:useMag)&&NY.use('run','magnet')){magT=20;used.magnet=1}
+  if((o.boost!=null?o.boost:useBoost)&&NY.inv('run','boost')>0){boost=true;used.boost=1}
+  if(!NY.inv('run','magnet'))useMag=false;
+  state='run';acc=0;last=performance.now();
   ['startm','endm','pausem'].forEach(id=>$(id).classList.remove('on'));
   $('heart').classList.remove('off');$('got').textContent='0';$('help').textContent='누르면 점프 · 길게 누르면 높이 점프 · 아래로 쓸면 숙이기';
   fit();
@@ -233,13 +257,15 @@ function addCoinArc(o){ // 짧은 점프 궤적을 따라 장애물 위로 무�
 function generate(){
   while(nextT<t+4.2){
     const k=chooseKind(),o=addObs(k,nextT);
-    if(o.need!=='duck'&&rnd()<(t<20?.2:.14))addCoinArc(o);
+    // 자석 츄르 중에는 코인이 더 자주 나와요 (난수를 똑같이 한 번씩만 써서 장애물 배치는 그대로)
+    const cm=magT>0?2:1;
+    if(o.need!=='duck'&&rnd()<(t<20?.2:.14)*cm)addCoinArc(o);
     const d=Math.min(1,t/75);
     const gap=passTime(o,o.T)+RECOVER[o.need]+(1.25-1.05*d)+rnd()*(1.1-.6*d);
     const T2=o.T+gap;
     // 넉넉한 틈에는 코인 줄
     const free0=o.T+passTime(o,o.T)+RECOVER[o.need]*.6,free1=T2-.35;
-    if(free1-free0>.45&&rnd()<.3)addCoinRow(free0,free1);
+    if(free1-free0>.45&&rnd()<.3*cm)addCoinRow(free0,free1);
     lastNeed=o.need;nextT=T2;
   }
 }
@@ -251,7 +277,10 @@ function tick(){
   if(state==='dead'){deadT+=DT;y+=vy*DT;vy-=GRAV*DT;if(deadT>=.9&&!result)finish();return}
   if(state!=='run')return;
   ticks++;t=ticks*DT;catX=DAt(t);
+  if(invT>0)invT=Math.max(0,invT-DT);
+  if(boost&&catX>=100*PER_M){boost=false;invT=Math.max(invT,.8);fx.push({k:'m',x:catX,y:110,life:1,txt:'부스트 끝!'})}
   generate();
+  if(autoOffAt&&ticks>=autoOffAt){auto=false;autoOffAt=0;duckHeld=false;holding=false}
   if(auto)autoPilot();
   // 입력
   if(jumpQ){jumpBuf=BUF;jumpQ=false}
@@ -274,34 +303,47 @@ function tick(){
   // 장애물 부딪힘 (조금 너그럽게)
   const cx0=catX+CB,cx1=catX+CF+(ducking&&onGround?4:0),cy0=y,cy1=y+(ducking?DUCK_H:CAT_H);
   for(const o of obs){
+    if(o.gone)continue;
     const ox=obsX(o);if(ox>cx1+2||ox+o.w<cx0)continue;
     let oy0=o.y0,oy1=o.y0+o.h;
     if(o.k==='balloon'){const b=Math.sin(t*2.2+o.ph)*2;oy0+=2+b;oy1+=b}
     const m=2;
-    if(ox+m<cx1&&ox+o.w-m>cx0&&oy0+(o.k==='puddle'?0:m)<cy1&&oy1-m>cy0){die(o);return}
+    if(ox+m<cx1&&ox+o.w-m>cx0&&oy0+(o.k==='puddle'?0:m)<cy1&&oy1-m>cy0){
+      if(invT>0||boost){o.gone=true;fx.push({k:'p',x:ox+o.w/2,y:o.y0+o.h/2,life:.4});sweep(700,1400,.08,'triangle',.05);continue}
+      if(die(o))return}
   }
   // 코인
   const ccx=catX+(CB+CF)/2,ccy=y+(ducking?DUCK_H:CAT_H)/2;
   coinStreakT-=DT;if(coinStreakT<0)coinStreak=0;
+  if(magT>0){magT=Math.max(0,magT-DT);for(const c of coins){if(c.got)continue;const dx=c.x-ccx;if(dx<170&&dx>-40){c.x+=(ccx-c.x)*.2;c.y+=(ccy-c.y)*.2}}}
   for(const c of coins){if(c.got)continue;if(Math.abs(c.x-ccx)<(CW/2+9)&&Math.abs(c.y-ccy)<((ducking?DUCK_H:CAT_H)/2+9)){c.got=true;got++;coinStreak++;coinStreakT=.4;sCoin(coinStreak);fx.push({k:'c',x:c.x,y:c.y,life:.45});$('got').textContent=got}}
   // 지나간 것 치우기
   const back=catX-CAT_SX-80;
-  obs=obs.filter(o=>obsX(o)+o.w>back);coins=coins.filter(c=>c.x>back&&!(c.got&&c.x<catX-20));
+  obs=obs.filter(o=>!o.gone&&obsX(o)+o.w>back);coins=coins.filter(c=>c.x>back&&!(c.got&&c.x<catX-20));
   // 100m마다
   const m=Math.floor(catX/PER_M);if(Math.floor(m/100)>mile){mile=Math.floor(m/100);sMile();fx.push({k:'m',x:catX+120,y:110,life:1.2,txt:mile*100+'m!'})}
 }
 function die(o){
+  // 부활 방석: 한 판에 한 번, 가지고 있으면 그 자리에서 1.5초 무적으로 이어 달려요 (가까운 장애물은 치워요)
+  if(!revived&&reviveOK&&NY.use('run','revive')){
+    revived=true;used.revive=1;invT=1.5;holding=false;
+    for(const q of obs)if(q===o||q.T<t+2.1)q.gone=true;
+    fx.push({k:'m',x:catX,y:110,life:1.2,txt:'💖 부활!'});[523,784,1047].forEach((f,i)=>tone(f,.12,'triangle',.08,i*.07));
+    return false;
+  }
   state='dead';deadT=0;vy=420;deathCause=o.k;sHit();shake=RM?0:8;holding=false;duckHeld=false;
   $('heart').classList.add('off');
+  return true;
 }
 function dist(){return Math.floor(catX/PER_M)}
 function finish(){
   if(result)return;
   const m=dist(),coinR=Math.min(COIN_CAP,got),xp=Math.min(XP_CAP,Math.floor(m/20));
   let res,best0=0,plays=0;
-  const P=NY.update(p=>{best0=p.runBest|0;p.runBest=Math.max(best0,m);p.runPlays=(p.runPlays|0)+1;plays=p.runPlays;res=NY.reward(p,coinR,xp,'run')});
+  const P=NY.update(p=>{best0=p.runBest|0;p.runBest=Math.max(best0,m);p.runPlays=(p.runPlays|0)+1;plays=p.runPlays;
+    p.runTotal=(p.runTotal|0)+m;p.runCoinMax=Math.max(p.runCoinMax|0,got);p.runCoinSum=(p.runCoinSum|0)+got;if(used.revive)p.runRevives=(p.runRevives|0)+1;res=NY.reward(p,coinR,xp,'run')});
   const rec=m>best0&&m>0;
-  result={dist:m,got,coins:coinR,xp,best:Math.max(best0,m),newRecord:rec,cause:deathCause,ticks,seed};
+  result={dist:m,got,coins:coinR,xp,best:Math.max(best0,m),newRecord:rec,cause:deathCause,ticks,seed,used:{...used}};
   state='over';
   const x=NY.xpInfo(P.xp),gi=NY.xpInfo(P.gxp.run);
   const CN={box:'상자',box2:'상자 더미',stack:'쌓인 상자',pot:'화분',puddle:'물웅덩이',bird:'참새',balloon:'풍선'};
@@ -343,6 +385,7 @@ const pend=e=>{if(!ptr||e.pointerId!==ptr.id)return;ptr=null;release()};
 $('wrap').addEventListener('pointerup',pend);$('wrap').addEventListener('pointercancel',pend);
 addEventListener('keydown',e=>{
   const k=e.key;
+  if(document.querySelector('#nyp.on,#nysvc'))return;   // 상점·칭호·랭킹 창이 떠 있으면 게임 단추가 눌리지 않게
   if(k===' '||k==='ArrowUp'||k==='w'||k==='W'){
     if(state==='menu'||state==='over'){if(e.repeat)return;const m=document.querySelector('.modal.on .btn');if(m&&k===' '){e.preventDefault();m.click()}return}
     e.preventDefault();if(!e.repeat)press();return}
@@ -507,7 +550,7 @@ function draw(time){
     g.fillStyle='#e0243a';g.beginPath();g.moveTo(bx,gy-74);g.lineTo(bx+34,gy-66);g.lineTo(bx,gy-58);g.closePath();g.fill();g.stroke();
     g.fillStyle='#fff';g.font='400 10px Jua,sans-serif';g.textAlign='left';g.fillText('최고',bx+3,gy-63)}}
   for(const c of coins){if(c.got)continue;const x=c.x-cam;if(x<-20||x>VIEW_W+20)continue;drawCoin(x,gy-c.y,time,c.x)}
-  for(const o of obs){const x=obsX(o)-cam;if(x+o.w<-30||x>VIEW_W+30)continue;drawObs(o,x,gy,time)}
+  for(const o of obs){if(o.gone)continue;const x=obsX(o)-cam;if(x+o.w<-30||x>VIEW_W+30)continue;drawObs(o,x,gy,time)}
   // 고양이
   const run=catX/9;
   if(state==='dead'||state==='over'){drawCat(CAT_SX+deadT*90,gy-y,time,{dead:Math.max(.05,deadT),air:true})}
@@ -516,19 +559,25 @@ function draw(time){
     else{g.fillStyle='#2a160818';g.beginPath();g.ellipse(CAT_SX+4,gy+1,Math.max(8,20-y*.1),3,0,0,7);g.fill()}
     // 빨라지면 바람 선
     const sp=(vAt(t)-V0)/(VMAX-V0);if(sp>.2&&state==='run'&&!RM){g.strokeStyle=`rgba(255,255,255,${.25+sp*.4})`;g.lineWidth=2;for(let i=0;i<3;i++){const yy=gy-12-i*11-y,xx=CAT_SX-30-((catX*.7+i*40)%60);g.beginPath();g.moveTo(xx,yy);g.lineTo(xx-18-sp*20,yy);g.stroke()}}
-    drawCat(CAT_SX,gy-y,time,{run,air:!onGround,duck:ducking})
+    if(boost&&!RM){g.strokeStyle='#ffd34dcc';g.lineWidth=3;for(let i=0;i<4;i++){const yy=gy-8-i*9-y,xx=CAT_SX-24-((catX*.9+i*37)%50);g.beginPath();g.moveTo(xx,yy);g.lineTo(xx-40,yy);g.stroke()}}
+    const blink=invT>0&&!boost&&Math.floor(time*12)%2===0;
+    if(boost||invT>0){g.fillStyle=boost?'#ffd34d55':'#ff9fc455';g.beginPath();g.ellipse(CAT_SX+4,gy-y-18,30,24,0,0,7);g.fill()}
+    g.globalAlpha=blink?.45:1;drawCat(CAT_SX,gy-y,time,{run,air:!onGround,duck:ducking});g.globalAlpha=1
   }
   // 효과
   for(const f of fx){const x=f.x-cam;
     if(f.k==='c'){g.globalAlpha=Math.max(0,f.life/.45);g.fillStyle='#a86a00';g.font='400 14px Jua,sans-serif';g.textAlign='center';g.fillText('+1',x,gy-f.y-14-(.45-f.life)*40);g.globalAlpha=1}
+    else if(f.k==='p'){const r=(.4-f.life)*60;g.globalAlpha=Math.max(0,f.life/.4);g.strokeStyle='#ffd34d';g.lineWidth=3;for(let i=0;i<6;i++){const a=i*1.047;g.beginPath();g.moveTo(x+Math.cos(a)*r*.4,gy-f.y+Math.sin(a)*r*.4);g.lineTo(x+Math.cos(a)*r,gy-f.y+Math.sin(a)*r);g.stroke()}g.globalAlpha=1}
     else if(f.k==='m'){g.globalAlpha=Math.min(1,f.life*2);g.font='400 22px Jua,sans-serif';g.textAlign='center';g.lineWidth=4;g.strokeStyle='#fff';g.strokeText(f.txt,VIEW_W/2,52+50);g.fillStyle='#2c6db5';g.fillText(f.txt,VIEW_W/2,52+50);g.globalAlpha=1}
   }
   // 거리 (크게)
   if(state!=='menu'){
     const m=dist(),ty=52;g.textAlign='center';g.font='400 40px Jua,sans-serif';g.lineJoin='round';
     g.lineWidth=7;g.strokeStyle=INK;g.strokeText(m+' m',VIEW_W/2,ty);g.fillStyle='#fff7ef';g.fillText(m+' m',VIEW_W/2,ty);
-    const sp=vAt(t)*3.6/PER_M;g.font='400 13px Jua,sans-serif';g.lineWidth=4;g.strokeStyle='#fff7efcc';
+    const sp=vAt(t)*(boost?2:1)*3.6/PER_M;g.font='400 13px Jua,sans-serif';g.lineWidth=4;g.strokeStyle='#fff7efcc';
     const st=`시속 ${sp.toFixed(0)}km`+(bestM&&m>bestM?' · 새 기록 중!':'');g.strokeText(st,VIEW_W/2,ty+20);g.fillStyle=INK;g.fillText(st,VIEW_W/2,ty+20);
+    const its=[];if(boost)its.push('🚀 부스트');if(magT>0)its.push('🧲 '+Math.ceil(magT)+'초');if(invT>0&&!boost)its.push('💖 무적');else if(state==='run'&&!revived&&reviveOK&&NY.inv('run','revive')>0)its.push('💖 부활 준비');
+    if(its.length){const tx=its.join(' · ');g.strokeText(tx,VIEW_W/2,ty+38);g.fillStyle='#1b4a80';g.fillText(tx,VIEW_W/2,ty+38)}
   }
   if(paused){g.fillStyle='#2a160833';g.fillRect(0,0,VIEW_W,VH)}
 }
@@ -542,7 +591,7 @@ function loop(now){
   requestAnimationFrame(loop);
   let dt=(now-last)/1000;last=now;if(!(dt>0))dt=0;if(dt>.25)dt=.25;
   fpsN++;fpsT+=dt;if(fpsT>=1){fps=fpsN/fpsT;fpsN=0;fpsT=0}
-  if(!manual&&!paused&&(state==='run'||state==='dead')){acc+=dt;while(acc>=DT-1e-9){tick();acc-=DT}}
+  if(!manual&&!paused&&(state==='run'||state==='dead')){acc+=dt;while(acc>=DT-1e-9){tick();if(boost&&state==='run'&&!paused)tick();acc-=DT}}
   updFx(paused?0:dt);draw(now/1000);
 }
 
@@ -552,6 +601,39 @@ $('again').onclick=()=>{tone(660,.06);start()};
 const home=()=>{location.href=NY.home};
 $('back').onclick=()=>{if(state==='run'||state==='dead'){pause();if(!confirm('지금 판을 그만두고 나갈까요? 이번 판 기록과 코인은 받지 못해요.'))return}home()};
 $('ehome').onclick=$('shome').onclick=home;
+
+/* ---------- 상점 · 칭호 · 기록 · 랭킹 ---------- */
+const SHOP=[
+  {id:'revive',name:'부활 방석',desc:'부딪쳐도 한 판에 한 번, 그 자리에서 1.5초 무적으로 이어 달려요. 가지고 있으면 저절로 써요',price:60,icon:'💖',kind:'cons',max:9},
+  {id:'magnet',name:'자석 츄르',desc:'시작 창에서 켜고 달리면 처음 20초 동안 생선 코인이 더 자주 나오고, 가까운 코인이 끌려와요',price:40,icon:'🧲',kind:'cons',max:9},
+  {id:'boost',name:'출발 로켓',desc:'판마다 처음 100m를 두 배 빠르게, 부딪쳐도 괜찮게 달려요 (시작 창에서 켜고 끌 수 있어요)',price:300,icon:'🚀',kind:'perm'}
+];
+const ACH=[
+  {id:'d100',title:'첫 질주',desc:'한 판에 100m 달리기',ok:P=>(P.runBest|0)>=100,coins:20},
+  {id:'d300',title:'골목 질주냥',desc:'한 판에 300m 달리기',ok:P=>(P.runBest|0)>=300,coins:40},
+  {id:'d600',title:'바람 가르는 질주',desc:'한 판에 600m 달리기',ok:P=>(P.runBest|0)>=600,coins:80},
+  {id:'d1000',title:'질주의 전설',desc:'한 판에 1000m 달리기',ok:P=>(P.runBest|0)>=1000,coins:150},
+  {id:'c50',title:'생선 질주 수집가',desc:'한 판에 생선 코인 50개 줍기',ok:P=>(P.runCoinMax|0)>=50,coins:60},
+  {id:'t5k',title:'동네 한 바퀴 질주',desc:'모두 합쳐 5,000m 달리기',ok:P=>(P.runTotal|0)>=5000,coins:60},
+  {id:'t20k',title:'쉬지 않는 질주냥',desc:'모두 합쳐 20,000m 달리기',ok:P=>(P.runTotal|0)>=20000,coins:120},
+  {id:'p30',title:'매일매일 질주',desc:'냥냥 질주 30판 달리기',ok:P=>(P.runPlays|0)>=30,coins:50}
+];
+const REC=P=>[['최고 거리',(P.runBest|0).toLocaleString()+'m'],['달린 판 수',(P.runPlays|0).toLocaleString()+'판'],['모두 합친 거리',(P.runTotal|0).toLocaleString()+'m'],
+  ['한 판 최다 생선 코인',(P.runCoinMax|0).toLocaleString()+'개'],['주운 생선 코인 합계',(P.runCoinSum|0).toLocaleString()+'개'],['부활 방석으로 일어난 횟수',(P.runRevives|0).toLocaleString()+'번']];
+NY.panel.init('run',{shop:SHOP,ach:ACH,rec:REC});
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{tone(660,.05);NY.panel.open(b.dataset.p,topUI)}));
+function markAch(P){const g=(P.ach||{}).run||{},n=ACH.some(a=>!g[a.id]&&a.ok(P));
+  document.querySelectorAll('[data-p="ach"]').forEach(b=>{let d=b.querySelector('.dot');if(n&&!d){d=document.createElement('i');d.className='dot';b.append(d)}else if(!n&&d)d.remove();b.title=n?'받을 업적이 있어요':''})}
+// 시작 창: 가진 물건 보여 주기, 자석 츄르·출발 로켓 켜고 끄기
+function renderItems(P){
+  const rv=NY.inv('run','revive',P),mg=NY.inv('run','magnet',P),bo=NY.inv('run','boost',P);if(!mg)useMag=false;let h='';
+  if(mg)h+=`<button type="button" class="itm${useMag?' on':''}" data-it="magnet"><span class="ic">🧲</span><span class="tx">자석 츄르 쓰기 · ${mg}개</span><span class="sw">${useMag?'켜짐':'꺼짐'}</span></button>`;
+  if(bo)h+=`<button type="button" class="itm${useBoost?' on':''}" data-it="boost"><span class="ic">🚀</span><span class="tx">출발 로켓 (처음 100m)</span><span class="sw">${useBoost?'켜짐':'꺼짐'}</span></button>`;
+  if(rv)h+=`<div class="itm"><span class="ic">💖</span><span class="tx">부활 방석 ${rv}개 · 부딪치면 저절로 써요</span></div>`;
+  $('sitems').innerHTML=h;
+}
+$('sitems').addEventListener('click',e=>{const b=e.target.closest('[data-it]');if(!b)return;tone(560,.05);
+  if(b.dataset.it==='magnet')useMag=!useMag;else{useBoost=!useBoost;localStorage.setItem('nyang-run-boost',useBoost?'1':'0')}renderItems(NY.load())});
 topUI();fit();requestAnimationFrame(loop);
 
 /* =====================================================================
@@ -587,7 +669,7 @@ function autoPilot(){
    13. 시험 훅
    ===================================================================== */
 window.__RUN={
-  start(s){start(s);return state},
+  start(s,o){start(s,o);return state},
   jump(){press();return state},release(){release()},
   duck(on=true){duck(on);return state},
   step(n=1){manual=true;for(let i=0;i<n;i++)tick();return state},
@@ -597,9 +679,13 @@ window.__RUN={
   get state(){return state},get t(){return t},get ticks(){return ticks},get dist(){return dist()},get speed(){return vAt(t)},
   get y(){return y},get ducking(){return ducking},get onGround(){return onGround},
   get got(){return got},get result(){return result},get fps(){return fps},get seed(){return seed},
-  get obs(){return obs.map(o=>({k:o.k,need:o.need,x:+obsX(o).toFixed(1),w:o.w,h:o.h,y0:o.y0,T:+o.T.toFixed(3)}))},
+  get obs(){return obs.filter(o=>!o.gone).map(o=>({k:o.k,need:o.need,x:+obsX(o).toFixed(1),w:o.w,h:o.h,y0:o.y0,T:+o.T.toFixed(3)}))},
   get coins(){return coins.filter(c=>!c.got).length},
-  vAt,DAt,KIND
+  set autoOffAt(v){autoOffAt=v|0},
+  get invT(){return invT},get magT(){return magT},get boost(){return boost},get revived(){return revived},get used(){return{...used}},
+  set useMag(v){useMag=!!v;renderItems(NY.load())},get useMag(){return useMag},set useBoost(v){useBoost=!!v},get useBoost(){return useBoost},
+  coinPos(){return coins.filter(c=>!c.got).map(c=>({x:+c.x.toFixed(1),y:+c.y.toFixed(1)}))},get catX(){return catX},
+  SHOP,ACH,REC,vAt,DAt,KIND
 };
 }
 </script>

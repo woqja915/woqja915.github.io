@@ -333,6 +333,13 @@ claude-share{vertical-align:middle;margin-left:6px}
 #toy{position:absolute;right:-6px;bottom:-14px;width:46px;height:46px;pointer-events:none;animation:roll 3.6s ease-in-out infinite alternate;z-index:2}
 #toy[hidden]{display:none}
 #rgames[hidden],#rtabs[hidden]{display:none}
+html.svc,html.svc body{background:transparent!important}
+html.svc body>:not(.modal):not(#toast):not(#fx){display:none!important}
+html.svc .modal{animation:none}
+html.svc .svc-x,html.hubm #tatt,html.hubm #tgift,html.hubm #ocpn,html.hubm #ogift,html.hubm #oadm,html.hubm #oexp,html.hubm #oimp,html.hubm #oglink,html.hubm #onick,html.hubm #onote{display:none!important}
+.gttl{display:inline-block;padding:1px 8px;border-radius:999px;background:linear-gradient(135deg,#ffd36b,#ff9f4a);color:#2a1608;font-size:12px}
+.orow[hidden],html.svc #ohub{display:none!important}
+.ohub{display:none}html.hubm .ohub{display:flex}
 .ttlsticky #rgames:not([hidden])+#rtabs{margin-top:6px}
 #rgames button{flex:1;min-width:0;padding-left:4px;padding-right:4px;white-space:nowrap}
 @keyframes roll{from{transform:translateX(-8px) rotate(-40deg)}to{transform:translateX(8px) rotate(40deg)}}
@@ -1109,17 +1116,18 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <div class="modal" id="vol" role="dialog" aria-modal="true" aria-labelledby="vt">
 <div class="card">
 <h2 id="vt">옵션</h2>
-<h3 class="oh">소리</h3>
-<div class="vrows">
+<button class="orow ohub" id="ohub" type="button"><span>계정 · 선물함 · 쿠폰 · 출석</span><b>캣타워에서</b></button>
+<h3 class="oh svc-x">소리</h3>
+<div class="vrows svc-x">
 <label class="vrow" for="bgmv"><span class="vi" id="bgmi"></span><span>배경음악</span><input type="range" id="bgmv" min="0" max="100" step="5"><b id="bgmvn"></b></label>
 <label class="vrow" for="sfxv"><span class="vi" id="sfxi"></span><span>효과음</span><input type="range" id="sfxv" min="0" max="100" step="5"><b id="sfxvn"></b></label>
 </div>
-<p class="note">0으로 내리면 꺼져요. 설정은 다른 기기에도 이어져요.</p>
-<h3 class="oh">화면</h3>
-<div class="seg" id="uimode" role="radiogroup" aria-label="화면 밝기"><button role="radio" data-ui="system">시스템</button><button role="radio" data-ui="light">밝게</button><button role="radio" data-ui="dark">어둡게</button></div>
-<p class="note" id="uinote" style="margin:6px 0 10px"></p>
-<button class="orow" id="ofs" type="button"><span>전체화면</span><b id="ofsl">끔</b></button>
-<button class="orow" id="opat" type="button" style="margin-top:8px"><span>구역 무늬 (색 구분 도움)</span><b id="opatl">꺼짐</b></button>
+<p class="note svc-x">0으로 내리면 꺼져요. 설정은 다른 기기에도 이어져요.</p>
+<h3 class="oh svc-x">화면</h3>
+<div class="seg svc-x" id="uimode" role="radiogroup" aria-label="화면 밝기"><button role="radio" data-ui="system">시스템</button><button role="radio" data-ui="light">밝게</button><button role="radio" data-ui="dark">어둡게</button></div>
+<p class="note svc-x" id="uinote" style="margin:6px 0 10px"></p>
+<button class="orow svc-x" id="ofs" type="button"><span>전체화면</span><b id="ofsl">끔</b></button>
+<button class="orow svc-x" id="opat" type="button" style="margin-top:8px"><span>구역 무늬 (색 구분 도움)</span><b id="opatl">꺼짐</b></button>
 <button class="orow" id="onick" type="button" style="margin-top:8px"><span>내 이름</span><b id="onickl"></b></button>
 <button class="orow" id="onote" type="button" style="margin-top:8px"><span>업데이트 소식</span><b id="onotev"></b></button>
 <button class="orow" id="ocpn" type="button" style="margin-top:8px" hidden><span>쿠폰 입력</span><b>코드 넣기</b></button>
@@ -1128,8 +1136,8 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <button class="orow" id="oexp" type="button" style="margin-top:8px"><span>기록 내보내기</span><b>코드 복사</b></button>
 <button class="orow" id="oimp" type="button" style="margin-top:8px"><span>기록 가져오기</span><b>코드 붙여넣기</b></button>
 <button class="orow" id="oglink" type="button" style="margin-top:8px" hidden><span>구글 계정 연결</span><b id="ogl">안 함</b></button>
-<h3 class="oh">패시브 아이템 켜기/끄기</h3>
-<div id="opts"></div>
+<h3 class="oh svc-x">패시브 아이템 켜기/끄기</h3>
+<div id="opts" class="svc-x"></div>
 <p class="note" style="text-align:center;margin:14px 0 0"><a href="https://woqja915.github.io/nyang-search/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p>
 <div class="tools" style="grid-template-columns:1fr;padding-top:14px"><button class="btn main" id="vclose">닫기</button></div>
 </div>
@@ -1571,8 +1579,13 @@ const togHTML=id=>`<button class="tog" role="switch" aria-checked="${pOn(id)}" d
 const BETA=location.pathname.startsWith('/beta/');
 const KEY=BETA?'nyang-beta-v1':'nyang-puzzle-v1';   // 시험판은 기록을 따로 저장해요
 // 캣타워 안에서 열렸을 때(게임 사이트·시험판): 캣타워 버튼, 종합/게임 레벨 따로 보이기
-const RANK_JUMP=location.hash==='#rank';   // 캣타워 랭킹 버튼으로 들어옴: 출석 창은 띄우지 않아요
+const RANK_JUMP=location.hash==='#rank';
+/* 캣타워 창 모드: 캣타워가 이 화면을 투명한 창(iframe)으로 띄워 출석·랭킹·선물함·옵션만 보여 줘요 (?svc=att|rank|gift|opt|notes, 랭킹은 &g=total|pang|…) */
+const QS=new URLSearchParams(location.search),SVC=window.parent!==window?(QS.get('svc')||''):'',SVC_G=QS.get('g')||'total';
+const SVC_M={att:'attm',rank:'rankm',gift:'gfm',opt:'vol',notes:'pnm'}[SVC]||'';
+if(SVC)document.documentElement.classList.add('svc');   // 캣타워 랭킹 버튼으로 들어옴: 출석 창은 띄우지 않아요
 const HUB=BETA||(location.hostname==='woqja915.github.io'&&/\/search\/(index\.html)?$/.test(location.pathname));
+if(HUB&&!SVC)document.documentElement.classList.add('hubm');   // 캣타워 안의 냥서치: 출석·선물·계정은 캣타워에서
 
 const $=id=>document.getElementById(id);
 const board=$('board');
@@ -2685,6 +2698,7 @@ const markOwn=it=>{if(it.slot==='skin')P.own[it.key]=1;else P.own[it.slot+'-'+it
 const equipped=it=>it.slot==='skin'?P.skin===it.key:P.eq[it.slot]===it.key;
 function equip(it){
   if(it.slot==='skin')P.skin=it.key;else P.eq[it.slot]=it.key;
+  if(it.slot==='title'&&it.key)P.gtitle='';   // 다른 게임 칭호 대신 이 칭호를 걸어요
   if(it.slot==='theme')build();
   if(it.slot==='bgm'){bgm.setTrack(it.key);if(effB()>0)bgm.start()}
   if(it.slot==='title'||it.slot==='name')pushScore();
@@ -2820,7 +2834,7 @@ function celebFx(r,small){
   else burst(cx,cy,{n:70*m|0,kind:'mix',power:11*m});
 }
 function openShop(){if(!onTitle)return;renderShop();openModal('shop')}
-function openModal(id){const m=$(id);openDlg(m);const c=m.querySelector('.card');c.scrollTop=0;m.querySelector('.btn.main')?.focus({preventScroll:true})}
+function openModal(id){if(SVC&&!svcArmed&&id!==SVC_M)return;const m=$(id);openDlg(m);const c=m.querySelector('.card');c.scrollTop=0;m.querySelector('.btn.main')?.focus({preventScroll:true})}
 function closeModal(id){closeDlg($(id))}
 
 /* ---------- input ---------- */
@@ -3118,18 +3132,21 @@ let DB=null,UA=null,UID=null,rows=[],rtab='stage',canWrite=true,writing=Promise.
 const okT=v=>typeof v==='number'&&v>0&&v<360000;
 function rnote(t){$('rnote').textContent=t;$('rnote').hidden=!t}
 // 다른 게임 최고 기록 (캣타워 안에서만 보여요). 기록은 같은 기기 저장소에서 읽어 랭킹에 올려요
-const RG=[['search','냥서치'],['pang','퐁퐁'],['merge','뚱냥'],['jump','냥슝'],['room','냥이네 방']];
-const RG_UNIT={pang:'점',merge:'점',jump:'점',room:'아늑함'};
-const RG_NOTE={pang:'냥이 퐁퐁 한 판 최고 점수',merge:'뚱냥 만들기 한 판 최고 점수',jump:'냥슝 와르르 8레벨 최고 점수 합계',room:'냥이네 방 최고 아늑함'};
+const RG=[['search','냥서치'],['pang','냥이 퐁퐁'],['merge','뚱냥 만들기'],['jump','냥슝 와르르'],['run','냥냥 질주'],['room','냥이네 방']];
+const RG_UNIT={pang:'점',merge:'점',jump:'점',run:'m',room:'아늑함'};
+const RG_NOTE={run:'냥냥 질주 한 판 최고 거리',pang:'냥이 퐁퐁 한 판 최고 점수',merge:'뚱냥 만들기 한 판 최고 점수',jump:'냥슝 와르르 8레벨 최고 점수 합계',room:'냥이네 방 최고 아늑함'};
 function gameBest(){const j=P.jump&&Array.isArray(P.jump.best)?P.jump.best:[];
   const n=v=>Math.max(0,Math.min(9999999,Math.floor(+v||0)));
-  return{pang:n(P.pangBest),merge:n(P.mergeBest),jump:n(j.reduce((a,b)=>a+(+b||0),0)),room:n(P.room&&(P.room.best||P.room.cozy))}}
+  return{pang:n(P.pangBest),merge:n(P.mergeBest),jump:n(j.reduce((a,b)=>a+(+b||0),0)),room:n(P.room&&(P.room.best||P.room.cozy)),run:n(P.runBest)}}
 const gHas=g=>Object.values(g).some(v=>v>0);
 let rgame='search';
-function renderTabs(){$('rgames').hidden=!HUB;
+function renderTabs(){
+  if(SVC==='rank'){rgame=SVC_G==='total'?'search':SVC_G;if(SVC_G==='total')rtab='lv'}
+  $('rgames').hidden=true;
   $('rgames').innerHTML=RG.map(([k,t])=>`<button role="tab" data-g="${k}" aria-selected="${k===rgame}">${t}</button>`).join('');
-  $('rtabs').hidden=rgame!=='search';
-  $('rtabs').innerHTML=[['stage','단계'],['lv','레벨'],['solved','많이 푼 집사'],['gold','황금 생선'],...SIZES.map(s=>[s,`${s}×${s}`])].map(([k,t])=>`<button role="tab" data-t="${k}" aria-selected="${String(k)===String(rtab)}">${t}</button>`).join('')}
+  $('rtabs').hidden=rgame!=='search'||SVC==='rank';
+  {const h=$('rankcard').querySelector('h2');if(h&&SVC==='rank')h.textContent=SVC_G==='total'?'캣타워 종합 랭킹':((RG.find(x=>x[0]===SVC_G)||[])[1]||'')+' 랭킹'}
+  $('rtabs').innerHTML=[['stage','단계'],...(HUB?[]:[['lv','레벨']]),['solved','많이 푼 집사'],['gold','황금 생선'],...SIZES.map(s=>[s,`${s}×${s}`])].map(([k,t])=>`<button role="tab" data-t="${k}" aria-selected="${String(k)===String(rtab)}">${t}</button>`).join('')}
 $('rgames').addEventListener('click',e=>{const g=e.target.closest('button')?.dataset.g;if(!g)return;rgame=g;renderTabs();renderRank()});
 $('rtabs').addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.t;if(!t)return;rtab=isNaN(+t)?t:+t;renderTabs();renderRank()});
 let FBM=false;
@@ -3166,26 +3183,28 @@ async function renderRank(){
     const tt=Number.isInteger(r.tier)&&TIERS[r.tier]?r.tier:-1;
     if(tt>=0){const w=document.createElement('span');w.innerHTML=tierBadge(tt);sub.append(w.firstChild)}
     if(typeof r.title==='string'&&TITLE_SET.has(r.title)){const w=document.createElement('span');w.innerHTML=ttlHTML(r.title,TT_NAME[r.title].tier);sub.append(w.firstChild)}
+    else if(typeof r.title==='string'&&r.title.trim()){const w=document.createElement('span');w.className='gttl';w.textContent='🏅 '+r.title.trim().slice(0,30);sub.append(w)}   // 다른 게임 칭호
     nm.append(top);if(sub.childNodes.length)nm.append(sub);
     const v=document.createElement('span');v.className='v';
-    if(RGK)v.textContent=`${(r.g[RGK]|0).toLocaleString()}${RG_UNIT[RGK]==='점'?'점':''}`;
+    if(RGK)v.textContent=`${(r.g[RGK]|0).toLocaleString()}${RG_UNIT[RGK]==='점'?'점':RG_UNIT[RGK]==='m'?' m':''}`;
     else if(rtab==='stage'){const a=document.createElement('b'),c=document.createElement('small');a.textContent=r.stgl||'';c.textContent=`★${r.stars|0}`;v.append(a,c)}
     else if(rtab==='gold'){v.innerHTML=GFISH+'<span>'+(r.gold|0)+'</span>';v.style.cssText='display:flex;align-items:center;gap:4px'}
     else v.textContent=rtab==='solved'?`${r.solved|0}판`:rtab==='lv'?`Lv.${r.lv|0}`:fmt(r.best[rtab]);
     li.append(no,nm,v);ol.append(li);
   });
-  if(live)rnote(RGK&&list.length?RG_NOTE[RGK]+' · 냥서치를 열 때 내 기록이 올라가요':list.length?(canWrite?'':'이 링크로 들어온 사람은 랭킹을 보기만 할 수 있어요. 내 기록은 이 기기에만 저장돼요.'):`아직 ${typeof rtab==='number'?rtab+'×'+rtab+' ':''}기록이 없어요. 첫 번째가 되어보세요!`);
+  if(live)rnote(RGK&&list.length?RG_NOTE[RGK]+' · 랭킹을 열 때 내 기록이 올라가요':list.length?(canWrite?'':'이 링크로 들어온 사람은 랭킹을 보기만 할 수 있어요. 내 기록은 이 기기에만 저장돼요.'):`아직 ${typeof rtab==='number'?rtab+'×'+rtab+' ':''}기록이 없어요. 첫 번째가 되어보세요!`);
 }
 function myDoc(){const best={};SIZES.forEach(s=>{if(okT(P.best[s]))best[s]=P.best[s]});
   let top=-1;STAGES.forEach(st=>{if(!st.master&&starsOf(st.i)>0)top=st.i});
-  return{nick:(P.nick||'').slice(0,12),title:P.eq.title&&TT_BY[P.eq.title]?TT_BY[P.eq.title].name:'',best,solved:P.solved|0,perfect:P.perfect|0,
-    stg:clearedCount(),stgl:top>=0?stgLabel(stgOf(top)):'',stars:totalStars(),tier:myTier(),gold:P.gold|0,...(HUB&&!noG?{g:gameBest()}:{}),lv:(migrateXP(),lvOf(P.xp)),nc:P.eq.name&&P.eq.name!=='base'?P.eq.name:'',at:Date.now()}}
-let noLv=false,noG=false;
+  return{nick:(P.nick||'').slice(0,12),title:P.eq.title&&TT_BY[P.eq.title]?TT_BY[P.eq.title].name:(typeof P.gtitle==='string'?P.gtitle.slice(0,30):''),best,solved:P.solved|0,perfect:P.perfect|0,
+    stg:clearedCount(),stgl:top>=0?stgLabel(stgOf(top)):'',stars:totalStars(),tier:myTier(),gold:P.gold|0,...(HUB&&!noG?{g:(g=>{if(noRun)delete g.run;return g})(gameBest())}:{}),lv:(migrateXP(),lvOf(P.xp)),nc:P.eq.name&&P.eq.name!=='base'?P.eq.name:'',at:Date.now()}}
+let noLv=false,noG=false,noRun=false;
 function pushScore(){
   if(!DB||!UID||!canWrite||!synced)return;
   if(FBM&&!isG())return;   // 구글 로그인한 사람만 랭킹에 올라가요
   const body=myDoc();if(noLv)delete body.lv;
   writing=writing.then(()=>DB.doc('scores/'+UID).set(body)).catch(async e=>{
+    if(e?.code==='invalid_argument'&&body.g&&'run' in body.g&&!noRun){noRun=true;delete body.g.run;try{await DB.doc('scores/'+UID).set(body);return}catch(e2){e=e2}}
     if(e?.code==='invalid_argument'&&'g' in body&&!noG){noG=true;delete body.g;try{await DB.doc('scores/'+UID).set(body);return}catch(e2){e=e2}}   // 규칙이 아직 다른 게임 기록을 모르면 빼고 올려요
     if(e?.code==='invalid_argument'&&'lv' in body&&!noLv){noLv=true;delete body.lv;try{await DB.doc('scores/'+UID).set(body);return}catch(e2){e=e2}}
     if(e?.code==='invalid_argument'){canWrite=false;renderRank()}});
@@ -3200,6 +3219,7 @@ function syncMine(){
     migrateStages();saveP();renderRec();
     if((mine.lv|0)!==lvOf(P.xp))changed=true;   // 레벨이 랭킹과 다르면 바로 올려요
     if(HUB){const g=gameBest();if(Object.keys(g).some(k=>(mine.g?.[k]|0)!==g[k]))changed=true}
+    try{if((mine.title||'')!==myDoc().title)changed=true}catch(e){}   // 다른 게임에서 대표 칭호를 바꿨을 때
   }
   $('nick').value=P.nick||'';
   synced=true;
@@ -3428,7 +3448,7 @@ function showTitle(){
   root.classList.add('attitle');$('title').inert=false;document.querySelector('main').inert=true;
   renderTitle();renderFish();renderAtt();tapHint();$('title').scrollTop=0;
   if(!P.nick&&!P.nickAsked){setTimeout(()=>{if(onTitle&&!topModal())openNick(true)},600)}
-  else if(attState().can&&P.attShown!==todayKey()&&!RANK_JUMP){P.attShown=todayKey();setTimeout(()=>{if(onTitle){renderAtt();openModal('attm')}},700)}document.activeElement?.blur?.();
+  else if(attState().can&&P.attShown!==todayKey()&&!RANK_JUMP&&!HUB){P.attShown=todayKey();setTimeout(()=>{if(onTitle){renderAtt();openModal('attm')}},700)}document.activeElement?.blur?.();
 }
 function hideTitle(){
   navGuard();
@@ -3579,7 +3599,7 @@ function openNick(first){
 }
 function nkClose(){
   closeModal('nickm');
-  if(nkFirst&&onTitle&&attState().can&&P.attShown!==todayKey()&&!RANK_JUMP){P.attShown=todayKey();setTimeout(()=>{if(onTitle){renderAtt();openModal('attm')}},500)}
+  if(nkFirst&&onTitle&&attState().can&&P.attShown!==todayKey()&&!RANK_JUMP&&!HUB){P.attShown=todayKey();setTimeout(()=>{if(onTitle){renderAtt();openModal('attm')}},500)}
   nkFirst=false;
 }
 function nkSkip(){
@@ -3976,6 +3996,11 @@ $('adsend').onclick=async()=>{
 
 /* ---------- 업데이트 소식 (새 소식은 맨 위에 추가하고 v를 바꿔요) ---------- */
 const NOTES=[
+  {v:'2026-12-24',t:'🐾 캣타워 메뉴 · 게임마다 상점과 칭호',items:[
+    '📅 출석 체크, 🏆 종합 랭킹, 🎁 선물함, ⚙️ 옵션(이름·쿠폰·구글 연결)이 캣타워 첫 화면으로 옮겨 왔어요.',
+    '🛒 게임마다 <b>상점</b>이 생겼어요. 퐁퐁 시간 +10초, 뚱냥 콩 망치, 냥슝 한 마리 더, 질주 부활 방석 등!',
+    '🏅 게임마다 <b>칭호·업적</b>이 있어요. 받은 칭호를 대표 칭호로 걸면 랭킹에 보여요.',
+    '📊 게임마다 <b>기록</b>과 <b>랭킹</b>을 볼 수 있어요.']},
   {v:'2026-12-23b',t:'🏃 새 게임 냥냥 질주 · 게임별 랭킹',items:[
     '🏃 <b>냥냥 질주</b>: 동네 골목을 달리며 장애물을 피하고 생선 코인을 주워요. 갈수록 빨라져요!',
     '🏆 <b>랭킹</b>에서 냥이 퐁퐁, 뚱냥 만들기, 냥슝 와르르, 냥이네 방 최고 기록도 겨뤄요. 캣타워 첫 화면의 🏆 랭킹 버튼으로 바로 가요.',
@@ -4012,7 +4037,7 @@ const pnDone=()=>{P.seenNote=NOTES[0].v;saveP()};
 $('pnok').onclick=()=>{closeModal('pnm');pnDone()};
 $('onote').onclick=()=>{pnRender(true);openModal('pnm');pnDone()};
 setTimeout(()=>{
-  if((P.seenNote||'')>=NOTES[0].v)return;
+  if((P.seenNote||'')>=NOTES[0].v||HUB||SVC)return;   // 캣타워 안에서는 캣타워가 띄워요
   // 처음 온 사람에게는 띄우지 않고, 다음 업데이트부터 알려요
   if(!(P.solved|0)&&!P.tutDone){pnDone();return}
   const go=(n=0)=>{if((document.querySelector('.modal.on')||inGame())&&n<40){setTimeout(()=>go(n+1),1500);return}if(!document.querySelector('.modal.on')){pnRender(false);openModal('pnm')}};
@@ -4023,10 +4048,28 @@ setTimeout(()=>{
 const GAMES_ON=HUB;   // 캣타워(게임 고르는 화면)로 가는 버튼
 if(GAMES_ON){const t=$('tpang');t.hidden=false;t.querySelector('b').textContent='🐾 캣타워';t.querySelector('small').textContent='다른 게임 고르기';t.onclick=()=>{try{saveP()}catch(e){}location.href='../'}}
 if(BETA){const b=document.createElement('div');b.className='betabar';b.textContent='🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요';document.body.append(b)}
+/* ---------- 캣타워 창 모드 ---------- */
+let svcArmed=false;
+function svcBoot(){
+  const tell=m=>{try{parent.postMessage({ny:m},location.origin)}catch(e){}};
+  document.querySelectorAll('.modal.on').forEach(m=>m.classList.remove('on'));
+  const go=async()=>{
+    if(SVC==='att')renderAtt();
+    if(SVC==='rank'){renderTabs();try{renderRank()}catch(e){}}
+    if(SVC==='gift'){for(let i=0;i<40&&!(FBM&&UID);i++)await new Promise(r=>setTimeout(r,150));try{await giftCheck(false)}catch(e){}giftRender()}
+    if(SVC==='notes'){if(QS.get('auto')&&((P.seenNote||'')>=NOTES[0].v||(!(P.solved|0)&&!P.tutDone))){pnDone();tell('close');return}pnRender(!QS.get('auto'))}
+    openModal(SVC_M);if(SVC==='notes')try{pnDone()}catch(e){}
+    tell('ready');
+    setTimeout(()=>{svcArmed=true},400);
+    let t=0;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(()=>{if(!document.querySelector('.modal.on')){saveP();tell('close')}},250)}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+  };
+  setTimeout(go,SVC==='rank'?50:0);
+}
+$('ohub').onclick=()=>{location.href='../?svc=opt'};
 /* ---------- boot ---------- */
 function start(d){
   applyVol();applyUI();bgm.setTrack(P.eq.bgm);setTimeout(dailyGift,1200);
-  if(effB()>0)bgm.start();   // 자동재생이 허용되면 타이틀부터 바로, 막히면 첫 터치에 시작
+  if(effB()>0&&!SVC)bgm.start();   // 자동재생이 허용되면 타이틀부터 바로, 막히면 첫 터치에 시작
   setTimeout(tapHint,600);
   let saved=d&&d.reg?d:null;
   if(!saved)try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
@@ -4036,6 +4079,7 @@ function start(d){
   setInterval(()=>tick(1),1000);
   window.claude?.hot?.snapshot?.(()=>S);
   initRank();
+  if(SVC)svcBoot();
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }

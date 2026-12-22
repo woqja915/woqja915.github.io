@@ -21,7 +21,11 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;b
 .top{display:flex;align-items:center;gap:8px}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:#2a1608cc;color:#fff7ef;font:400 16px Jua,sans-serif}
 .pill .c{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe58a,#f0a500);box-shadow:inset 0 0 0 1.5px #a86a00}
-.rkb{text-decoration:none;font-size:15px;padding:6px 12px}
+.menu{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px auto 0;max-width:520px}
+.mb{all:unset;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px 9px;border-radius:18px;background:#fff7efee;box-shadow:0 4px 0 #2a160822;color:var(--ink)}
+.mb:active{transform:translateY(2px);box-shadow:0 2px 0 #2a160822}
+.mb .mi{font-size:24px;line-height:1.1}.mb b{font:400 14px Jua,sans-serif;white-space:nowrap}
+.mdot{position:absolute;top:6px;right:10px;width:10px;height:10px;border-radius:50%;background:#e0243a;box-shadow:0 0 0 2px #fff}
 .lvb{padding:2px 10px;border-radius:999px;background:linear-gradient(135deg,#7c4dff,#2f9bff);color:#fff;font:400 14px Jua,sans-serif}
 .sp{flex:1}
 .hero{display:flex;flex-direction:column;align-items:center;margin:14px 0 6px}
@@ -86,7 +90,7 @@ h1{margin:4px 0 0;font:400 clamp(44px,13vw,64px)/1 Jua,sans-serif;color:#fff7ef;
 </head>
 <body>
 <div class="app">
-<div class="top"><a class="pill rkb" href="search/#rank" aria-label="랭킹 보기">🏆 랭킹</a><span class="sp"></span><span class="pill"><span class="c"></span><b id="coins">0</b></span><span class="lvb" id="lv">Lv.1</span></div>
+<div class="top"><span class="sp"></span><span class="pill"><span class="c"></span><b id="coins">0</b></span><span class="lvb" id="lv">Lv.1</span></div>
 <div class="hero">
 <svg class="tower" viewBox="0 0 160 200" aria-hidden="true">
 <rect x="74" y="40" width="12" height="150" rx="3" fill="#c98b5a"/><path d="M74 60h12M74 80h12M74 100h12M74 120h12M74 140h12M74 160h12" stroke="#9c6236" stroke-width="2"/>
@@ -102,6 +106,12 @@ h1{margin:4px 0 0;font:400 clamp(44px,13vw,64px)/1 Jua,sans-serif;color:#fff7ef;
 <h1>캣타워</h1>
 <p class="sub">고양이 게임을 골라 보세요</p>
 <div class="xp" id="xp"></div>
+<nav class="menu" aria-label="캣타워 메뉴">
+<button class="mb" id="matt" type="button"><span class="mi">📅</span><b>출석 체크</b><i class="mdot" id="attdot" hidden></i></button>
+<button class="mb" id="mrank" type="button"><span class="mi">🏆</span><b>종합 랭킹</b></button>
+<button class="mb" id="mgift" type="button"><span class="mi">🎁</span><b>선물함</b></button>
+<button class="mb" id="mopt" type="button"><span class="mi">⚙️</span><b>옵션</b></button>
+</nav>
 </div>
 <h2 class="sect">놀이</h2>
 <div class="cards">
@@ -221,7 +231,15 @@ $('g3').onclick=()=>location.href='merge/';
 $('g4').onclick=()=>location.href='jump/';
 $('g5').onclick=()=>location.href='room/';
 $('g6').onclick=()=>location.href='run/';
-show();addEventListener('pageshow',show);
+// 출석·랭킹·선물함·옵션: 냥서치의 화면을 캣타워 위 창으로 띄워요
+const att=()=>{const P=NY.load(),d=new Date(),k=`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;return !(P.att&&P.att.last===k)};
+const dot=()=>{$('attdot').hidden=!att()};
+const sv=(k,g)=>NY.svc(k,{base:'',g,onclose:()=>{show();dot()}});
+$('matt').onclick=()=>sv('att');$('mrank').onclick=()=>sv('rank','total');$('mgift').onclick=()=>sv('gift');$('mopt').onclick=()=>sv('opt');
+show();dot();addEventListener('pageshow',()=>{show();dot()});
+{const q=new URLSearchParams(location.search).get('svc');if(/^(att|rank|gift|opt|notes)$/.test(q||'')){history.replaceState(null,'',location.pathname);sv(q,q==='rank'?'total':undefined)}
+ else if(!sessionStorage.getItem('ny-start')){sessionStorage.setItem('ny-start','1');   // 처음 열 때: 업데이트 소식(새것이 있을 때만) → 출석
+   setTimeout(()=>NY.svc('notes',{base:'',g:undefined,auto:1,onclose:()=>{show();if(att())sv('att')}}),400)}}
 }
 </script>
 </body>

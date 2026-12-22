@@ -61,18 +61,27 @@ h1{margin:6px 0 2px;text-align:center;font:400 34px/1.1 Jua,sans-serif;color:#ff
 .btn.sub{background:#2a160814;color:var(--ink);box-shadow:none}
 .big{font:400 48px/1.1 Jua,sans-serif;color:#c2185b}
 .rw{display:grid;gap:6px;margin:12px 0;text-align:left}
-.rw>div{display:flex;justify-content:space-between;padding:8px 12px;border-radius:12px;background:#2a16080d;font:400 16px Jua,sans-serif}
+.rw>div{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:12px;background:#2a16080d;font:400 16px Jua,sans-serif}
 .rw>.up{background:#efe7ff;color:#5b2fd6}
 .rw>.up.g{background:#ffe1ec;color:#c2185b}.xpb.g{background:#ffd6e6}.xpb.g i{background:linear-gradient(90deg,#ff5d8f,#ffb15e)}
 .xpb{height:10px;border-radius:999px;background:#e5dcff;overflow:hidden;margin-top:6px}.xpb i{display:block;height:100%;background:linear-gradient(90deg,#7c4dff,#2f9bff);border-radius:inherit;transition:width .8s}
 .how{text-align:left;padding-left:1.1em;margin:8px 0}.how li{margin:4px 0}
 .ic{display:inline-block;width:22px;height:22px;vertical-align:-6px}
+.mini{display:flex;gap:6px;margin-top:12px}
+.mini button{all:unset;box-sizing:border-box;flex:1 1 0;cursor:pointer;text-align:center;padding:8px 2px;border-radius:12px;background:#2a160812;color:var(--ink);font:400 14px Jua,sans-serif;white-space:nowrap}
+.mini button.new{background:#ff5d8f;color:#fff;animation:blink .6s infinite alternate}
+.mini button:active{transform:translateY(1px)}
+.items{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 0}
+.items:empty{display:none}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;padding:6px 11px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 2px #2a160820;font:400 14px Jua,sans-serif;white-space:nowrap}
+.chip.on{background:#ffe1ec;box-shadow:inset 0 0 0 2px #ff5d8f;color:#c2185b}
+.items .tip{font-size:12.5px;opacity:.7;width:100%}
 </style>
 </head>
 <body>
 <div class="app">
 <div class="top">
-<button class="back" id="back" type="button">‹ 냥서치</button>
+<button class="back" id="back" type="button">‹ 캣타워</button>
 <span class="sp"></span>
 <span class="pill"><span class="c"></span><b id="coins">0</b></span>
 <span class="lvb" id="lv">Lv.1</span>
@@ -97,8 +106,10 @@ h1{margin:6px 0 2px;text-align:center;font:400 34px/1.1 Jua,sans-serif;color:#ff
 <li>연달아 터지면 <b>콤보</b> 점수가 올라가요.</li>
 </ul>
 <p style="font-size:14px;opacity:.8">점수만큼 코인과 경험치를 받아요. 캣타워의 다른 게임과 같은 코인이에요.</p>
+<div class="items" id="sitems"></div>
 <button class="btn" id="go" type="button">시작하기</button>
-<button class="btn sub" id="shome" type="button">냥서치로 돌아가기</button>
+<div class="mini"><button type="button" data-p="rank">🏆 랭킹</button><button type="button" data-p="shop">🛒 상점</button><button type="button" data-p="ach">🏅 칭호</button><button type="button" data-p="rec">📊 기록</button></div>
+<button class="btn sub" id="shome" type="button">캣타워로 돌아가기</button>
 </div>
 </div>
 
@@ -108,8 +119,10 @@ h1{margin:6px 0 2px;text-align:center;font:400 34px/1.1 Jua,sans-serif;color:#ff
 <div class="big" id="escore">0</div>
 <p id="emsg"></p>
 <div class="rw" id="erw"></div>
+<div class="items" id="eitems"></div>
 <button class="btn" id="again" type="button">한 판 더</button>
-<button class="btn sub" id="ehome" type="button">냥서치로 돌아가기</button>
+<div class="mini"><button type="button" data-p="rank">🏆 랭킹</button><button type="button" data-p="ach">🏅 칭호</button><button type="button" data-p="shop">🛒 상점</button><button type="button" data-p="rec">📊 기록</button></div>
+<button class="btn sub" id="ehome" type="button">캣타워로 돌아가기</button>
 </div>
 </div>
 
@@ -150,7 +163,7 @@ $('mute').textContent=muted?'🔇':'🔊';
 $('mute').onclick=()=>{muted=!muted;localStorage.setItem('nyang-mute',muted?'1':'0');$('mute').textContent=muted?'🔇':'🔊';if(!muted)sSwap()};
 
 /* ---------- 상태 ---------- */
-let G=[],tiles=new Map(),uid=1,score=0,timeLeft=TIME,busy=false,playing=false,over=false,sel=null,combo=0,timer=0,hintT=0,lastT=0,cellPx=0;
+let G=[],tiles=new Map(),uid=1,score=0,timeLeft=TIME,tTot=TIME,hintMs=3500,maxC=0,spN=0,usedIt=[],busy=false,playing=false,over=false,sel=null,combo=0,timer=0,hintT=0,lastT=0,cellPx=0;
 const board=$('board');
 const inb=(r,c)=>r>=0&&r<N&&c>=0&&c<N;
 const rnd=n=>Math.floor(Math.random()*n);
@@ -209,7 +222,7 @@ function showCombo(txt){const f=document.createElement('div');f.className='combo
 // 지울 칸 모음에 특수 블록 효과를 퍼뜨려요
 function expand(kill){
   const q=[...kill.keys()].map(k=>k.split(',').map(Number));
-  while(q.length){const [r,c]=q.pop();const o=G[r][c];if(!o||o._fired)continue;
+  while(q.length){const [r,c]=q.pop();const o=G[r][c];if(!o||o._fired)continue;if(o.sp&&playing)spN++;
     const add=(rr,cc)=>{if(inb(rr,cc)&&G[rr][cc]&&!kill.has(rr+','+cc)){kill.set(rr+','+cc,1);q.push([rr,cc])}};
     if(o.sp==='h'){o._fired=1;beam('h',r,c);sBoom();for(let k=0;k<N;k++)add(r,k)}
     else if(o.sp==='v'){o._fired=1;beam('v',r,c);sBoom();for(let k=0;k<N;k++)add(k,c)}
@@ -218,7 +231,7 @@ function expand(kill){
   }
 }
 async function clearCells(kill,makes){
-  combo++;
+  combo++;if(playing&&combo>maxC)maxC=combo;
   const n=kill.size,pts=n*10*combo;score+=pts;$('score').textContent=score;
   let cr=0,cc=0;kill.forEach((_,k)=>{const [r,c]=k.split(',').map(Number);cr+=r;cc+=c});floatTxt(Math.round(cr/n),Math.round(cc/n),'+'+pts);
   if(combo>=2)showCombo(combo>=5?`대단해요! ${combo}콤보`:`${combo}콤보!`);
@@ -306,16 +319,24 @@ board.addEventListener('pointercancel',()=>{down=null});
 
 /* ---------- 힌트: 3초 동안 아무것도 안 하면 살짝 흔들어 줘요 ---------- */
 function clearHint(){board.querySelectorAll('.tile.hint').forEach(t=>t.classList.remove('hint'))}
-function hintTick(){if(!playing||busy)return;if(Date.now()-lastT<3500||board.querySelector('.tile.hint'))return;const m=findMove();if(!m)return;m.forEach(([r,c])=>tiles.get(G[r][c].id)?.classList.add('hint'))}
+function hintTick(){if(!playing||busy)return;if(Date.now()-lastT<hintMs||board.querySelector('.tile.hint'))return;const m=findMove();if(!m)return;m.forEach(([r,c])=>tiles.get(G[r][c].id)?.classList.add('hint'))}
 
 /* ---------- 시작 · 끝 ---------- */
 function start(){
   $('startm').classList.remove('on');$('endm').classList.remove('on');
-  score=0;timeLeft=TIME;over=false;combo=0;$('score').textContent=0;$('time').textContent=TIME;$('tbari').style.width='100%';$('tbar').classList.remove('low');
-  layout();fresh();playing=true;busy=false;lastT=Date.now();
+  // 고른 아이템을 써요 (가진 것만)
+  usedIt=[];tTot=TIME;
+  if(pick.time10&&NY.use('pang','time10')){tTot=TIME+10;usedIt.push('⏱️ 시간 +10초')}
+  const yarn=pick.yarn&&NY.use('pang','yarn');if(yarn)usedIt.push('🧶 시작 털실 뭉치');
+  hintMs=NY.inv('pang','hint')?1500:3500;maxC=0;spN=0;
+  score=0;timeLeft=tTot;over=false;combo=0;$('score').textContent=0;$('time').textContent=tTot;$('tbari').style.width='100%';$('tbar').classList.remove('low');
+  layout();fresh();
+  if(yarn){const r=1+rnd(N-2),c=1+rnd(N-2);G[r][c].sp='y';redraw(G[r][c])}
+  playing=true;busy=false;lastT=Date.now();topUI();
+  if(usedIt.length)setTimeout(()=>showCombo(usedIt.map(t=>t.split(' ')[0]).join(' ')+' 사용!'),150);
   clearInterval(timer);let last=Date.now();
   timer=setInterval(()=>{if(document.hidden){last=Date.now();return}const now=Date.now();timeLeft=Math.max(0,timeLeft-(now-last)/1000);last=now;
-    $('time').textContent=Math.ceil(timeLeft);$('tbari').style.width=(timeLeft/TIME*100)+'%';$('tbar').classList.toggle('low',timeLeft<=10);
+    $('time').textContent=Math.ceil(timeLeft);$('tbari').style.width=(timeLeft/tTot*100)+'%';$('tbar').classList.toggle('low',timeLeft<=10);
     if(timeLeft<=10&&Math.ceil(timeLeft)!==start._s){start._s=Math.ceil(timeLeft);tone(880,.05,'square',.05)}
     hintTick();if(timeLeft<=0&&!busy)finish()},200);
 }
@@ -323,17 +344,24 @@ function finish(){
   if(over)return;over=true;playing=false;clearInterval(timer);clearHint();setSel(null);sEnd();
   const coins=Math.min(80,Math.floor(score/60)),xp=score>0?Math.min(40,5+Math.floor(score/250)):0;
   let res,best0;
-  const P=NY.update(p=>{best0=p.pangBest|0;p.pangBest=Math.max(best0,score);p.pangPlays=(p.pangPlays|0)+1;res=NY.reward(p,coins,xp,'pang')});
+  const P=NY.update(p=>{best0=p.pangBest|0;p.pangBest=Math.max(best0,score);p.pangPlays=(p.pangPlays|0)+1;
+    p.pangCombo=Math.max(p.pangCombo|0,maxC);p.pangSp=(p.pangSp|0)+spN;p.pangSum=(p.pangSum|0)+score;   // 칭호·기록용 통계
+    res=NY.reward(p,coins,xp,'pang')});
   const x=NY.xpInfo(P.xp),g=NY.xpInfo(P.gxp.pang);
   $('escore').textContent=score;
   $('et').textContent=score>best0&&best0>0?'최고 점수 경신!':'시간 끝!';
   $('emsg').textContent=score>best0?(best0?`이전 최고 ${best0}점을 넘었어요!`:'첫 기록이에요!'):`최고 점수 ${best0}점`;
+  const newAch=PANG_ACH.filter(a=>!((P.ach||{}).pang||{})[a.id]&&a.ok(P)).length;
   $('erw').innerHTML=`<div><span>코인</span><b>+${coins}</b></div><div><span>경험치</span><b>+${xp}</b></div>`+
+    `<div><span>최대 콤보 · 특수 블록</span><b>${maxC}콤보 · ${spN}개</b></div>`+
+    (usedIt.length?`<div><span>쓴 아이템</span><b>${usedIt.map(t=>t.split(' ')[0]).join(' ')}</b></div>`:'')+
+
     (res.lv1>res.lv0?`<div class="up"><span>종합 레벨 업! Lv.${res.lv1}</span><b>코인 +${res.up}</b></div>`:'')+
     (res.g1>res.g0?`<div class="up g"><span>냥이 퐁퐁 레벨 업! Lv.${res.g1}</span><b>코인 +${res.gup}</b></div>`:'')+
     `<div style="display:block"><span>종합 Lv.${x.L} · ${x.cur}/${x.need}</span><div class="xpb"><i style="width:${x.pct}%"></i></div></div>`+
     `<div style="display:block"><span>냥이 퐁퐁 Lv.${g.L} · ${g.cur}/${g.need}</span><div class="xpb g"><i style="width:${g.pct}%"></i></div></div>`;
-  topUI();setTimeout(()=>$('endm').classList.add('on'),600);
+  const ab=document.querySelector('#endm .mini [data-p=ach]');ab.textContent=newAch?`🏅 칭호 ${newAch}`:'🏅 칭호';ab.classList.toggle('new',!!newAch);
+  topUI();drawItems();setTimeout(()=>$('endm').classList.add('on'),600);
 }
 $('go').onclick=()=>{tone(660,.06);start()};
 $('again').onclick=()=>{tone(660,.06);start()};
@@ -345,8 +373,41 @@ addEventListener('resize',()=>{if(G.length)layout()});
 // 폰 주소창이 줄거나 글꼴이 늦게 들어와 판 자리 크기가 바뀌어도 다시 맞춰요
 try{new ResizeObserver(()=>{if(G.length)layout()}).observe(document.querySelector('.wrap'))}catch(e){}
 addEventListener('load',()=>{if(G.length)layout()});document.fonts?.ready?.then(()=>{if(G.length)layout()});
-topUI();layout();
-window.__T={get G(){return G},findMove,trySwap,get score(){return score},set timeLeft(v){timeLeft=v},get busy(){return busy},get playing(){return playing}};
+/* ---------- 상점 · 칭호 · 기록 ---------- */
+const PANG_SHOP=[
+ {id:'time10',name:'시간 +10초',desc:'판을 시작할 때 쓰면 70초 동안 놀아요',price:40,icon:'⏱️',kind:'cons',max:9},
+ {id:'yarn',name:'시작 털실 뭉치',desc:'시작할 때 판 위에 털실 뭉치 하나를 놓아요',price:60,icon:'🧶',kind:'cons',max:9},
+ {id:'hint',name:'반짝 힌트',desc:'힌트가 3.5초 대신 1.5초 만에 반짝여요 (영구)',price:250,icon:'✨',kind:'perm'}
+];
+const PANG_ACH=[
+ {id:'p1',title:'퐁퐁 새내기',desc:'냥이 퐁퐁을 한 판 끝까지 해요',ok:P=>(P.pangPlays|0)>=1,coins:20},
+ {id:'p2',title:'퐁퐁 콤보냥',desc:'한 판에서 4콤보를 만들어요',ok:P=>(P.pangCombo|0)>=4,coins:30},
+ {id:'p3',title:'퐁퐁 반짝냥',desc:'한 판에서 2,000점을 넘겨요',ok:P=>(P.pangBest|0)>=2000,coins:40},
+ {id:'p4',title:'퐁퐁 단골손님',desc:'냥이 퐁퐁을 20판 해요',ok:P=>(P.pangPlays|0)>=20,coins:60},
+ {id:'p5',title:'퐁퐁 폭탄냥',desc:'특수 블록을 모두 50번 터뜨려요',ok:P=>(P.pangSp|0)>=50,coins:80},
+ {id:'p6',title:'퐁퐁 콤보왕',desc:'한 판에서 7콤보를 만들어요',ok:P=>(P.pangCombo|0)>=7,coins:100},
+ {id:'p7',title:'퐁퐁 전설냥',desc:'한 판에서 4,500점을 넘겨요',ok:P=>(P.pangBest|0)>=4500,coins:150}
+];
+const num=v=>(v|0).toLocaleString();
+NY.panel.init('pang',{shop:PANG_SHOP,ach:PANG_ACH,rec:P=>{const n=P.pangPlays|0;return[
+  ['최고 점수',num(P.pangBest)+'점'],['한 판 수',num(n)+'판'],['최대 콤보',num(P.pangCombo)+'콤보'],
+  ['터뜨린 특수 블록',num(P.pangSp)+'개'],['모은 점수',num(P.pangSum)+'점'],['평균 점수',n&&P.pangSum?num(Math.round(P.pangSum/n))+'점':'-']]}});
+// 시작할 때 쓸 아이템 고르기 (고른 건 다음 판에도 이어져요, 다 쓰면 꺼져요)
+const pick={time10:false,yarn:false};
+function drawItems(){
+  const have={time10:NY.inv('pang','time10'),yarn:NY.inv('pang','yarn')};let h='';
+  if(!have.time10)pick.time10=false;if(!have.yarn)pick.yarn=false;
+  if(have.time10)h+=`<button class="chip${pick.time10?' on':''}" type="button" data-it="time10">${pick.time10?'✓ ':''}⏱️ +10초 ×${have.time10}</button>`;
+  if(have.yarn)h+=`<button class="chip${pick.yarn?' on':''}" type="button" data-it="yarn">${pick.yarn?'✓ ':''}🧶 털실 ×${have.yarn}</button>`;
+  if(h)h+='<span class="tip">눌러서 고르면 시작할 때 써요</span>';
+  ['sitems','eitems'].forEach(id=>$(id).innerHTML=h);
+}
+document.addEventListener('click',e=>{
+  const it=e.target.closest('[data-it]');if(it){pick[it.dataset.it]=!pick[it.dataset.it];tone(pick[it.dataset.it]?720:420,.05);drawItems();return}
+  const b=e.target.closest('.mini [data-p]');if(b&&!playing){tone(600,.04);if(b.dataset.p==='ach'){b.classList.remove('new');b.textContent='🏅 칭호'}NY.panel.open(b.dataset.p,()=>{topUI();drawItems()})}
+});
+topUI();layout();drawItems();
+window.__T={get G(){return G},findMove,trySwap,get score(){return score},set timeLeft(v){timeLeft=v},get busy(){return busy},get playing(){return playing},get tTot(){return tTot},get maxC(){return maxC},get spN(){return spN},get hintMs(){return hintMs},pick,drawItems};
 }
 </script>
 </body>

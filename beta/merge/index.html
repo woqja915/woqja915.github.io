@@ -48,6 +48,18 @@ h1{margin:4px 0 0;text-align:center;font:400 30px/1.1 Jua,sans-serif;color:#fff;
 .xpb{height:10px;border-radius:999px;background:#e5dcff;overflow:hidden;margin-top:6px}.xpb i{display:block;height:100%;background:linear-gradient(90deg,#7c4dff,#2f9bff);border-radius:inherit}
 .xpb.g{background:#d6f0c6}.xpb.g i{background:linear-gradient(90deg,#5aa63a,#b5e35a)}
 .how{text-align:left;padding-left:1.1em;margin:8px 0}.how li{margin:4px 0}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.mini.two{grid-template-columns:repeat(2,1fr)}
+.mini button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:8px 2px;border-radius:14px;background:#fff;color:var(--ink);font:400 14px Jua,sans-serif;box-shadow:0 3px 0 #2a160822;white-space:nowrap}
+.mini button i{display:block;font-style:normal;font-size:20px;line-height:1.2}
+.hud{grid-template-columns:1fr 1fr auto auto}
+.next{position:relative;cursor:pointer}
+.next .bd,.ham .bd{position:absolute;top:-6px;right:-6px;min-width:20px;padding:0 5px;border-radius:999px;background:#ff9f4a;color:#fff;font:400 12px/20px Jua,sans-serif;box-shadow:0 0 0 2px #fff7ef}
+.hud>.ham{all:unset;position:relative;cursor:pointer;width:52px;box-sizing:border-box;background:var(--panel);border-radius:16px;box-shadow:0 4px 0 #0002;display:grid;place-items:center;font-size:24px}
+.hud>.ham small{font-size:11px;line-height:1}
+.hud>.ham[hidden]{display:none}
+.hud:has(>.ham[hidden]){grid-template-columns:1fr 1fr auto}
+.hud>.ham:disabled{opacity:.45;cursor:default}
 </style>
 </head>
 <body>
@@ -61,7 +73,7 @@ h1{margin:4px 0 0;text-align:center;font:400 30px/1.1 Jua,sans-serif;color:#fff;
 </div>
 <h1>뚱냥 만들기</h1>
 <div class="beta" id="beta" hidden>🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요</div>
-<div class="hud"><div><small>점수</small><b id="score">0</b></div><div><small>최고 점수</small><b id="best">0</b></div><div class="next"><small>다음</small><canvas id="nx" width="76" height="76"></canvas></div></div>
+<div class="hud"><div><small>점수</small><b id="score">0</b></div><div><small>최고 점수</small><b id="best">0</b></div><div class="next" id="nxb" title="다음 고양이"><small>다음</small><canvas id="nx" width="76" height="76"></canvas><span class="bd" id="swn" hidden></span></div><button class="ham" id="ham" type="button" hidden aria-label="콩 망치 쓰기"><span>🔨<small>망치</small></span><span class="bd" id="hmn">0</span></button></div>
 <div class="wrap" id="wrap"><canvas id="cv" aria-label="뚱냥 만들기 게임판"></canvas></div>
 <div class="evo" id="evo"></div>
 </div>
@@ -78,6 +90,7 @@ h1{margin:4px 0 0;text-align:center;font:400 30px/1.1 Jua,sans-serif;color:#fff;
 <p style="font-size:14px;opacity:.8">점수만큼 코인과 경험치를 받아요. 캣타워의 다른 게임과 같은 코인이에요.</p>
 <button class="btn" id="go" type="button">시작하기</button>
 <button class="btn sub" id="shome" type="button">캣타워로 돌아가기</button>
+<div class="mini"><button type="button" data-p="rank"><i>🏆</i>랭킹</button><button type="button" data-p="shop"><i>🛒</i>상점</button><button type="button" data-p="ach"><i>🏅</i>칭호</button><button type="button" data-p="rec"><i>📊</i>기록</button></div>
 </div>
 </div>
 
@@ -89,6 +102,7 @@ h1{margin:4px 0 0;text-align:center;font:400 30px/1.1 Jua,sans-serif;color:#fff;
 <div class="rw" id="erw"></div>
 <button class="btn" id="again" type="button">한 판 더</button>
 <button class="btn sub" id="ehome" type="button">캣타워로 돌아가기</button>
+<div class="mini two"><button type="button" data-p="rank"><i>🏆</i>랭킹</button><button type="button" data-p="ach"><i>🏅</i>칭호</button></div>
 </div>
 </div>
 
@@ -161,11 +175,11 @@ try{new ResizeObserver(()=>{fit();draw()}).observe(document.querySelector('.wrap
 addEventListener('load',()=>{fit();draw()});document.fonts?.ready?.then(()=>{fit();draw()});
 
 /* ---------- 물리 ---------- */
-let balls=[],aimX=BW/2,cur=0,nxt=0,score=0,playing=false,over=false,canDrop=true,danger=0,pops=[],uid=1,last=0,raf=0,maxT=0;
+let kings=0,hasGuide=false,balls=[],aimX=BW/2,cur=0,nxt=0,score=0,playing=false,over=false,canDrop=true,danger=0,pops=[],uid=1,last=0,raf=0,maxT=0;
 const rnd=n=>Math.floor(Math.random()*n);
 const pick=()=>{const top=Math.min(4,Math.max(2,maxT-1));return rnd(top+1)};   // 떨어뜨리는 고양이는 1~5단계
 function drawNext(){const n=$('nx').getContext('2d');n.clearRect(0,0,76,76);drawCat(n,nxt,38,42,Math.min(26,T[nxt].r*.9+6))}
-function topUI(){const P=NY.load();$('coins').textContent=P.coins|0;$('lv').textContent='뚱냥 Lv.'+NY.lvOf((P.gxp||{}).merge|0);$('best').textContent=(P.mergeBest|0).toLocaleString()}
+function topUI(){const P=NY.load();itemUI(P);$('coins').textContent=P.coins|0;$('lv').textContent='뚱냥 Lv.'+NY.lvOf((P.gxp||{}).merge|0);$('best').textContent=(P.mergeBest|0).toLocaleString()}
 if(NY.BETA)$('beta').hidden=false;
 function addBall(k,x,y,vx=0,vy=0,r0){const b={id:uid++,k,r:r0||T[k].r,tr:T[k].r,hi:0,x,y,px:x-vx,py:y-vy,a:0,born:performance.now(),m:T[k].r*T[k].r,merged:false,blink:0};balls.push(b);return b}
 function drop(){
@@ -201,7 +215,7 @@ function merge(a,b){
   const vx=((a.x-a.px)+(b.x-b.px))/2,vy=((a.y-a.py)+(b.y-b.py))/2;
   if(a.k===T.length-1){score+=PTS(a.k)*10;sKing();pops.push({x,y,r:a.r*1.6,t:0,txt:'뚱냥왕 둘이 만나 하늘로! +'+PTS(a.k)*10})}
   else{const k=a.k+1;const nb=addBall(k,x,y,vx,vy,Math.max(a.r,b.r));nb.born=performance.now()-2000;nb.pop=1;score+=PTS(k);maxT=Math.max(maxT,k);sMerge(k);pops.push({x,y,r:T[k].r,t:0,txt:'+'+PTS(k)});
-    if(k===T.length-1)pops.push({x:BW/2,y:BH*.4,r:0,t:0,txt:'👑 뚱냥왕 탄생!',big:1})}
+    if(k===T.length-1){kings++;pops.push({x:BW/2,y:BH*.4,r:0,t:0,txt:'👑 뚱냥왕 탄생!',big:1})}}
   $('score').textContent=score.toLocaleString();
 }
 function checkDanger(dt){
@@ -218,7 +232,9 @@ function draw(){
   g.strokeStyle=`rgba(224,36,58,${blink})`;g.lineWidth=3;g.setLineDash([10,8]);g.beginPath();g.moveTo(0,TOP);g.lineTo(BW,TOP);g.stroke();g.setLineDash([]);
   // 조준
   if(playing&&canDrop){const r=T[cur].r,x=Math.max(r+4,Math.min(BW-r-4,aimX));
-    g.strokeStyle='#2a160822';g.lineWidth=2;g.setLineDash([4,8]);g.beginPath();g.moveTo(x,TOP);g.lineTo(x,BH);g.stroke();g.setLineDash([]);
+    if(hasGuide){const ly=landY(x,r);g.strokeStyle='#ff9f4acc';g.lineWidth=2.5;g.setLineDash([6,6]);g.beginPath();g.moveTo(x,TOP);g.lineTo(x,ly);g.stroke();g.setLineDash([]);
+      g.globalAlpha=.35;drawCat(g,cur,x,ly,r);g.globalAlpha=1}
+    else{g.strokeStyle='#2a160822';g.lineWidth=2;g.setLineDash([4,8]);g.beginPath();g.moveTo(x,TOP);g.lineTo(x,BH);g.stroke();g.setLineDash([])}
     drawCat(g,cur,x,TOP-r-6,r)}
   const now=performance.now();
   for(const b of balls){let r=b.r;if(b.pop){b.pop+=.08;if(b.pop>1.4)b.pop=0;else r*=1+.18*Math.sin(Math.min(1,b.pop-1)*Math.PI)}
@@ -246,14 +262,14 @@ addEventListener('keydown',e=>{if(!playing)return;if(e.key==='ArrowLeft'){aimX-=
 /* ---------- 시작·끝 ---------- */
 function start(){
   $('startm').classList.remove('on');$('endm').classList.remove('on');
-  balls=[];pops=[];score=0;danger=0;maxT=0;over=false;canDrop=true;aimX=BW/2;$('score').textContent=0;
-  cur=pick();nxt=pick();drawNext();playing=true;
+  balls=[];pops=[];score=0;danger=0;maxT=0;kings=0;hasGuide=NY.inv('merge','guide')>0;itemUI();over=false;canDrop=true;aimX=BW/2;$('score').textContent=0;
+  cur=pick();nxt=pick();drawNext();playing=true;itemUI();
 }
 function finish(){
   if(over)return;over=true;playing=false;sEnd();
   const coins=Math.min(100,Math.floor(score/40)),xp=Math.min(45,Math.floor(score/70));   // 빨리 끝내기 반복으로 경험치를 쌓지 못하게 기본값 없이
   let res,best0;
-  const P=NY.update(p=>{best0=p.mergeBest|0;p.mergeBest=Math.max(best0,score);p.mergePlays=(p.mergePlays|0)+1;p.mergeTop=Math.max(p.mergeTop|0,maxT);res=NY.reward(p,coins,xp,'merge')});
+  const P=NY.update(p=>{best0=p.mergeBest|0;p.mergeBest=Math.max(best0,score);p.mergePlays=(p.mergePlays|0)+1;p.mergeTop=Math.max(p.mergeTop|0,maxT);p.mergeKings=(p.mergeKings|0)+kings;p.mergeSum=(p.mergeSum|0)+score;res=NY.reward(p,coins,xp,'merge')});
   const x=NY.xpInfo(P.xp),gx=NY.xpInfo(P.gxp.merge);
   $('escore').textContent=score.toLocaleString();
   $('et').textContent=score>best0&&best0>0?'최고 점수 경신!':'꽉 찼어요!';
@@ -270,9 +286,52 @@ $('again').onclick=()=>{tone(660,.06);start()};
 const home=()=>{location.href=NY.home};
 $('back').onclick=()=>{if(playing&&balls.length&&!confirm('지금 판을 그만두고 나갈까요? 이번 판 점수는 받지 못해요.'))return;home()};
 $('ehome').onclick=$('shome').onclick=home;
+
+/* ---------- 상점 · 칭호 · 기록 ---------- */
+// 떨어질 자리: 지금 판의 고양이에 처음 닿는 높이 (안내선 물건)
+function landY(x,r){let y=BH-r;for(const b of balls){const dx=b.x-x,rr=r+b.r;if(Math.abs(dx)<rr){const yy=b.y-Math.sqrt(rr*rr-dx*dx);if(yy<y)y=yy}}return Math.max(TOP-r-6,y)}
+function itemUI(P){P=P||NY.load();const h=NY.inv('merge','hammer',P),w=NY.inv('merge','swap',P);
+  $('ham').hidden=!h;$('hmn').textContent=h;$('ham').disabled=!playing||!balls.some(b=>b.k<=2);
+  $('swn').hidden=!w;$('swn').textContent='🔄'+w;$('nxb').title=w?`눌러서 다음 고양이 바꾸기 (${w}개)`:'다음 고양이'}
+// 콩 망치: 판 위에서 가장 작은 단계의 고양이(치즈냥까지)를 모두 치워요. 점수는 없어요
+function useHammer(){
+  if(!playing)return;const small=balls.filter(b=>!b.merged&&b.k<=2);if(!small.length)return;
+  const k=Math.min(...small.map(b=>b.k));if(!NY.use('merge','hammer'))return itemUI();
+  for(const b of balls)if(b.k===k){b.merged=true;pops.push({x:b.x,y:b.y,r:b.r,t:0,txt:'콩!'})}
+  balls=balls.filter(b=>!b.merged);
+  [520,390,260].forEach((f,i)=>tone(f,.07,'square',.06,i*.04));topUI();
+}
+// 다음 고양이 바꾸기: 다른 작은 단계로 바꿔요
+function useSwap(){
+  if(!playing||NY.inv('merge','swap')<=0)return;
+  const top=Math.min(4,Math.max(2,maxT-1));let k=rnd(top);if(k>=nxt)k++;
+  if(!NY.use('merge','swap'))return;nxt=k;drawNext();tone(880,.06,'triangle',.1);tone(1175,.08,'sine',.07,.05);topUI();
+}
+$('ham').onclick=useHammer;$('nxb').onclick=useSwap;
+setInterval(()=>{if(playing)itemUI()},500);   // 망치 쓸 수 있는지 (작은 고양이가 있는지) 표시
+const catName=k=>T[Math.max(0,Math.min(T.length-1,k|0))].n;
+NY.panel.init('merge',{
+  shop:[
+    {id:'hammer',name:'콩 망치',desc:'게임 중 🔨 버튼으로 판 위의 가장 작은 고양이(치즈냥까지)를 모두 콩 치워요. 점수는 없어요',price:50,icon:'🔨',kind:'cons',max:9},
+    {id:'swap',name:'다음 고양이 바꾸기',desc:'게임 중 \'다음\' 칸을 누르면 다음 고양이가 다른 작은 고양이로 바뀌어요',price:20,icon:'🔄',kind:'cons',max:9},
+    {id:'guide',name:'떨어질 자리 안내선',desc:'고양이가 떨어져 닿을 자리를 미리 흐릿하게 보여 줘요. 한 번 사면 계속 써요',price:250,icon:'🎯',kind:'perm'}
+  ],
+  ach:[
+    {id:'p1',title:'새내기 뚱냥 집사',desc:'뚱냥 만들기를 한 판 해 봐요',ok:P=>(P.mergePlays|0)>=1,coins:20},
+    {id:'s1000',title:'말랑 뚱냥',desc:'한 판에 1,000점을 넘겨요',ok:P=>(P.mergeBest|0)>=1000,coins:30},
+    {id:'t5',title:'턱시도 뚱냥 집사',desc:'턱시도냥을 만들어요',ok:P=>(P.mergeTop|0)>=5,coins:40},
+    {id:'p20',title:'성실한 뚱냥 집사',desc:'뚱냥 만들기를 20판 해요',ok:P=>(P.mergePlays|0)>=20,coins:60},
+    {id:'s3000',title:'포동포동 뚱냥',desc:'한 판에 3,000점을 넘겨요',ok:P=>(P.mergeBest|0)>=3000,coins:80},
+    {id:'t9',title:'통통 뚱냥 박사',desc:'통통냥을 만들어요',ok:P=>(P.mergeTop|0)>=9,coins:100},
+    {id:'king',title:'뚱냥왕의 친구',desc:'뚱냥왕을 만들어요',ok:P=>(P.mergeTop|0)>=10,coins:150}
+  ],
+  rec:P=>[['최고 점수',(P.mergeBest|0).toLocaleString()+'점'],['한 판 수',(P.mergePlays|0).toLocaleString()+'판'],['쌓은 점수',(P.mergeSum|0).toLocaleString()+'점'],
+    ['가장 크게 키운 고양이',P.mergePlays?catName(P.mergeTop):'아직 없어요'],['뚱냥왕 만든 횟수',(P.mergeKings|0).toLocaleString()+'번']]
+});
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{tone(660,.05);NY.panel.open(b.dataset.p,topUI)});
 document.addEventListener('visibilitychange',()=>{last=performance.now()});
 fit();topUI();raf=requestAnimationFrame(loop);
-window.__M={get balls(){return balls},get score(){return score},get playing(){return playing},drop:x=>{aimX=x;drop()},get canDrop(){return canDrop},finish,T};
+window.__M={get balls(){return balls},get score(){return score},get playing(){return playing},drop:x=>{aimX=x;drop()},add:(k,x,y)=>addBall(k,x,y),get nxt(){return nxt},get hasGuide(){return hasGuide},useHammer,useSwap,get canDrop(){return canDrop},finish,T};
 }
 </script>
 </body>

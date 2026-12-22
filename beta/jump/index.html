@@ -62,13 +62,19 @@ h1{margin:4px 0 0;text-align:center;font:400 30px/1.1 Jua,sans-serif;color:#fff;
 .stars svg:nth-child(2){animation-delay:.15s}.stars svg:nth-child(3){animation-delay:.3s}
 @keyframes starIn{from{transform:scale(.2) rotate(-30deg);opacity:0}}
 .selcard{width:min(100%,420px);padding:16px 14px}
-#bone{display:block;width:100%;max-height:min(64vh,600px);margin:0 auto}
+#bone{display:block;width:100%;max-height:min(58vh,560px);margin:0 auto}
 #bone .nd{cursor:pointer}
 #bone .nd.lock{cursor:not-allowed}
 #bone .pulse{animation:pulse 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes pulse{50%{transform:scale(1.12)}}
 .tot{font:400 16px Jua,sans-serif;color:#1d6e7e}
-@media (max-height:700px){h1{display:none}.hud{margin-top:6px}}
+.pbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:10px}
+.pbar.two{grid-template-columns:1fr 1fr}
+.pbar button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:7px 2px;border-radius:12px;background:#fff;color:var(--ink);font:400 14px Jua,sans-serif;box-shadow:0 2px 0 #2a160822,inset 0 0 0 1.5px #2a160822;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbar button:active{transform:translateY(1px)}
+.askcat{display:block;margin:6px auto 2px;width:84px;height:84px}
+@media (max-height:700px){h1{display:none}.hud{margin-top:6px}#bone{max-height:52vh}.selcard .btn.sub{padding:10px}
+  #endm .card{padding:16px 16px}#endm .rw{margin:8px 0;gap:4px}#endm .rw>div{padding:5px 12px}#endm .btn{padding:10px;margin-top:7px}#endm .stars svg{height:34px}#endm .big{font-size:38px}}
 @media (prefers-reduced-motion:reduce){.card,.stars svg.on,#bone .pulse{animation:none}}
 </style>
 </head>
@@ -107,6 +113,7 @@ h1{margin:4px 0 0;text-align:center;font:400 30px/1.1 Jua,sans-serif;color:#fff;
 <p style="font-size:14px;opacity:.8">레벨을 깨면 코인과 경험치를 받아요. 캣타워의 다른 게임과 같은 코인이에요.</p>
 <button class="btn" id="go" type="button">시작하기</button>
 <button class="btn sub" id="shome" type="button">캣타워로 돌아가기</button>
+<div class="pbar"><button type="button" data-p="rank">🏆 랭킹</button><button type="button" data-p="shop">🛒 상점</button><button type="button" data-p="ach">🏅 칭호</button><button type="button" data-p="rec">📊 기록</button></div>
 </div>
 </div>
 
@@ -117,6 +124,7 @@ h1{margin:4px 0 0;text-align:center;font:400 30px/1.1 Jua,sans-serif;color:#fff;
 <svg id="bone" viewBox="0 0 320 600" aria-label="생선뼈 길 레벨 지도"></svg>
 <button class="btn sub" id="selhow" type="button" style="margin-top:6px">규칙 보기</button>
 <button class="btn sub" id="selhome" type="button" style="margin-top:4px">캣타워로 돌아가기</button>
+<div class="pbar"><button type="button" data-p="rank">🏆 랭킹</button><button type="button" data-p="shop">🛒 상점</button><button type="button" data-p="ach">🏅 칭호</button><button type="button" data-p="rec">📊 기록</button></div>
 </div>
 </div>
 
@@ -130,6 +138,18 @@ h1{margin:4px 0 0;text-align:center;font:400 30px/1.1 Jua,sans-serif;color:#fff;
 <button class="btn" id="enext" type="button">다음 레벨</button>
 <div class="btn2"><button class="btn sub" id="eagain" type="button">다시 하기</button><button class="btn sub" id="esel" type="button">레벨 고르기</button></div>
 <button class="btn sub" id="ehome" type="button">캣타워로 돌아가기</button>
+<div class="pbar two"><button type="button" data-p="rank">🏆 랭킹</button><button type="button" data-p="ach">🏅 칭호</button></div>
+</div>
+</div>
+
+<div class="modal" id="askm" role="dialog" aria-modal="true" aria-labelledby="askt">
+<div class="card">
+<h2 id="askt">한 마리 더 쓸까요?</h2>
+<canvas class="askcat" id="askcv" width="168" height="168" aria-hidden="true"></canvas>
+<p>고양이를 모두 날렸는데 쥐가 아직 남아 있어요.<br><b>🐾 한 마리 더</b>를 쓰면 고양이 1마리가 더 나와요.</p>
+<p style="font-size:14px;opacity:.8" id="askn">가지고 있는 한 마리 더: 0개 · 이번엔 남은 냥이 보너스가 없어요</p>
+<button class="btn" id="askyes" type="button">한 마리 더 쓰기</button>
+<button class="btn sub" id="askno" type="button">그만하기</button>
 </div>
 </div>
 
@@ -564,10 +584,11 @@ addEventListener('load',fit);document.fonts?.ready?.then(fit);
    6. 게임 진행
    ===================================================================== */
 let lv=0,state='menu',queue=[],cat=null,curType=null,shotT=0,shots=0,abUsed=false,armed=false,score=0,endT=-1,ended=false;
+let extraUsed=0,lastType='cheese',longAim=false;
 let mice=[],fx=[],debris=[],runners=[],pops=[],shake=0,simT=0,manual=false,aim=null,catPoof=null;
 function loadP(){const P=NY.load();const j=P.jump&&P.jump.v===1?P.jump:{v:1,stars:[],best:[],plays:0};if(!Array.isArray(j.stars))j.stars=[];if(!Array.isArray(j.best))j.best=[];for(let i=0;i<8;i++){j.stars[i]=j.stars[i]|0;j.best[i]=j.best[i]|0}j.plays=j.plays|0;return {P,J:j}}
 const unlocked=(J,i)=>i===0||J.stars[i-1]>=1;
-function topUI(){const {P,J}=loadP();$('coins').textContent=P.coins|0;$('lv').textContent='냥슝 Lv.'+NY.lvOf((P.gxp||{}).jump|0);$('lv').title='종합 Lv.'+NY.lvOf(P.xp);return J}
+function topUI(){const {P,J}=loadP();longAim=NY.inv('jump','aim',P)>0;$('coins').textContent=P.coins|0;$('lv').textContent='냥슝 Lv.'+NY.lvOf((P.gxp||{}).jump|0);$('lv').title='종합 Lv.'+NY.lvOf(P.xp);return J}
 if(NY.BETA)$('beta').hidden=false;
 
 function startLevel(n){
@@ -583,10 +604,10 @@ function startLevel(n){
     mkBody({shape:'b',kind:M.mat,x,y,hw:W/2,hh:H/2,m:M.m*(W*H)/(M.w*M.h),e:M.e,mu:M.mu,thr:M.thr,hp:M.hp,hp0:M.hp,pts:M.pts,sleep:true});
   }
   for(const [x,y] of L.mice){const m=mkBody({shape:'c',kind:'mouse',noRot:true,x,y,r:18,m:1,e:.2,mu:.6,sleep:true,y0:y,x0:x,blinkT:Math.random()*3});mice.push(m)}
-  queue=L.cats.slice();cat=null;shotT=0;shots=0;score=0;endT=-1;ended=false;lastResult=null;aim=null;abUsed=false;armed=false;catPoof=null;simT=0;
+  queue=L.cats.slice();extraUsed=0;cat=null;shotT=0;shots=0;score=0;endT=-1;ended=false;lastResult=null;aim=null;abUsed=false;armed=false;catPoof=null;simT=0;
   nextCat();
   $('lname').textContent=(n+1)+'. '+L.n;$('area').textContent=AREA(n)+' · 레벨 '+(n+1);
-  ['startm','selm','endm'].forEach(id=>$(id).classList.remove('on'));
+  ['startm','selm','endm','askm'].forEach(id=>$(id).classList.remove('on'));
   hud();fit();
 }
 function nextCat(){curType=queue.shift()||null;state=curType?'aim':state;abUsed=false;armed=false;shotT=0;help()}
@@ -643,6 +664,7 @@ function escape(m){
   fx.push({type:'fish',x:m.x,y:m.y,t:0});
 }
 function tick(){
+  if(state==='ask')return;   // '한 마리 더' 물어보는 동안은 멈춰요
   simT++;
   let preVx=0;if(cat)preVx=cat.vx;
   physStep();
@@ -664,17 +686,32 @@ function tick(){
     if(shotT>=4*120||(shotT>45&&calm)||(cat&&(cat.y>WORLD_H+60)))endTurn();
   }
   if((state==='aim'||state==='fly'||state==='settle')&&mice.every(m=>m.gone)){
-    state='win';const bonus=queue.length*2000+(curType?2000:0);
+    state='win';const bonus=extraUsed?0:queue.length*2000+(curType?2000:0);   // 한 마리 더를 썼으면 보너스 없음
     if(bonus){score+=bonus;pop(360,420,'남은 냥이 보너스 +'+bonus.toLocaleString(),'#2f9bb0',30)}
     endT=Math.round(1.4*120);sWin();help();
   }
   if(endT>0){endT--;if(endT===0)finish()}
 }
 function endTurn(){
-  if(cat){catPoof={x:cat.x,y:cat.y,r:cat.r,type:cat.type,t:0};removeBody(cat);cat=null;sNyang()}
+  if(cat){lastType=cat.type;catPoof={x:cat.x,y:cat.y,r:cat.r,type:cat.type,t:0};removeBody(cat);cat=null;sNyang()}
   if(mice.every(m=>m.gone))return;
-  if(curType||queue.length){nextCat()}else{state='lose';endT=Math.round(.8*120);sLose()}
+  if(curType||queue.length){nextCat()}
+  else if(NY.inv('jump','extra')>0)askExtra();   // 결과를 정하기 전에 '한 마리 더'를 물어요
+  else lose()
   hud();help();
+}
+function lose(){state='lose';endT=Math.round(.8*120);sLose()}
+function askExtra(){
+  state='ask';const n=NY.inv('jump','extra');
+  $('askn').textContent=`가지고 있는 한 마리 더: ${n}개 · 이번엔 남은 냥이 보너스가 없어요`;
+  const c=$('askcv').getContext('2d');c.clearRect(0,0,168,168);drawCat(c,lastType,84,92,52);
+  $('askm').classList.add('on');help();
+}
+function answerExtra(yes){
+  if(state!=='ask')return false;$('askm').classList.remove('on');
+  if(yes&&NY.use('jump','extra')){extraUsed++;queue=[lastType];nextCat();sNyang();pop(PLAT.x+60,PLAT.y-70,'한 마리 더!','#2f9bb0',26);topUI()}
+  else{state='settle';lose()}
+  hud();help();return state;
 }
 function finish(){
   if(ended)return;ended=true;
@@ -685,6 +722,7 @@ function finish(){
     const j=p.jump&&p.jump.v===1?p.jump:{v:1,stars:[0,0,0,0,0,0,0,0],best:[0,0,0,0,0,0,0,0],plays:0};if(!Array.isArray(j.stars))j.stars=[];if(!Array.isArray(j.best))j.best=[];p.jump=j;
     for(let i=0;i<8;i++){j.stars[i]=j.stars[i]|0;j.best[i]=j.best[i]|0}
     prev=j.stars[lv];prevBest=j.best[lv];j.plays=(j.plays|0)+1;
+    if(win){j.wins=(j.wins|0)+1;if(shots===1)j.solo=(j.solo|0)+1}if(extraUsed)j.extra=(j.extra|0)+extraUsed;   // 칭호·기록용 통계
     if(win){const nw=Math.max(0,st-prev);
       if(prev===0){coins=30+15*st;xp=20+5*st}else{coins=3+15*nw;xp=3+5*nw}   // 새 별 없이 다시 깨면 조금만
       j.stars[lv]=Math.max(prev,st);j.best[lv]=Math.max(prevBest,score)}
@@ -763,7 +801,8 @@ function draw(t){
     if(aim&&pw>=20){
       const a=Math.atan2(-aim.dy,-aim.dx),v=pw/160*1150,vx=Math.cos(a)*v,vy=Math.sin(a)*v;
       g.fillStyle='#2a1608';
-      for(let i=1;i<=10;i++){const tt=i*.035,x=PLAT.x+vx*tt,y=PLAT.y-(T.r-22)+vy*tt+.5*GRAV*tt*tt;g.globalAlpha=1-i*.07;g.beginPath();g.arc(x,y,6-i*.35,0,7);g.fill()}
+      const nd=longAim?26:10;   // 긴 조준선(상점)을 가지고 있으면 점선이 2.5배 길어요
+      for(let i=1;i<=nd;i++){const tt=i*.035,x=PLAT.x+vx*tt,y=PLAT.y-(T.r-22)+vy*tt+.5*GRAV*tt*tt;g.globalAlpha=1-i*.7/nd;g.beginPath();g.arc(x,y,6-i*3.5/nd,0,7);g.fill()}
       g.globalAlpha=1;
       g.font='400 26px Jua, sans-serif';g.textAlign='center';g.fillStyle='#2f9bb0';g.fillText(Math.round(pw/160*100)+'%',PLAT.x,PLAT.y-T.r-26);
     }
@@ -816,7 +855,7 @@ function showSelect(){
    10. 버튼
    ===================================================================== */
 // 이기거나 진 직후(끝 창이 뜨기 전)에 나가도 기록과 보상은 꼭 저장해요
-const settle=()=>{if(!ended&&(state==='win'||state==='lose')){finish();$('endm').classList.remove('on')}};
+const settle=()=>{if(!ended&&state==='ask'){$('askm').classList.remove('on');state='lose'}if(!ended&&(state==='win'||state==='lose')){finish();$('endm').classList.remove('on')}};
 const home=()=>{settle();location.href=NY.home};
 const inPlay=()=>['fly','settle'].includes(state)||(state==='aim'&&shots>0);
 $('back').onclick=()=>{if(inPlay()&&!confirm('지금 레벨을 그만두고 나갈까요? 이번 판 보상은 받지 못해요.'))return;home()};
@@ -828,6 +867,30 @@ $('ls').onclick=()=>{if(inPlay()&&!confirm('레벨 고르기로 갈까요? 지�
 $('eagain').onclick=()=>{tone(660,.06);startLevel(lv)};
 $('enext').onclick=()=>{tone(660,.06);startLevel(Math.min(7,lv+1))};
 $('esel').onclick=()=>showSelect();
+$('askyes').onclick=()=>answerExtra(true);$('askno').onclick=()=>answerExtra(false);
+
+/* 상점 · 칭호 · 기록 · 랭킹 (common.js의 NY.panel) */
+const jget=P=>{const j=P.jump&&P.jump.v===1?P.jump:{};const st=Array.isArray(j.stars)?j.stars:[],be=Array.isArray(j.best)?j.best:[];
+  return{clear:st.filter(x=>(x|0)>0).length,stars:st.reduce((a,b)=>a+(b|0),0),best:be.reduce((a,b)=>a+(b|0),0),plays:j.plays|0,wins:j.wins|0,solo:j.solo|0,extra:j.extra|0}};
+NY.panel.init('jump',{
+  shop:[
+    {id:'extra',name:'한 마리 더',icon:'🐾',kind:'cons',price:60,max:9,desc:'고양이를 다 날렸는데 쥐가 남으면 1마리 더 쓸지 물어봐요 (남은 냥이 보너스 없음)'},
+    {id:'aim',name:'긴 조준선',icon:'🎯',kind:'perm',price:300,desc:'조준할 때 날아갈 길 점선이 2.5배 길게 보여요'}
+  ],
+  ach:[
+    {id:'first',title:'냥슝 새내기',desc:'레벨 하나를 처음 깨요',coins:20,ok:P=>jget(P).clear>=1},
+    {id:'lv4',title:'거실 냥슝대장',desc:'레벨 4개를 깨요',coins:40,ok:P=>jget(P).clear>=4},
+    {id:'all',title:'생선 되찾은 냥슝',desc:'8레벨을 모두 깨요',coins:100,ok:P=>jget(P).clear>=8},
+    {id:'st12',title:'별 줍는 냥슝',desc:'생선 별을 12개 모아요',coins:50,ok:P=>jget(P).stars>=12},
+    {id:'st24',title:'와르르 별빛냥',desc:'생선 별 24개를 모두 모아요',coins:150,ok:P=>jget(P).stars>=24},
+    {id:'solo',title:'한 방 냥슝',desc:'고양이 한 마리로 레벨을 3번 깨요',coins:60,ok:P=>jget(P).solo>=3},
+    {id:'score',title:'찍찍단 천적냥',desc:'레벨별 최고 점수 합계 50,000점을 넘겨요',coins:80,ok:P=>jget(P).best>=50000},
+    {id:'plays',title:'와르르 단골냥',desc:'냥슝 와르르를 30판 해요',coins:40,ok:P=>jget(P).plays>=30}
+  ],
+  rec:P=>{const r=jget(P);return[['깬 레벨',r.clear+' / 8'],['생선 별',r.stars+' / 24'],['최고 점수 합계',r.best.toLocaleString()+'점'],['한 판 수',r.plays.toLocaleString()+'판'],['깬 판 수',r.wins.toLocaleString()+'판'],['한 마리로 깬 판',r.solo.toLocaleString()+'판'],['한 마리 더 쓴 횟수',r.extra.toLocaleString()+'번']]}
+});
+const panelClosed=()=>{topUI();if($('selm').classList.contains('on'))showSelect()};
+document.querySelectorAll('.pbar [data-p]').forEach(b=>b.onclick=()=>{tone(660,.06);NY.panel.open(b.dataset.p,panelClosed)});
 
 topUI();fit();startLevelPreview();requestAnimationFrame(loop);
 function startLevelPreview(){ // 시작 창 뒤에 보일 첫 레벨 그림
@@ -848,6 +911,7 @@ window.__J={
   get score(){return score},get state(){return state},get level(){return lv+1},get cur(){return curType},get queue(){return queue.slice()},
   get fps(){return fps},get result(){return lastResult},get levels(){return LEVELS},
   solutions:SOLUTIONS,showSelect,
+  answerExtra,get longAim(){return longAim},get extraUsed(){return extraUsed},
   _wakeAll(){bodies.forEach(wake)},
   _stress(){ // 성능 시험: 움직이는 물체를 40개까지 채워요
     let k=0;while(bodies.filter(b=>!b.st).length<40){const M=MAT[k%3===0?'G':'B'];mkBody({shape:'b',kind:M.mat,x:260+(k%8)*52,y:120+Math.floor(k/8)*60,hw:M.w/2,hh:M.h/2,m:M.m,e:M.e,mu:M.mu,thr:1e9,hp:1e9,hp0:1e9,pts:0,a:(k%5)*.2});k++}

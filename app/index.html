@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>냥서치 안드로이드 앱 받기</title>
+<link rel="icon" href="/nyang-search/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#ff9f4a;color:#2a1608;font:16px/1.6 "Gowun Dodum",system-ui,sans-serif;word-break:keep-all}
+main{max-width:520px;margin:0 auto;padding:28px 16px 40px}
+.card{background:#fff7ef;border-radius:24px;padding:24px 20px;box-shadow:0 10px 30px #0003;text-align:center}
+img{width:96px;height:96px;border-radius:22px;box-shadow:0 6px 16px #0003}
+h1{font:400 30px Jua,sans-serif;margin:12px 0 2px}
+.sub{margin:0 0 18px;color:#5a3214}
+.btn{display:block;padding:16px;border-radius:999px;background:#2a1608;color:#fff7ef;text-decoration:none;font:400 21px Jua,sans-serif;box-shadow:0 4px 0 #000}
+.alt{display:block;margin-top:10px;padding:12px;border-radius:999px;background:#2f9bff;color:#fff;text-decoration:none;font:400 17px Jua,sans-serif}
+.warn{display:none;margin:0 0 14px;padding:12px;border-radius:14px;background:#ffe1ec;text-align:left;font-size:15px}
+h2{font:400 19px Jua,sans-serif;margin:22px 0 6px;text-align:left}
+ol{text-align:left;padding-left:1.3em;margin:0}li{margin:4px 0}
+.note{font-size:14px;color:#5a3214;text-align:left}
+</style>
+</head>
+<body>
+<main><div class="card">
+<img src="/nyang-search/icon-192.png" alt="">
+<h1>냥서치</h1>
+<p class="sub">광고 없는 고양이 논리 퍼즐 · 안드로이드 앱</p>
+<p class="warn" id="warn">⚠️ 카카오톡·인스타그램 같은 앱 안에서는 내려받기가 막힐 수 있어요. 오른쪽 위 메뉴(⋮)에서 <b>다른 브라우저로 열기</b>를 눌러 크롬에서 열어 주세요.</p>
+<a class="btn" href="nyangsearch.apk" download>앱 내려받기 (APK · 1.2MB)</a>
+<a class="alt" href="/nyang-search/">설치 없이 바로 플레이하기 ›</a>
+<h2>설치 방법</h2>
+<ol>
+<li>위의 <b>앱 내려받기</b>를 눌러요.</li>
+<li>다 받아지면 알림이나 <b>내 파일 → 다운로드</b>에서 <b>nyangsearch.apk</b>를 눌러요.</li>
+<li>"출처를 알 수 없는 앱" 안내가 나오면 <b>설정 → 이 출처 허용</b>을 켜고 돌아와요.</li>
+<li><b>설치</b>를 누르면 끝! 홈 화면의 냥서치를 눌러 시작해요.</li>
+</ol>
+<p class="note">플레이 프로텍트가 "확인되지 않은 앱"이라고 하면 <b>무시하고 설치</b>를 누르면 돼요. 아직 플레이스토어에 올리기 전이라 나오는 안내예요.</p>
+<p class="note">아이폰은 사파리에서 <a href="/nyang-search/">게임 주소</a>를 열고 <b>공유 → 홈 화면에 추가</b>를 누르면 앱처럼 쓸 수 있어요.</p>
+</div></main>
+<script>if(/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent))document.getElementById('warn').style.display='block'</script>
+</body>
+</html>

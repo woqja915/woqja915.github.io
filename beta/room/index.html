@@ -13,7 +13,7 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
 body{background:#f3d3a8 radial-gradient(circle at 50% 0%,#fff1dc,#f3d3a8 55%,#e0a872);color:var(--ink);font:16px/1.5 "Gowun Dodum",system-ui,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.app{max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
+.app{max-width:520px;margin:0 auto;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;box-sizing:border-box;justify-content:center;padding:max(10px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
 .top{display:flex;align-items:center;gap:8px}
 .back{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;background:#2a1608;color:#fff7ef;font:400 15px Jua,sans-serif}
 .pill{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;background:#2a1608cc;color:#fff7ef;font:400 15px Jua,sans-serif}
@@ -214,7 +214,7 @@ const fits=(it,slot)=>it&&SLOTS[slot]&&SLOTS[slot].k===it.k;
 
 /* ---------- 손님 ---------- */
 const GUESTS=[
- {id:'g_pang',n:'퐁퐁냥',t:'냥이 퐁퐁에서 5,000점을 넘기면 놀러 와요',ok:(P,R)=>(P.pangBest|0)>=5000,f:'#ffc2da',e:'#f08bb4',acc:'star'},
+ {id:'g_pang',n:'퐁퐁냥',t:'냥이 퐁퐁에서 3,000점을 넘기면 놀러 와요',ok:(P,R)=>(P.pangBest|0)>=3000,f:'#ffc2da',e:'#f08bb4',acc:'star'},
  {id:'g_merge',n:'통통냥',t:'뚱냥 만들기에서 통통냥을 만들면 놀러 와요',ok:(P,R)=>(P.mergeTop|0)>=9,f:'#ffcf3a',e:'#e0a400',acc:'fat'},
  {id:'g_search',n:'탐정냥',t:'냥서치 퍼즐을 30개 풀면 놀러 와요',ok:(P,R)=>(P.solved|0)>=30,f:'#9aa7ba',e:'#6f7d93',acc:'hat'},
  {id:'g_jump',n:'비행냥',t:'냥슝 와르르에서 별을 12개 모으면 놀러 와요',ok:(P,R)=>jumpStars(P)>=12,f:'#bfe9ff',e:'#7fb7d6',acc:'goggle'},
@@ -575,7 +575,7 @@ let shownGuest=null;
 function guestShown(){const ids=Object.keys(R.guests);if(!ids.length)return null;if(!shownGuest||!R.guests[shownGuest])shownGuest=ids[rnd(ids.length)];return GUESTS.find(g=>g.id===shownGuest)}
 function checkGuests(){
   const P0=NY.load(),R0=fix(P0);const fresh=GUESTS.filter(gs=>!R0.guests[gs.id]&&gs.ok(P0,R0));if(!fresh.length)return [];
-  let got=[];const {out}=save((p,r)=>{const res=[];GUESTS.forEach(gs=>{if(!r.guests[gs.id]&&gs.ok(p,r)){r.guests[gs.id]=Date.now();got.push(gs);res.push(giveXp(p,r,20))}});return res});
+  let got=[];const {out}=save((p,r)=>{const res=[];GUESTS.forEach(gs=>{if(!r.guests[gs.id]&&gs.ok(p,r)){r.guests[gs.id]=Date.now();got.push(gs);res.push(giveXp(p,r,40))}});return res});
   got.forEach((gs,i)=>{shownGuest=gs.id;setTimeout(()=>{sMeow();xpNote(out[i],`새 손님 ${jo(gs.n,'이','가')} 놀러 왔어요!`)},400+i*900)});
   return got.map(g=>g.id);
 }
@@ -617,7 +617,7 @@ function removeSlot(slot){
   return ok;
 }
 function feed(){
-  let ok=false,gx=null;save((p,r)=>{if(r.fed===today())return;r.fed=today();ok=true;gx=giveXp(p,r,5)});
+  let ok=false,gx=null;save((p,r)=>{if(r.fed===today())return;r.fed=today();ok=true;gx=giveXp(p,r,10)});
   if(!ok){toast('오늘은 밥을 먹었어요. 내일 또 줘요!');sNo();return false}
   bowl={x:200,full:1};fedNow=true;tone(700,.06);tone(900,.08,'sine',.1,.08);xpNote(gx,'밥을 줬어요');
   if(cat.st!=='flee'){if(cat.act&&cat.act.end)cat.act.end();cat.act=null;cat.y=GY;fedNow=false;go({id:'bowl'});cat.target='bowl'}

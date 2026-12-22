@@ -13,7 +13,7 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 body{background:radial-gradient(circle at 50% 0%,#fff3c9,#ffd98a 40%,#7cc4ff);color:var(--ink);font:16px/1.5 "Gowun Dodum",system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
-.app{height:100%;max-width:780px;margin:0 auto;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 14px max(8px,env(safe-area-inset-bottom))}
+.app{height:100%;height:100dvh;box-sizing:border-box;max-width:780px;margin:0 auto;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 14px max(8px,env(safe-area-inset-bottom))}
 .top{display:flex;align-items:center;gap:8px}
 .back{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;background:#2a1608;color:#fff7ef;font:400 15px Jua,sans-serif;white-space:nowrap}
 .pill{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;background:#2a1608cc;color:#fff7ef;font:400 15px Jua,sans-serif}
@@ -372,6 +372,9 @@ function fit(){
   cv.style.width=w+'px';cv.style.height=h+'px';cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
 }
 addEventListener('resize',fit);
+// 폰 주소창이 줄거나 글꼴이 늦게 들어와 판 자리 크기가 바뀌어도 다시 맞춰요
+try{new ResizeObserver(fit).observe(document.querySelector('.wrap'))}catch(e){}
+addEventListener('load',fit);document.fonts?.ready?.then(fit);
 
 /* =====================================================================
    10. 그리기

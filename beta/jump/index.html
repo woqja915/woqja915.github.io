@@ -13,7 +13,7 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 body{background:radial-gradient(circle at 50% 0%,#e6f8ff,#bfe9ff 45%,#7fd6c2);color:var(--ink);font:16px/1.5 "Gowun Dodum",system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
-.app{height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 14px max(8px,env(safe-area-inset-bottom))}
+.app{height:100%;height:100dvh;box-sizing:border-box;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 14px max(8px,env(safe-area-inset-bottom))}
 .top{display:flex;align-items:center;gap:8px}
 .back{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;background:#2a1608;color:#fff7ef;font:400 15px Jua,sans-serif}
 .pill{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;background:#2a1608cc;color:#fff7ef;font:400 15px Jua,sans-serif}
@@ -329,11 +329,11 @@ const LEVELS=[
   it:[['C',430,882],['B',560,876],['B',640,876],['Wh',600,844],['B',640,812]],mice:[[570,818],[690,882]]},
  {n:'지붕 아래',cats:['cheese','fat','cheese'],s:[5200,7300],
   it:[['Wv',520,840],['Wv',640,840],['Wh',580,772],['B',580,740]],mice:[[580,882],[580,698]]},
- {n:'2층 상자집',cats:['fat','cheese','fat'],s:[7000,9400],
+ {n:'2층 상자집',cats:['fat','cheese','fat'],s:[6800,8400],
   it:[['Wv',480,840],['Wv',600,840],['Wh',540,772],['Wv',490,704],['Wv',590,704],['Wh',540,636],['B',540,604],['B',660,876]],mice:[[540,882],[540,746],[660,834]]},
  {n:'식탁 위 생선',cats:['cheese','fat','cheese'],s:[5000,7100],
   it:[['S',560,760,220,20],['S',470,830,16,140],['S',650,830,16,140],['G',490,732],['B',560,726],['B',690,876]],mice:[[620,732],[690,834]]},
- {n:'벽 뒤 쥐',cats:['mack','cheese','fat'],s:[5300,7500],
+ {n:'벽 뒤 쥐',cats:['mack','cheese','fat'],s:[5300,7000],
   it:[['B',450,876],['B',450,828],['Wv',570,840],['Wv',570,720],['G',640,882]],mice:[[450,786],[685,882]]},
  {n:'높은 선반',cats:['cheese','mack','fat','cheese'],s:[5000,7600],
   it:[['S',580,620,200,16],['G',505,594],['B',560,588],['G',660,594],['B',520,876],['B',520,828],['B',520,780]],mice:[[615,594],[520,738]]},
@@ -555,6 +555,9 @@ function fit(){
   cv.style.width=w+'px';cv.style.height=(w*WORLD_H/WORLD_W)+'px';cv.width=Math.round(w*dpr);cv.height=Math.round(w*WORLD_H/WORLD_W*dpr);
 }
 addEventListener('resize',fit);
+// 폰 주소창이 줄거나 글꼴이 늦게 들어와 판 자리 크기가 바뀌어도 다시 맞춰요
+try{new ResizeObserver(fit).observe(document.querySelector('.wrap'))}catch(e){}
+addEventListener('load',fit);document.fonts?.ready?.then(fit);
 
 /* =====================================================================
    6. 게임 진행
@@ -682,7 +685,7 @@ function finish(){
     for(let i=0;i<8;i++){j.stars[i]=j.stars[i]|0;j.best[i]=j.best[i]|0}
     prev=j.stars[lv];prevBest=j.best[lv];j.plays=(j.plays|0)+1;
     if(win){const nw=Math.max(0,st-prev);
-      if(prev===0){coins=30+15*st;xp=20+5*st}else{coins=10+15*nw;xp=8+5*nw}
+      if(prev===0){coins=30+15*st;xp=20+5*st}else{coins=3+15*nw;xp=3+5*nw}   // 새 별 없이 다시 깨면 조금만
       j.stars[lv]=Math.max(prev,st);j.best[lv]=Math.max(prevBest,score)}
     p.jump=j;res=NY.reward(p,coins,xp,'jump');
   });

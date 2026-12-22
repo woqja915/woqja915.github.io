@@ -13,7 +13,7 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 body{background:radial-gradient(circle at 50% 0%,#e9ffd6,#a8e07f 50%,#6fbf4a);color:var(--ink);font:16px/1.5 "Gowun Dodum",system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
-.app{height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 14px max(10px,env(safe-area-inset-bottom))}
+.app{height:100%;height:100dvh;box-sizing:border-box;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 14px max(10px,env(safe-area-inset-bottom))}
 .top{display:flex;align-items:center;gap:8px}
 .back{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;background:#2a1608;color:#fff7ef;font:400 15px Jua,sans-serif}
 .pill{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;background:#2a1608cc;color:#fff7ef;font:400 15px Jua,sans-serif}
@@ -155,6 +155,9 @@ function fit(){
   cv.style.width=W+'px';cv.style.height=H+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
 }
 addEventListener('resize',()=>{fit();draw()});
+// 폰 주소창이 줄거나 글꼴이 늦게 들어와 판 자리 크기가 바뀌어도 다시 맞춰요
+try{new ResizeObserver(()=>{fit();draw()}).observe(document.querySelector('.wrap'))}catch(e){}
+addEventListener('load',()=>{fit();draw()});document.fonts?.ready?.then(()=>{fit();draw()});
 
 /* ---------- 물리 ---------- */
 let balls=[],aimX=BW/2,cur=0,nxt=0,score=0,playing=false,over=false,canDrop=true,danger=0,pops=[],uid=1,last=0,raf=0,maxT=0;
@@ -247,7 +250,7 @@ function start(){
 }
 function finish(){
   if(over)return;over=true;playing=false;sEnd();
-  const coins=Math.min(100,Math.floor(score/40)),xp=score>0?Math.min(45,5+Math.floor(score/80)):0;
+  const coins=Math.min(100,Math.floor(score/40)),xp=Math.min(45,Math.floor(score/70));   // 빨리 끝내기 반복으로 경험치를 쌓지 못하게 기본값 없이
   let res,best0;
   const P=NY.update(p=>{best0=p.mergeBest|0;p.mergeBest=Math.max(best0,score);p.mergePlays=(p.mergePlays|0)+1;p.mergeTop=Math.max(p.mergeTop|0,maxT);res=NY.reward(p,coins,xp,'merge')});
   const x=NY.xpInfo(P.xp),gx=NY.xpInfo(P.gxp.merge);

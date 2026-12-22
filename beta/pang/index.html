@@ -13,7 +13,7 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 body{background:radial-gradient(circle at 30% 0%,#ffd1e3,#ff9fc4 45%,#c58cff);color:var(--ink);font:16px/1.5 "Gowun Dodum",system-ui,sans-serif;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.app{height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))}
+.app{height:100%;height:100dvh;box-sizing:border-box;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))}
 .top{display:flex;align-items:center;gap:8px}
 .back{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;background:#2a1608;color:#fff7ef;font:400 15px Jua,sans-serif}
 .pill{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;background:#2a1608cc;color:#fff7ef;font:400 15px Jua,sans-serif}
@@ -341,6 +341,9 @@ if(NY.BETA){$('back').textContent='‹ 캣타워';$('ehome').textContent=$('shom
 $('back').onclick=()=>{if(playing&&!confirm('지금 판을 그만두고 나갈까요? 이번 판 점수는 받지 못해요.'))return;home()};
 $('ehome').onclick=$('shome').onclick=home;
 addEventListener('resize',()=>{if(G.length)layout()});
+// 폰 주소창이 줄거나 글꼴이 늦게 들어와 판 자리 크기가 바뀌어도 다시 맞춰요
+try{new ResizeObserver(()=>{if(G.length)layout()}).observe(document.querySelector('.wrap'))}catch(e){}
+addEventListener('load',()=>{if(G.length)layout()});document.fonts?.ready?.then(()=>{if(G.length)layout()});
 topUI();layout();
 window.__T={get G(){return G},findMove,trySwap,get score(){return score},set timeLeft(v){timeLeft=v},get busy(){return busy},get playing(){return playing}};
 }

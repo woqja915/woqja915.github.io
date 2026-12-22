@@ -2433,7 +2433,7 @@ function revive(){
 const RNAME={hint:'힌트',peek:'투시경',potion:'하트 물약',shield:'방석 쉴드',gold:'황금 생선',coin:'코인'};
 const tierOfN=n=>n<=7?0:n<=10?1:n<=12?2:3;
 const curTier=()=>{const st=S&&stgOf(S.stage);return st?st.t:tierOfN(S?S.n:6)};
-const baseCoin=()=>TIERS[curTier()].base;
+const baseCoin=()=>Math.max(TIERS[curTier()].base,S&&S.n?Math.round(S.n*S.n/4):0);   // 큰 판은 판 크기만큼 더 줘요
 function rewardLine(){
   if(S&&S.tut)return P.tutDone?'튜토리얼 · 연습 판':'튜토리얼을 끝내면 코인 50개';
   const st=S&&stgOf(S.stage);if(!st)return `다시 풀기 보상 · 코인 ${baseCoin()}+`;
@@ -2495,7 +2495,7 @@ function win(){
     if(!st.master&&!P.box[st.t]&&tierSt.every(x=>starsOf(x.i)===3)){P.box[st.t]=1;rows.push([`${TIERS[st.t].k} 별 상자`,TIERS[st.t].box,'first']);boxMsg=`${TIERS[st.t].k} 별 15개를 다 모았어요!`}
   }
   migrateXP();
-  const xpGain=5+n*2+(perfect?5:0)+(st&&!st.master?Math.max(0,stars-(S.prevStars|0))*10:0)+(firstClear?20:0);
+  const xpGain=5+Math.round(n*n/5)+(perfect?5:0)+(st&&!st.master?Math.max(0,stars-(S.prevStars|0))*10:0)+(firstClear?20:0);
   const lv0=lvOf(P.xp);P.xp=(P.xp|0)+xpGain;const lv1=lvOf(P.xp);
   const gl0=lvOf(P.gxp.search);P.gxp.search=(P.gxp.search|0)+xpGain;const gl1=lvOf(P.gxp.search);
   let gUp=0;for(let L=gl0+1;L<=gl1;L++)gUp+=5+2*L;

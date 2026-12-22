@@ -60,8 +60,9 @@ h1{margin:6px 0 2px;text-align:center;font:400 34px/1.1 Jua,sans-serif;color:#ff
 .btn.sub{background:#2a160814;color:var(--ink);box-shadow:none}
 .big{font:400 48px/1.1 Jua,sans-serif;color:#c2185b}
 .rw{display:grid;gap:6px;margin:12px 0;text-align:left}
-.rw div{display:flex;justify-content:space-between;padding:8px 12px;border-radius:12px;background:#2a16080d;font:400 16px Jua,sans-serif}
-.rw .up{background:#efe7ff;color:#5b2fd6}
+.rw>div{display:flex;justify-content:space-between;padding:8px 12px;border-radius:12px;background:#2a16080d;font:400 16px Jua,sans-serif}
+.rw>.up{background:#efe7ff;color:#5b2fd6}
+.rw>.up.g{background:#ffe1ec;color:#c2185b}.xpb.g{background:#ffd6e6}.xpb.g i{background:linear-gradient(90deg,#ff5d8f,#ffb15e)}
 .xpb{height:10px;border-radius:999px;background:#e5dcff;overflow:hidden;margin-top:6px}.xpb i{display:block;height:100%;background:linear-gradient(90deg,#7c4dff,#2f9bff);border-radius:inherit;transition:width .8s}
 .how{text-align:left;padding-left:1.1em;margin:8px 0}.how li{margin:4px 0}
 .ic{display:inline-block;width:22px;height:22px;vertical-align:-6px}
@@ -152,7 +153,7 @@ let G=[],tiles=new Map(),uid=1,score=0,timeLeft=TIME,busy=false,playing=false,ov
 const board=$('board');
 const inb=(r,c)=>r>=0&&r<N&&c>=0&&c<N;
 const rnd=n=>Math.floor(Math.random()*n);
-function topUI(){const P=NY.load();$('coins').textContent=P.coins|0;$('lv').textContent='Lv.'+NY.lvOf(P.xp);$('best').textContent=P.pangBest|0}
+function topUI(){const P=NY.load();$('coins').textContent=P.coins|0;$('lv').textContent='팡 Lv.'+NY.lvOf(P.gxp.pang);$('lv').title='종합 Lv.'+NY.lvOf(P.xp);$('best').textContent=P.pangBest|0}
 if(NY.BETA)$('beta').hidden=false;
 
 function layout(){
@@ -321,14 +322,16 @@ function finish(){
   if(over)return;over=true;playing=false;clearInterval(timer);clearHint();setSel(null);sEnd();
   const coins=Math.min(80,Math.floor(score/150)),xp=Math.min(40,5+Math.floor(score/400));
   let res,best0;
-  const P=NY.update(p=>{best0=p.pangBest|0;p.pangBest=Math.max(best0,score);p.pangPlays=(p.pangPlays|0)+1;res=NY.reward(p,coins,xp)});
-  const x=NY.xpInfo(P.xp);
+  const P=NY.update(p=>{best0=p.pangBest|0;p.pangBest=Math.max(best0,score);p.pangPlays=(p.pangPlays|0)+1;res=NY.reward(p,coins,xp,'pang')});
+  const x=NY.xpInfo(P.xp),g=NY.xpInfo(P.gxp.pang);
   $('escore').textContent=score;
   $('et').textContent=score>best0&&best0>0?'최고 점수 경신!':'시간 끝!';
   $('emsg').textContent=score>best0?(best0?`이전 최고 ${best0}점을 넘었어요!`:'첫 기록이에요!'):`최고 점수 ${best0}점`;
   $('erw').innerHTML=`<div><span>코인</span><b>+${coins}</b></div><div><span>경험치</span><b>+${xp}</b></div>`+
-    (res.lv1>res.lv0?`<div class="up"><span>레벨 업! Lv.${res.lv1}</span><b>코인 +${res.up}</b></div>`:'')+
-    `<div style="display:block"><span>Lv.${x.L} · ${x.cur}/${x.need}</span><div class="xpb"><i style="width:${x.pct}%"></i></div></div>`;
+    (res.lv1>res.lv0?`<div class="up"><span>종합 레벨 업! Lv.${res.lv1}</span><b>코인 +${res.up}</b></div>`:'')+
+    (res.g1>res.g0?`<div class="up g"><span>냥냥 팡 레벨 업! Lv.${res.g1}</span><b>코인 +${res.gup}</b></div>`:'')+
+    `<div style="display:block"><span>종합 Lv.${x.L} · ${x.cur}/${x.need}</span><div class="xpb"><i style="width:${x.pct}%"></i></div></div>`+
+    `<div style="display:block"><span>냥냥 팡 Lv.${g.L} · ${g.cur}/${g.need}</span><div class="xpb g"><i style="width:${g.pct}%"></i></div></div>`;
   topUI();setTimeout(()=>$('endm').classList.add('on'),600);
 }
 $('go').onclick=()=>{tone(660,.06);start()};

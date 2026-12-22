@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>뚱냥 만들기</title>
+<meta name="theme-color" content="#8fd16b">
+<link rel="icon" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2a1608;--panel:#fff7ef;--e-boing:cubic-bezier(.34,1.56,.64,1);color-scheme:light}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(circle at 50% 0%,#e9ffd6,#a8e07f 50%,#6fbf4a);color:var(--ink);font:16px/1.5 "Gowun Dodum",system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.app{height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 14px max(10px,env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:8px}
+.back{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;background:#2a1608;color:#fff7ef;font:400 15px Jua,sans-serif}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;background:#2a1608cc;color:#fff7ef;font:400 15px Jua,sans-serif}
+.pill .c{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe58a,#f0a500);box-shadow:inset 0 0 0 1.5px #a86a00}
+.lvb{padding:1px 8px;border-radius:999px;background:#3d7d22;color:#fff;font:400 13px Jua,sans-serif}
+.sp{flex:1}
+.mute{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;background:#2a1608cc;color:#fff;display:grid;place-items:center;font-size:16px}
+h1{margin:4px 0 0;text-align:center;font:400 30px/1.1 Jua,sans-serif;color:#fff;text-shadow:0 3px 0 #3d7d22,0 5px 10px #0003}
+.beta{margin:4px auto 0;padding:3px 10px;border-radius:999px;background:#2a1608;color:#ffd36b;font-size:12px;width:max-content;max-width:100%}
+.hud{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin:8px 0}
+.hud>div{background:var(--panel);border-radius:16px;padding:5px 10px;text-align:center;box-shadow:0 4px 0 #0002}
+.hud small{display:block;font-size:12px;opacity:.7}.hud b{font:400 22px/1.1 Jua,sans-serif}
+.next{display:flex;align-items:center;gap:6px}.next canvas{width:38px;height:38px}
+.wrap{flex:1;display:grid;place-items:center;min-height:0}
+#cv{display:block;border-radius:0 0 26px 26px;background:linear-gradient(#fff7ef 0%,#fff1dd 100%);box-shadow:0 10px 30px #0003,inset 0 0 0 4px #2a1608;touch-action:none;cursor:pointer}
+.evo{display:flex;justify-content:center;gap:2px;margin-top:8px;flex-wrap:wrap}
+.evo canvas{width:26px;height:26px}
+.evo span{align-self:center;font-size:11px;opacity:.5}
+.modal{position:fixed;inset:0;display:none;place-items:center;background:#2a160866;padding:16px;z-index:10}
+.modal.on{display:grid}
+.card{width:min(100%,380px);background:var(--panel);border-radius:24px;padding:22px 20px;text-align:center;box-shadow:0 12px 40px #0005;animation:cardIn .3s var(--e-boing)}
+@keyframes cardIn{from{transform:scale(.8);opacity:0}}
+.card h2{margin:0 0 6px;font:400 28px Jua,sans-serif}
+.card p{margin:6px 0}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:13px;border-radius:999px;background:#5aa63a;color:#fff;font:400 20px Jua,sans-serif;box-shadow:0 4px 0 #3d7d22;text-align:center;margin-top:10px}
+.btn.sub{background:#2a160814;color:var(--ink);box-shadow:none}
+.big{font:400 48px/1.1 Jua,sans-serif;color:#3d7d22}
+.rw{display:grid;gap:6px;margin:12px 0;text-align:left}
+.rw>div{display:flex;justify-content:space-between;padding:8px 12px;border-radius:12px;background:#2a16080d;font:400 16px Jua,sans-serif}
+.rw>.up{background:#efe7ff;color:#5b2fd6}.rw>.up.g{background:#e3f6d6;color:#3d7d22}
+.xpb{height:10px;border-radius:999px;background:#e5dcff;overflow:hidden;margin-top:6px}.xpb i{display:block;height:100%;background:linear-gradient(90deg,#7c4dff,#2f9bff);border-radius:inherit}
+.xpb.g{background:#d6f0c6}.xpb.g i{background:linear-gradient(90deg,#5aa63a,#b5e35a)}
+.how{text-align:left;padding-left:1.1em;margin:8px 0}.how li{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top">
+<button class="back" id="back" type="button">‹ 캣타워</button>
+<span class="sp"></span>
+<span class="pill"><span class="c"></span><b id="coins">0</b></span>
+<span class="lvb" id="lv">Lv.1</span>
+<button class="mute" id="mute" type="button" aria-label="소리 켜기/끄기">🔊</button>
+</div>
+<h1>뚱냥 만들기</h1>
+<div class="beta" id="beta" hidden>🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요</div>
+<div class="hud"><div><small>점수</small><b id="score">0</b></div><div><small>최고 점수</small><b id="best">0</b></div><div class="next"><small>다음</small><canvas id="nx" width="76" height="76"></canvas></div></div>
+<div class="wrap" id="wrap"><canvas id="cv" aria-label="뚱냥 만들기 게임판"></canvas></div>
+<div class="evo" id="evo"></div>
+</div>
+
+<div class="modal on" id="startm" role="dialog" aria-modal="true" aria-labelledby="st">
+<div class="card">
+<h2 id="st">뚱냥 만들기</h2>
+<p>고양이를 떨어뜨려서 <b>같은 고양이 두 마리</b>가 닿으면 한 단계 큰 고양이가 돼요.</p>
+<ul class="how">
+<li>화면을 좌우로 움직여 자리를 정하고, 손을 떼면 떨어져요.</li>
+<li>아기 고양이부터 <b>뚱냥왕</b>까지 11단계로 커져요.</li>
+<li>고양이가 <b>빨간 선</b> 위로 넘친 채 3초가 지나면 끝나요.</li>
+</ul>
+<p style="font-size:14px;opacity:.8">점수만큼 코인과 경험치를 받아요. 캣타워의 다른 게임과 같은 코인이에요.</p>
+<button class="btn" id="go" type="button">시작하기</button>
+<button class="btn sub" id="shome" type="button">캣타워로 돌아가기</button>
+</div>
+</div>
+
+<div class="modal" id="endm" role="dialog" aria-modal="true" aria-labelledby="et">
+<div class="card">
+<h2 id="et">꽉 찼어요!</h2>
+<div class="big" id="escore">0</div>
+<p id="emsg"></p>
+<div class="rw" id="erw"></div>
+<button class="btn" id="again" type="button">한 판 더</button>
+<button class="btn sub" id="ehome" type="button">캣타워로 돌아가기</button>
+</div>
+</div>
+
+<script src="../common.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+/* ---------- 고양이 11단계 (반지름은 너비 360 기준) ---------- */
+const T=[
+ {n:'아기냥',r:15,f:'#ffd6e6',e:'#f5a3c4'},
+ {n:'꼬물냥',r:20,f:'#fdf6ec',e:'#e6d6c0'},
+ {n:'치즈냥',r:26,f:'#ffb15e',e:'#e8862a'},
+ {n:'고등어냥',r:33,f:'#9aa7ba',e:'#6f7d93',st:'#6f7d93'},
+ {n:'삼색냥',r:40,f:'#fdf6ec',e:'#3a3040',sp:1},
+ {n:'턱시도냥',r:48,f:'#3a3040',e:'#2a1608',lt:1},
+ {n:'갈색냥',r:57,f:'#c98b5a',e:'#9c6236'},
+ {n:'회색냥',r:66,f:'#b9bec7',e:'#868c98'},
+ {n:'하양냥',r:76,f:'#ffffff',e:'#e8dccd'},
+ {n:'통통냥',r:88,f:'#ffcf3a',e:'#e0a400'},
+ {n:'뚱냥왕',r:102,f:'#ff9fc4',e:'#e05d93',crown:1}
+];
+const PTS=k=>[1,3,6,10,15,21,28,36,45,55,66][k];
+function drawCat(g,k,x,y,r,a=0,blink=false){
+  const c=T[k];g.save();g.translate(x,y);g.rotate(a);
+  // 귀
+  g.fillStyle=c.e;g.strokeStyle='#2a1608';g.lineWidth=Math.max(1.5,r*.07);g.lineJoin='round';
+  for(const s of [-1,1]){g.beginPath();g.moveTo(s*r*.86,-r*.22);g.lineTo(s*r*.72,-r*1.08);g.lineTo(s*r*.22,-r*.78);g.closePath();g.fill();g.stroke()}
+  // 얼굴
+  g.beginPath();g.arc(0,0,r,0,Math.PI*2);g.fillStyle=c.f;g.fill();g.stroke();
+  if(c.sp){g.save();g.beginPath();g.arc(0,0,r-g.lineWidth/2,0,Math.PI*2);g.clip();g.fillStyle='#ffb15e';g.beginPath();g.ellipse(-r*.55,-r*.55,r*.55,r*.45,0,0,Math.PI*2);g.fill();g.fillStyle='#3a3040';g.beginPath();g.ellipse(r*.6,-r*.5,r*.45,r*.4,0,0,Math.PI*2);g.fill();g.restore()}
+  if(c.st){g.strokeStyle=c.st;g.lineWidth=r*.09;g.lineCap='round';for(const dx of [-.22,0,.22]){g.beginPath();g.moveTo(dx*r,-r*.92);g.lineTo(dx*r,-r*.6);g.stroke()}}
+  if(c.lt){g.fillStyle='#fff';g.beginPath();g.ellipse(0,r*.45,r*.42,r*.38,0,0,Math.PI*2);g.fill()}
+  // 볼
+  g.fillStyle='#ff7ea855';g.beginPath();g.ellipse(-r*.52,r*.22,r*.16,r*.1,0,0,Math.PI*2);g.ellipse(r*.52,r*.22,r*.16,r*.1,0,0,Math.PI*2);g.fill();
+  // 눈
+  const ec=c.lt?'#fff7ef':'#2a1608';g.fillStyle=ec;g.strokeStyle=ec;g.lineWidth=Math.max(1.5,r*.07);g.lineCap='round';
+  if(blink||k===0){g.beginPath();g.arc(-r*.32,-r*.02,r*.13,Math.PI*1.1,Math.PI*1.9);g.stroke();g.beginPath();g.arc(r*.32,-r*.02,r*.13,Math.PI*1.1,Math.PI*1.9);g.stroke()}
+  else{for(const s of [-1,1]){g.beginPath();g.ellipse(s*r*.32,-r*.04,r*.1,r*.14,0,0,Math.PI*2);g.fill()}g.fillStyle='#fff';for(const s of [-1,1]){g.beginPath();g.arc(s*r*.32+r*.03,-r*.09,r*.04,0,Math.PI*2);g.fill()}}
+  // 코·입
+  g.fillStyle='#ff7ea8';g.beginPath();g.moveTo(-r*.08,r*.14);g.lineTo(r*.08,r*.14);g.lineTo(0,r*.23);g.closePath();g.fill();
+  g.strokeStyle=ec;g.lineWidth=Math.max(1.2,r*.05);g.beginPath();g.moveTo(0,r*.23);g.quadraticCurveTo(-r*.08,r*.36,-r*.2,r*.3);g.moveTo(0,r*.23);g.quadraticCurveTo(r*.08,r*.36,r*.2,r*.3);g.stroke();
+  if(c.crown){g.fillStyle='#ffd36b';g.strokeStyle='#a86a00';g.lineWidth=r*.04;g.beginPath();g.moveTo(-r*.34,-r*.72);g.lineTo(-r*.34,-r*1.02);g.lineTo(-r*.17,-r*.86);g.lineTo(0,-r*1.1);g.lineTo(r*.17,-r*.86);g.lineTo(r*.34,-r*1.02);g.lineTo(r*.34,-r*.72);g.closePath();g.fill();g.stroke()}
+  g.restore();
+}
+/* 진화표 */
+T.forEach((c,k)=>{const cv=document.createElement('canvas');cv.width=cv.height=52;cv.title=c.n;drawCat(cv.getContext('2d'),k,26,28,17);$('evo').append(cv);if(k<T.length-1){const s=document.createElement('span');s.textContent='›';$('evo').append(s)}});
+
+/* ---------- 소리 ---------- */
+let ac=null,muted=localStorage.getItem('nyang-mute')==='1';
+const tone=(f,d=.08,type='sine',v=.12,delay=0)=>{if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}};
+const sDrop=()=>tone(300,.06,'sine',.08);
+const sMerge=k=>{const f=330*Math.pow(1.12,k);tone(f,.12,'triangle',.14);tone(f*1.5,.12,'sine',.07,.05)};
+const sKing=()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.2,'triangle',.13,i*.08));
+const sEnd=()=>[392,330,262].forEach((f,i)=>tone(f,.25,'triangle',.12,i*.15));
+$('mute').textContent=muted?'🔇':'🔊';
+$('mute').onclick=()=>{muted=!muted;localStorage.setItem('nyang-mute',muted?'1':'0');$('mute').textContent=muted?'🔇':'🔊';if(!muted)sDrop()};
+
+/* ---------- 판 크기 ---------- */
+const cv=$('cv'),g=cv.getContext('2d');
+let W=360,H=540,S=1,dpr=1;   // 화면 크기와 배율 (물리는 360×540 기준 좌표)
+const BW=360,BH=540,TOP=78;  // TOP: 이 선을 넘으면 위험
+function fit(){
+  const wr=$('wrap').getBoundingClientRect();
+  const w=Math.min(wr.width,wr.height*BW/BH);S=w/BW;W=w;H=w*BH/BW;dpr=Math.min(3,devicePixelRatio||1);
+  cv.style.width=W+'px';cv.style.height=H+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+}
+addEventListener('resize',()=>{fit();draw()});
+
+/* ---------- 물리 ---------- */
+let balls=[],aimX=BW/2,cur=0,nxt=0,score=0,playing=false,over=false,canDrop=true,danger=0,pops=[],uid=1,last=0,raf=0,maxT=0;
+const rnd=n=>Math.floor(Math.random()*n);
+const pick=()=>{const top=Math.min(4,Math.max(2,maxT-1));return rnd(top+1)};   // 떨어뜨리는 고양이는 1~5단계
+function drawNext(){const n=$('nx').getContext('2d');n.clearRect(0,0,76,76);drawCat(n,nxt,38,42,Math.min(26,T[nxt].r*.9+6))}
+function topUI(){const P=NY.load();$('coins').textContent=P.coins|0;$('lv').textContent='뚱냥 Lv.'+NY.lvOf((P.gxp||{}).merge|0);$('best').textContent=(P.mergeBest|0).toLocaleString()}
+if(NY.BETA)$('beta').hidden=false;
+function addBall(k,x,y,vx=0,vy=0){const b={id:uid++,k,r:T[k].r,x,y,px:x-vx,py:y-vy,a:0,born:performance.now(),m:T[k].r*T[k].r,merged:false,blink:0};balls.push(b);return b}
+function drop(){
+  if(!playing||!canDrop)return;canDrop=false;
+  const r=T[cur].r;const x=Math.max(r+4,Math.min(BW-r-4,aimX));
+  addBall(cur,x,TOP-r-6,0,0);sDrop();
+  cur=nxt;nxt=pick();drawNext();
+  setTimeout(()=>{canDrop=true},420);
+}
+function step(dt){
+  const G=1500,sub=4,h=dt/sub;
+  for(let s=0;s<sub;s++){
+    for(const b of balls){const vx=(b.x-b.px)*.996,vy=(b.y-b.py)*.996;b.px=b.x;b.py=b.y;b.x+=vx;b.y+=vy+G*h*h;b.a+=vx/b.r}
+    for(let it=0;it<3;it++){
+      for(let i=0;i<balls.length;i++){const a=balls[i];if(a.merged)continue;
+        for(let j=i+1;j<balls.length;j++){const b=balls[j];if(b.merged)continue;
+          const dx=b.x-a.x,dy=b.y-a.y,rr=a.r+b.r,d2=dx*dx+dy*dy;if(d2>=rr*rr||d2===0)continue;
+          if(a.k===b.k){merge(a,b);break}
+          const d=Math.sqrt(d2),ov=(rr-d),nx=dx/d,ny=dy/d,ta=b.m/(a.m+b.m),tb=a.m/(a.m+b.m);
+          a.x-=nx*ov*ta;a.y-=ny*ov*ta;b.x+=nx*ov*tb;b.y+=ny*ov*tb}}
+      for(const b of balls){if(b.merged)continue;
+        if(b.x<b.r){b.x=b.r;b.px=b.x+(b.x-b.px)*.3}if(b.x>BW-b.r){b.x=BW-b.r;b.px=b.x+(b.x-b.px)*.3}
+        if(b.y>BH-b.r){b.y=BH-b.r;const vx=b.x-b.px;b.py=b.y+(b.y-b.py)*.2;b.px=b.x-vx*.94}}
+    }
+    balls=balls.filter(b=>!b.merged);
+  }
+}
+function merge(a,b){
+  a.merged=b.merged=true;
+  const x=(a.x*a.m+b.x*b.m)/(a.m+b.m),y=(a.y*a.m+b.y*b.m)/(a.m+b.m);
+  const vx=((a.x-a.px)+(b.x-b.px))/2,vy=((a.y-a.py)+(b.y-b.py))/2;
+  if(a.k===T.length-1){score+=PTS(a.k)*10;sKing();pops.push({x,y,r:a.r*1.6,t:0,txt:'뚱냥왕 둘이 만나 하늘로! +'+PTS(a.k)*10})}
+  else{const k=a.k+1;const nb=addBall(k,x,y,vx,vy);nb.born=performance.now()-2000;nb.pop=1;score+=PTS(k);maxT=Math.max(maxT,k);sMerge(k);pops.push({x,y,r:T[k].r,t:0,txt:'+'+PTS(k)});
+    if(k===T.length-1)pops.push({x:BW/2,y:BH*.4,r:0,t:0,txt:'👑 뚱냥왕 탄생!',big:1})}
+  $('score').textContent=score.toLocaleString();
+}
+function checkDanger(dt){
+  const now=performance.now();
+  const hi=balls.some(b=>now-b.born>1200&&b.y-b.r<TOP&&Math.abs(b.y-b.py)<1.5);
+  danger=hi?danger+dt:Math.max(0,danger-dt*2);
+  if(danger>3)finish();
+}
+/* ---------- 그리기 ---------- */
+function draw(){
+  g.setTransform(dpr*S,0,0,dpr*S,0,0);g.clearRect(0,0,BW,BH);
+  // 위험선
+  const blink=danger>0?(Math.sin(performance.now()/90)>0?1:.35):.35;
+  g.strokeStyle=`rgba(224,36,58,${blink})`;g.lineWidth=3;g.setLineDash([10,8]);g.beginPath();g.moveTo(0,TOP);g.lineTo(BW,TOP);g.stroke();g.setLineDash([]);
+  // 조준
+  if(playing&&canDrop){const r=T[cur].r,x=Math.max(r+4,Math.min(BW-r-4,aimX));
+    g.strokeStyle='#2a160822';g.lineWidth=2;g.setLineDash([4,8]);g.beginPath();g.moveTo(x,TOP);g.lineTo(x,BH);g.stroke();g.setLineDash([]);
+    drawCat(g,cur,x,TOP-r-6,r)}
+  const now=performance.now();
+  for(const b of balls){let r=b.r;if(b.pop){b.pop+=.08;if(b.pop>1.4)b.pop=0;else r*=1+.18*Math.sin(Math.min(1,b.pop-1)*Math.PI)}
+    if(Math.random()<.002)b.blink=now+160;drawCat(g,b.k,b.x,b.y,r,b.a,b.blink>now)}
+  for(const p of pops){p.t+=1;const al=Math.max(0,1-p.t/45);g.globalAlpha=al;
+    if(p.r){g.strokeStyle='#fff';g.lineWidth=4;g.beginPath();g.arc(p.x,p.y,p.r*(1+p.t/30),0,Math.PI*2);g.stroke()}
+    g.fillStyle=p.big?'#c2185b':'#3d7d22';g.font=`${p.big?30:18}px Jua, sans-serif`;g.textAlign='center';g.fillText(p.txt,p.x,p.y-p.t*.8-(p.r?p.r*.2:0));g.globalAlpha=1}
+  pops=pops.filter(p=>p.t<45);
+  if(danger>0&&playing){g.fillStyle=`rgba(224,36,58,${Math.min(.18,danger/12)})`;g.fillRect(0,0,BW,TOP)}
+}
+function loop(t){
+  const dt=Math.min(1/30,(t-last)/1000||0);last=t;
+  if(playing){step(dt);checkDanger(dt)}
+  draw();raf=requestAnimationFrame(loop);
+}
+/* ---------- 조작 ---------- */
+const toX=e=>{const b=cv.getBoundingClientRect();return (e.clientX-b.left)/S};
+let held=false;
+cv.addEventListener('pointerdown',e=>{if(!playing)return;e.preventDefault();held=true;aimX=toX(e);cv.setPointerCapture?.(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!playing)return;if(held||e.pointerType==='mouse')aimX=toX(e)});
+cv.addEventListener('pointerup',e=>{if(!held)return;held=false;aimX=toX(e);drop()});
+cv.addEventListener('pointercancel',()=>{held=false});
+addEventListener('keydown',e=>{if(!playing)return;if(e.key==='ArrowLeft'){aimX-=14;e.preventDefault()}else if(e.key==='ArrowRight'){aimX+=14;e.preventDefault()}else if(e.key===' '||e.key==='Enter'){drop();e.preventDefault()}aimX=Math.max(0,Math.min(BW,aimX))});
+
+/* ---------- 시작·끝 ---------- */
+function start(){
+  $('startm').classList.remove('on');$('endm').classList.remove('on');
+  balls=[];pops=[];score=0;danger=0;maxT=0;over=false;canDrop=true;aimX=BW/2;$('score').textContent=0;
+  cur=pick();nxt=pick();drawNext();playing=true;
+}
+function finish(){
+  if(over)return;over=true;playing=false;sEnd();
+  const coins=Math.min(100,Math.floor(score/40)),xp=Math.min(45,5+Math.floor(score/80));
+  let res,best0;
+  const P=NY.update(p=>{best0=p.mergeBest|0;p.mergeBest=Math.max(best0,score);p.mergePlays=(p.mergePlays|0)+1;p.mergeTop=Math.max(p.mergeTop|0,maxT);res=NY.reward(p,coins,xp,'merge')});
+  const x=NY.xpInfo(P.xp),gx=NY.xpInfo(P.gxp.merge);
+  $('escore').textContent=score.toLocaleString();
+  $('et').textContent=score>best0&&best0>0?'최고 점수 경신!':'꽉 찼어요!';
+  $('emsg').textContent=`가장 크게 키운 고양이: ${T[maxT].n}`+(score>best0?(best0?` · 이전 최고 ${best0.toLocaleString()}점을 넘었어요!`:' · 첫 기록이에요!'):` · 최고 ${best0.toLocaleString()}점`);
+  $('erw').innerHTML=`<div><span>코인</span><b>+${coins}</b></div><div><span>경험치</span><b>+${xp}</b></div>`+
+    (res.lv1>res.lv0?`<div class="up"><span>종합 레벨 업! Lv.${res.lv1}</span><b>코인 +${res.up}</b></div>`:'')+
+    (res.g1>res.g0?`<div class="up g"><span>뚱냥 만들기 레벨 업! Lv.${res.g1}</span><b>코인 +${res.gup}</b></div>`:'')+
+    `<div style="display:block"><span>종합 Lv.${x.L} · ${x.cur}/${x.need}</span><div class="xpb"><i style="width:${x.pct}%"></i></div></div>`+
+    `<div style="display:block"><span>뚱냥 만들기 Lv.${gx.L} · ${gx.cur}/${gx.need}</span><div class="xpb g"><i style="width:${gx.pct}%"></i></div></div>`;
+  topUI();setTimeout(()=>$('endm').classList.add('on'),700);
+}
+$('go').onclick=()=>{tone(660,.06);start()};
+$('again').onclick=()=>{tone(660,.06);start()};
+const home=()=>{location.href=NY.home};
+$('back').onclick=()=>{if(playing&&balls.length&&!confirm('지금 판을 그만두고 나갈까요? 이번 판 점수는 받지 못해요.'))return;home()};
+$('ehome').onclick=$('shome').onclick=home;
+document.addEventListener('visibilitychange',()=>{last=performance.now()});
+fit();topUI();raf=requestAnimationFrame(loop);
+window.__M={get balls(){return balls},get score(){return score},get playing(){return playing},drop:x=>{aimX=x;drop()},get canDrop(){return canDrop},finish,T};
+}
+</script>
+</body>
+</html>

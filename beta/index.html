@@ -50,6 +50,14 @@ h1{margin:4px 0 0;font:400 clamp(44px,13vw,64px)/1 Jua,sans-serif;color:#fff7ef;
 .play{padding:6px 16px;border-radius:999px;background:#2a1608;color:#fff7ef}
 .c2 .play{background:#c2185b}
 .card.soon{cursor:default;opacity:.7}.card.soon:hover,.card.soon:active{transform:none;box-shadow:0 7px 0 #3a1f0b33,0 12px 24px #0002}
+.glv{display:flex;align-items:center;gap:8px;margin-top:6px;font:400 14px Jua,sans-serif}
+.glv b{flex:none;padding:1px 9px;border-radius:999px;color:#fff;background:#ff9f4a}
+.c2 .glv b{background:#ff5d8f}.c3 .glv b{background:#6fbf4a}
+.glv .bar{flex:1;height:7px;border-radius:999px;background:#2a160814;overflow:hidden}.glv .bar i{display:block;height:100%;border-radius:inherit;background:currentColor}
+.c1 .glv{color:#e8862a}.c2 .glv{color:#ff5d8f}.c3 .glv{color:#5aa63a}
+.glv small{color:#2a160899;font-size:12px}
+.c3 .art{background:linear-gradient(150deg,#d9f5c0,#8fd16b)}
+.c3 .play{background:#3d7d22}
 .beta{position:fixed;left:50%;bottom:max(4px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:2px 10px;border-radius:999px;background:#2a1608;color:#ffd36b;font-size:12px;white-space:nowrap;opacity:.85;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.tower,.card{animation:none}}
 </style>
@@ -84,7 +92,7 @@ h1{margin:4px 0 0;font:400 clamp(44px,13vw,64px)/1 Jua,sans-serif;color:#fff7ef;
 <g transform="translate(48 84)"><path d="M2 20L4 2l9 8M22 20L20 2l-9 8" fill="#9aa7ba"/><ellipse cx="12" cy="17" rx="11" ry="8" fill="#9aa7ba" stroke="#2a1608" stroke-width="2"/></g></svg>
 </div>
 <div class="body"><h2>냥서치</h2><p>줄마다, 칸마다, 색 구역마다 고양이 한 마리씩. 숨은 자리를 찾아요.</p>
-<div class="stat"><span id="s1"></span><span class="play">하러 가기 ›</span></div></div>
+<div class="glv" id="l1"></div><div class="stat"><span id="s1"></span><span class="play">하러 가기 ›</span></div></div>
 </button>
 <button class="card c2" id="g2" type="button">
 <div class="art"><span class="tag new">NEW</span>
@@ -95,11 +103,18 @@ h1{margin:4px 0 0;font:400 clamp(44px,13vw,64px)/1 Jua,sans-serif;color:#fff7ef;
 <path d="M104 42l8-8M108 52l10-2M100 34l2-10" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
 </div>
 <div class="body"><h2>냥냥 팡</h2><p>같은 고양이 3마리를 이어서 팡! 60초 동안 최고 점수에 도전해요.</p>
-<div class="stat"><span id="s2"></span><span class="play">하러 가기 ›</span></div></div>
+<div class="glv" id="l2"></div><div class="stat"><span id="s2"></span><span class="play">하러 가기 ›</span></div></div>
 </button>
-<div class="card c3 soon" aria-disabled="true">
-<div class="art"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="#fff7ef" stroke="#2a160866" stroke-width="4" stroke-dasharray="10 8"/><text x="60" y="76" font-size="48" text-anchor="middle" fill="#2a160888" font-family="Jua">?</text></svg></div>
-<div class="body"><h2>다음 게임</h2><p>새로운 고양이 게임을 준비하고 있어요.</p><div class="stat"><span>곧 만나요!</span></div></div>
+<button class="card c3" id="g3" type="button">
+<div class="art"><span class="tag new">NEW</span>
+<svg viewBox="0 0 120 120"><path d="M14 30v76h92V30" fill="#ffffff66" stroke="#2a1608" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="34" cy="92" r="12" fill="#ffc2da" stroke="#2a1608" stroke-width="2.5"/><circle cx="60" cy="86" r="18" fill="#ffa94d" stroke="#2a1608" stroke-width="2.5"/><circle cx="88" cy="82" r="22" fill="#9aa7ba" stroke="#2a1608" stroke-width="2.5"/>
+<circle cx="58" cy="22" r="10" fill="#fdf6ec" stroke="#2a1608" stroke-width="2.5"/><path d="M58 36v10" stroke="#2a1608" stroke-width="2.5" stroke-dasharray="3 3"/>
+<path d="M52 86h3M65 86h3M28 92h2M38 92h2M80 82h3M94 82h3M54 22h2M61 22h2" stroke="#2a1608" stroke-width="3" stroke-linecap="round"/></svg>
+</div>
+<div class="body"><h2>뚱냥 만들기</h2><p>고양이를 떨어뜨려 같은 고양이끼리 합쳐요. 아기 고양이를 뚱냥이로 키워요!</p>
+<div class="glv" id="l3"></div><div class="stat"><span id="s3"></span><span class="play">하러 가기 ›</span></div></div>
+</button>
 </div>
 </div>
 </div>
@@ -110,14 +125,18 @@ h1{margin:4px 0 0;font:400 clamp(44px,13vw,64px)/1 Jua,sans-serif;color:#fff7ef;
 const $=id=>document.getElementById(id);
 function show(){
   const P=NY.load(),x=NY.xpInfo(P.xp);
-  $('coins').textContent=P.coins|0;$('lv').textContent='Lv.'+x.L;
-  $('xp').innerHTML=`Lv.${x.L} · 다음 레벨까지 ${x.need-x.cur} 경험치<div class="bar"><i style="width:${x.pct}%"></i></div>`;
+  $('coins').textContent=P.coins|0;$('lv').textContent='종합 Lv.'+x.L;
+  $('xp').innerHTML=`캣타워 종합 Lv.${x.L} · 다음 레벨까지 ${x.need-x.cur} 경험치<div class="bar"><i style="width:${x.pct}%"></i></div>`;
+  const gl=(id,k)=>{const g=NY.xpInfo((P.gxp||{})[k]|0);$(id).innerHTML=`<b>Lv.${g.L}</b><span class="bar"><i style="width:${g.pct}%"></i></span><small>${g.cur}/${g.need}</small>`};
+  gl('l1','search');gl('l2','pang');gl('l3','merge');
+  $('s3').textContent=(P.mergeBest|0)?`최고 ${(P.mergeBest|0).toLocaleString()}점`:'처음 해 봐요';
   $('s1').textContent=(P.solved|0)?`푼 퍼즐 ${P.solved|0}개`:'처음 해 봐요';
   $('s2').textContent=(P.pangBest|0)?`최고 ${(P.pangBest|0).toLocaleString()}점`:'처음 해 봐요';
 }
 $('beta').hidden=!NY.BETA;
 $('g1').onclick=()=>location.href='nyang-search/';
 $('g2').onclick=()=>location.href='pang/';
+$('g3').onclick=()=>location.href='merge/';
 show();addEventListener('pageshow',show);
 }
 </script>

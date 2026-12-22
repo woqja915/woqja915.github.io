@@ -3703,7 +3703,9 @@ $('gout').onclick=()=>{setTimeout(()=>{try{admSync();rkgSync()}catch(e){}},50);t
 /* ---------- 회원 탈퇴: 서버에 있는 내 계정과 기록을 지워요 (이 기기의 게임 기록은 남아요) ---------- */
 $('gdel').onclick=async()=>{
   if(!confirm('탈퇴할까요?\n\n서버에 있는 구글 연결 계정, 랭킹 기록, 다른 기기로 이어 하기 저장, 선물함이 모두 지워지고 되돌릴 수 없어요.\n이 기기에 있는 게임 기록(코인·아이템·푼 퍼즐)은 그대로 남아요.'))return;
-  if(!confirm('정말 탈퇴할까요? 한 번 더 확인해요.'))return;
+  const typed=prompt('정말 탈퇴하려면 아래 칸에 "탈퇴"라고 입력해 주세요.');
+  if(typed==null)return;
+  if(typed.replace(/\s/g,'')!=='탈퇴'){toast('"탈퇴"라고 입력하지 않아서 탈퇴하지 않았어요');return}
   const b=$('gdel');b.disabled=true;b.textContent='탈퇴하는 중…';
   try{
     canWrite=false;try{await writing}catch(e){}   // 지우는 동안 랭킹 기록을 다시 올리지 않게

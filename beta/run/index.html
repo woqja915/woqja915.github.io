@@ -532,7 +532,7 @@ const DT=1/60,PER_M=40,V0=208,VMAX=480,ACC=4,TMAX=(VMAX-V0)/ACC;      // 속도:
 const GRAV=2200,JV=640,HOLD_G=.42,HOLD_MAX=.2,FASTFALL=1400,BUF=.12,COY=.08,CANCEL=.16,SLIDE_MIN=.45;
 const VIEW_W=440,CAT_SX=86,PLAT_H=118;                                  // 보이는 폭, 귤이 자리, 윗길 높이
 const CB=-12,CF=16,CW=CF-CB,CAT_H=40,DUCK_H=20,HM=2;                     // 고양이 맞는 상자 (뒤, 앞, 키, 숙인 키), 봐주는 여유
-const COIN_CAP=150,XP_CAP=40,GROW=90;                                   // 15초부터 GROW초까지 장애물이 자라요
+const COIN_CAP=100,XP_CAP=40,GROW=90;                                   // 15초부터 GROW초까지 장애물이 자라요
 const vAt=t=>Math.min(VMAX,V0+ACC*t);
 const DAt=t=>t<=TMAX?V0*t+ACC*t*t/2:V0*TMAX+ACC*TMAX*TMAX/2+VMAX*(t-TMAX);
 
@@ -1338,10 +1338,10 @@ window.__RUN={
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   2dd71e2418 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   f032953151 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='2dd71e2418',BASE='../';let last=0,skip='',bar=null;
+  const VER='f032953151',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

@@ -687,7 +687,7 @@ const TRIM={tap:2.5,press:2.6,count:2,pip:3.3,whoosh:3,land:1.5,drop:2.3,swap:1.
 let soft=1;   // 귤이가 저절로 하는 행동의 소리는 절반
 const snd=(k,ms=0,...a)=>{if(!SND||ac.state!=='running'||!sv())return;try{SND.vary(1+(vr()-.5)*.08*(VARY[k]||0),(TRIM[k]||1)*soft);SND[k](ac.currentTime+.004+ms/1000,...a);SND.vary(1,1)}catch(e){}};
 let vib=true;const buzz=ms=>{try{if(vib&&sv()&&navigator.vibrate&&navigator.userActivation?.hasBeenActive)navigator.vibrate(ms)}catch(e){vib=false}};
-const bgm=(()=>{
+const bgm=NY.tie((()=>{
   let T=null,tm=0,on=false,want=false,step=0,next=0,low=false,mode='title',cur='title';
   const vol=()=>NY.sound.bgm()*.75*(low?.5:1),len=()=>60/ROOM_BGM.bpm/2;
   function tick(){if(!ac||ac.state!=='running')return;const n=ac.currentTime;if(next<n){const k=Math.ceil((n-next)/len());step+=k;next+=k*len()}
@@ -700,7 +700,7 @@ const bgm=(()=>{
     low(v){if(low===v)return;low=v;if(on)fade(vol(),.5)},
     vol(){const v=vol();if(!v)this.stop(.15,true);else if(want&&!on)this.start();else if(on)fade(v,.12)},
     get mode(){return mode},get on(){return on}}
-})();
+})());
 document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden||allOff())ac.suspend().catch(()=>{});else ac.resume().catch(()=>{})});
 NY.sound.on((b,s)=>{if(b||s)audio();else if(ac)ac.suspend().catch(()=>{});if(SND)SND.master.gain.setTargetAtTime(SFX_G*s/.8,ac.currentTime,.02);bgm.vol();volUI()});NY.sound.test=()=>snd('tap');
 const volUI=()=>{const off=!NY.sound.bgm()&&!NY.sound.sfx();for(const id of ['vol','tvol']){$(id).innerHTML=NY.sound.icon(off?'sfx0':'vol')}};
@@ -1634,7 +1634,7 @@ function enterRoom(deco){
   if(first)openHow(hi);else hi();
   checkGuests();if(deco)setDeco(true)}
 $('tplay').onclick=()=>enterRoom();$('tshop').onclick=()=>enterRoom(true);
-$('back').onclick=()=>{location.href=NY.home};
+$('back').onclick=()=>NY.goHome();
 $('ttl').onclick=()=>{snd('tap');showTitle()};
 /* =====================================================================
    15. 시작
@@ -1675,10 +1675,10 @@ window.__R={look:lookOut,react:id=>react(SK.find(k=>R.slots[k]===id),id),idleNow
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   a6374a234e 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   cb2ce23df5 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='a6374a234e',BASE='../';let last=0,skip='',bar=null;
+  const VER='cb2ce23df5',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

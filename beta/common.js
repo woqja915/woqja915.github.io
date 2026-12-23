@@ -296,7 +296,7 @@
 @media(orientation:landscape) and (min-width:600px) and (max-height:540px){.tmenu .tbtn.tower{min-height:38px;padding:4px 10px}.tmenu .tbtn.tower .ti{width:28px;height:28px}.tmenu .tbtn.tower b{font-size:15px}}`;document.head.append(s)}
     document.getElementById(oldId)?.remove();const b=document.createElement('button');b.type='button';b.id=oldId;b.className='tbtn tower';
     b.innerHTML='<span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3.4" fill="currentColor"/><circle cx="16" cy="9" r="3.4" fill="currentColor" opacity=".7"/><circle cx="12" cy="16" r="3.4" fill="currentColor" opacity=".85"/></svg></span><span class="tl"><b>캣타워</b><small>고양이 게임 5개 더</small></span>';
-    b.onclick=()=>{location.href='../'};document.querySelector('.tmenu .tbtn.play')?.after(b);return b}
+    b.onclick=()=>goHome();document.querySelector('.tmenu .tbtn.play')?.after(b);return b}
   /* 뒤로가기(안드로이드 뒤로·Esc): 떠 있는 공통 창 닫기 → 게임의 fn() → 캣타워. fn은 무언가 닫거나 물었으면 true, 타이틀이라 할 게 없으면 false */
   let backFn=null,backT=0;
   const guard=()=>{try{if(!(history.state&&history.state.nyang))history.pushState({nyang:1},'')}catch(e){}};
@@ -308,11 +308,19 @@
     // 한 번이라도 눌러야 브라우저가 이 기록을 건너뛰지 않아서, 누를 때마다 확인해 걸어요
     addEventListener('click',guard,true);addEventListener('pointerup',guard,true);
     addEventListener('popstate',()=>{if(backStep()){guard();return}
+      if(SH){goHome();return}
       try{history.back()}catch(e){}backT=setTimeout(()=>{if(!document.hidden)location.href='../'},400)});   // 앞 화면이 없으면 캣타워로
     addEventListener('pagehide',()=>clearTimeout(backT));
     addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.repeat&&!e.defaultPrevented){e.preventDefault();backStep()}})}
   // 고양이 울음 (voice.js가 있을 때만): cat 0~5
   const meow=(cat=0,v=.7)=>{try{if(!sound.sfx()||!window.NYV||!pac||pac.state==='closed')return;const g=pac.createGain();g.gain.value=.5*sound.sfx();g.connect(pac.destination);NYV.meow(pac,[g],pac.currentTime+.01,1,v,cat)}catch(e){}};
-  window.NY={beep,meow,sound,towerBtn,back,GAMES,BETA,KEY,lvAt,lvOf,load,update,reward,xpInfo,home:'../',svc,panel,inv,use};
+  /* 캣타워 안(게임 창)에서는 타이틀·결과의 음악을 캣타워가 이어서 틀어요. 게임 음악이 나오는 동안만 캣타워 음악을 쉬게 해요 */
+  const SH=(()=>{try{return parent!==window&&parent.NYSHELL||null}catch(e){return null}})();
+  if(SH)for(const e of['pointerup','touchend','click','keydown'])addEventListener(e,()=>SH.wake(),{capture:true,passive:true});
+  const goHome=()=>{SH?location.replace('../?in=1'):location.href='../'};   // 게임 창에서는 바깥 화면과 주소가 달라야 막히지 않아요
+  function tie(b){if(!SH)return b;const go=b.start,end=b.stop;
+    b.start=function(m,...a){if(m==='title'){end.call(b,.4);SH.music(true);return}SH.music(false);return go.call(b,m,...a)};
+    b.stop=function(s,keep){end.call(b,s,keep);if(!keep)SH.music(true)};return b}
+  window.NY={tie,goHome,beep,meow,sound,towerBtn,back,GAMES,BETA,KEY,lvAt,lvOf,load,update,reward,xpInfo,home:'../',svc,panel,inv,use};
 })();
 try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}   // 아이폰: 듣던 노래를 끊지 않고 게임 소리를 섞어요

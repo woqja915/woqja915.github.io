@@ -2631,7 +2631,7 @@ function nickPay(v){nkPaid='';
   if(P.nick===v||nickFree())return true;
   if((P.nickTix|0)>0){P.nickTix--;nkPaid=' 변경권 1장을 썼어요.';return true}
   if(P.coins>=NICK_PRICE){if(!confirm(`닉네임 변경권이 없어요.\n${NICK_PRICE.toLocaleString()}코인으로 변경권을 사서 바로 바꿀까요?`))return false;P.coins-=NICK_PRICE;shownCoins=P.coins;$('coins').textContent=$('tcoins').textContent=P.coins;nkPaid=` ${NICK_PRICE.toLocaleString()}코인을 썼어요 (남은 코인 ${P.coins.toLocaleString()}).`;return true}
-  toast(`이름을 바꾸려면 닉네임 변경권이 필요해요 (상점 ${NICK_PRICE.toLocaleString()}코인 · 코인 ${(NICK_PRICE-P.coins).toLocaleString()}개 모자라요)`);return false;
+  toast(`이름을 바꾸려면 닉네임 변경권이 필요해요 (캣타워 상점 ${NICK_PRICE.toLocaleString()}코인 · 코인 ${(NICK_PRICE-P.coins).toLocaleString()}개 모자라요)`);return false;
 }
 function nickNote(){const free=nickFree();if(free)return'';if((P.nickTix|0)>0)return`이름을 바꾸면 닉네임 변경권 1장을 써요 · 보유 ${P.nickTix|0}장`;
   return`변경권이 없어서 ${NICK_PRICE.toLocaleString()}코인을 써요 (지금 ${(P.coins|0).toLocaleString()}개${nickCan()?'':`, ${(NICK_PRICE-P.coins).toLocaleString()}개 모자라요`})`}
@@ -2648,7 +2648,6 @@ const ITEMS=[
   {tab:'tool',sec:'패시브 · 가지고 있으면 저절로 도와줘요',pas:1,id:'daily',kind:'perm',name:'매일 츄르 상자',desc:'하루 한 번 코인 15개 선물',price:200,icon:tile('#fff3a6','<rect x="10" y="20" width="28" height="18" rx="3" fill="#ff8fa3" stroke="#2a1608" stroke-width="2.4"/><rect x="8" y="14" width="32" height="8" rx="2" fill="#ff6b8b" stroke="#2a1608" stroke-width="2.4"/><path d="M24 14v24" stroke="#ffd36e" stroke-width="4"/>'),owned:()=>P.unlock.daily,buy:()=>{P.unlock.daily=1;setTimeout(dailyGift,400)}},
   {tab:'tool',sec:'패시브 · 가지고 있으면 저절로 도와줘요',pas:1,id:'clover',kind:'perm',name:'네잎클로버',desc:'최대 하트가 4개가 돼요',price:300,icon:tile('#d8f5d0','<g fill="#43a047" stroke="#2a1608" stroke-width="1.8"><circle cx="19" cy="19" r="6"/><circle cx="29" cy="19" r="6"/><circle cx="19" cy="29" r="6"/><circle cx="29" cy="29" r="6"/></g><path d="M26 30q4 6 8 9" fill="none" stroke="#2a1608" stroke-width="2.4" stroke-linecap="round"/>'),owned:()=>P.unlock.clover,buy:()=>{P.unlock.clover=1;if(!S.over&&!S.done){S.lives++;renderHearts()}}},
   {tab:'tool',sec:'패시브 · 가지고 있으면 저절로 도와줘요',pas:1,id:'bowl',kind:'perm',name:'황금 밥그릇',desc:'퍼즐 보상 코인 +10%',price:350,icon:tile('#fff3a6','<path d="M8 22h32a16 14 0 0 1-32 0z" fill="#ffc83d" stroke="#2a1608" stroke-width="2.4"/><ellipse cx="24" cy="22" rx="16" ry="4" fill="#ffe28a" stroke="#2a1608" stroke-width="2"/><path d="M15 12l2 4M24 9v5M33 12l-2 4" stroke="#e8a21a" stroke-width="2.4" stroke-linecap="round"/>'),owned:()=>P.unlock.bowl,buy:()=>{P.unlock.bowl=1}},
-  {tab:'tool',sec:'이름 · 랭킹 닉네임',id:'nicktix',kind:'cons',name:'닉네임 변경권',desc:'이미 정한 랭킹 닉네임을 한 번 바꿀 수 있어요. 처음 정하는 이름은 무료예요',price:NICK_PRICE,icon:tile('#ffe9c7','<rect x="8" y="15" width="32" height="18" rx="4" fill="#fff" stroke="#2a1608" stroke-width="2.6"/><circle cx="15" cy="24" r="3" fill="#ff9f4a"/><path d="M21 21h13M21 27h9" stroke="#2a1608" stroke-width="2.4" stroke-linecap="round"/><path d="M33 8l4 4-9 9-5 1 1-5z" fill="#ffcf3a" stroke="#2a1608" stroke-width="2" stroke-linejoin="round"/>'),have:()=>`보유 ${P.nickTix|0}장`,buy:()=>{P.nickTix=(P.nickTix|0)+1;toast('닉네임 변경권을 샀어요. 옵션 → 내 이름에서 쓸 수 있어요')}},
   {tab:'tool',sec:'교환 · 코인을 명예로',id:'gold',kind:'cons',name:'황금 생선',desc:'쓸 데는 없지만 아주 자랑스러운 생선이에요. 랭킹 이름 옆에 반짝여요',price:1000,icon:tile('#fff3a6','<path d="M6 24c6-10 18-12 26-6l8-6v24l-8-6c-8 6-20 4-26-6z" fill="#ffc83d" stroke="#2a1608" stroke-width="2.4" stroke-linejoin="round"/><circle cx="15" cy="22" r="2.2" fill="#2a1608"/><path d="M10 12l2 3M24 9v4M36 12l-2 3" stroke="#e8a21a" stroke-width="2.2" stroke-linecap="round"/>'),have:()=>`보유 ${P.gold|0}`,buy:()=>{P.gold=(P.gold|0)+1;setTimeout(()=>toast(`황금 생선을 낚았어요! (지금 ${P.gold}마리)`),300)}},
   ...['cheese','black','gray','tabby','calico','white','tuxedo','siamese','galaxy'].map(k=>EQ('cat','고양이 스킨','skin',k,SKINS[k].name,SKINS[k].desc,SKINS[k].price,`<svg class="sw" viewBox="0 0 100 100">${catBody(k)}</svg>`)),
   EQ('title','칭호','title','','칭호 없음','칭호를 떼요',0,tile('#eee','<circle cx="24" cy="24" r="10" fill="none" stroke="#2a160855" stroke-width="2.4" stroke-dasharray="4 4"/>')),
@@ -4018,7 +4017,7 @@ const NOTES=[
   {v:'2026-12-25a',t:'🎀 짝꿍 고양이와 새 상점',items:[
     '<b>스테이지가 크게 늘었어요</b>: 고양이 맞추기 60개, 고양이 키우기 40개, 고양이 대포 48개, 골목 달리기 도전 코스 30개.',
     '<b>짝꿍 고양이</b>를 고르고 장신구 23가지와 펫 12가지로 꾸며요. 입힌 것에 따라 코인·경험치·점수를 더 받아요.',
-    '캣타워 첫 화면에 <b>상점</b>이 생겼어요. 모든 게임이 같이 쓰는 아이템, 닉네임 변경권, 결과 창 테두리가 있어요.',
+    '캣타워 첫 화면에 <b>상점</b>이 생겼어요. 모든 게임이 같이 쓰는 아이템, 닉네임 변경권, 결과 창 테두리가 있어요. 닉네임 변경권은 이제 냥서치 상점이 아니라 여기에서 팔아요.',
     '<b>오늘의 임무</b> 3개와 이번 주 임무, 하루 5판까지 1.4배를 주는 <b>오늘의 게임</b>, 판이 끝나면 가끔 나오는 <b>선물 상자</b>가 생겼어요.',
     '모든 게임의 <b>결과 화면</b>을 새로 만들고, 고양이마다 <b>울음소리</b>를 다르게 했어요.',
     '모든 게임에 새 칭호 90여 가지가 생기고, 칭호 이름표가 등급마다 다른 모양이 됐어요. 출석이 쌓이면 7·14·21·30일에 큰 선물도 받아요.']},
@@ -4216,10 +4215,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   0349707caa 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   a6374a234e 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='0349707caa',BASE='../';let last=0,skip='',bar=null;
+  const VER='a6374a234e',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

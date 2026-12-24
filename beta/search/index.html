@@ -1047,7 +1047,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <h2 id="askt">문의하기</h2>
 <p>버그, 의견, 궁금한 점을 메일로 보내 주세요. 비밀번호는 적지 마세요.</p>
 <p id="askad" style="font:400 19px Jua,sans-serif;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;margin:12px 0 4px">myohan.help@gmail.com</p>
-<p class="note" id="askv">베타 버전 2026.12.24.1200</p>
+<p class="note" id="askv">베타 버전 2026.12.24.1201</p>
 <div class="tools" style="grid-template-columns:1fr 1fr;margin-top:12px">
 <button class="btn" id="askcp" type="button" style="background:#2f9bff;color:#fff">주소 복사</button>
 <a class="btn main" id="askgo" style="text-decoration:none">메일 쓰기</a>
@@ -4047,7 +4047,6 @@ $('adsend').onclick=async()=>{
 /* ---------- 업데이트 소식 (새 소식은 맨 위에 추가하고 v를 바꿔요) ---------- */
 const NOTES=[
   {v:'2026-12-25a',t:'🎀 짝꿍 고양이와 새 상점',items:[
-    '<b>지금은 정식 출시 전이에요.</b> 정식 버전이 나오면 코인, 아이템, 레벨, 랭킹까지 모든 기록이 초기화돼요.',
     '<b>스테이지가 크게 늘었어요</b>: 고양이 맞추기 60개, 고양이 키우기 40개, 고양이 대포 48개, 골목 달리기 도전 코스 30개.',
     '<b>짝꿍 고양이</b>를 고르고 장신구 23가지와 펫 12가지로 꾸며요. 입힌 것에 따라 코인·경험치·점수를 더 받아요.',
     '게임 모음 이름이 캣타워에서 <b>묘한오락실</b>로 바뀌었어요. 기록과 코인은 그대로예요.',
@@ -4251,10 +4250,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   0d33b4056f 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   8ecccd0518 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='0d33b4056f',BASE='../';let last=0,skip='',bar=null;
+  const VER='8ecccd0518',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

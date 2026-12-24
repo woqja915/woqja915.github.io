@@ -955,6 +955,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <button class="orow" id="oexp" type="button" style="margin-top:8px"><span>기록 내보내기</span><b>코드 복사</b></button>
 <button class="orow" id="oimp" type="button" style="margin-top:8px"><span>기록 가져오기</span><b>코드 붙여넣기</b></button>
 <button class="orow" id="oglink" type="button" style="margin-top:8px" hidden><span>구글 계정 연결</span><b id="ogl">안 함</b></button>
+<button class="orow" id="oask" type="button" style="margin-top:8px"><span>문의하기</span><b>메일 보내기</b></button>
 <h3 class="oh svc-x">패시브 아이템 켜기/끄기</h3>
 <div id="opts" class="svc-x"></div>
 <p class="note" style="text-align:center;margin:14px 0 0"><a href="https://woqja915.github.io/nyang-search/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p>
@@ -1038,6 +1039,20 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <button class="btn" id="gocopy" type="button" style="background:#2f9bff;color:#fff">기록 코드 복사</button>
 </div>
 <p class="note" id="gourl" style="margin-top:10px;user-select:all">https://woqja915.github.io/nyang-search/</p>
+</div>
+</div>
+
+<div class="modal" id="askm" role="dialog" aria-modal="true" aria-labelledby="askt">
+<div class="card center">
+<h2 id="askt">문의하기</h2>
+<p>버그, 의견, 궁금한 점을 메일로 보내 주세요. 비밀번호는 적지 마세요.</p>
+<p id="askad" style="font:400 19px Jua,sans-serif;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;margin:12px 0 4px">myohan.help@gmail.com</p>
+<p class="note" id="askv">베타 버전 2026.12.24.1132</p>
+<div class="tools" style="grid-template-columns:1fr 1fr;margin-top:12px">
+<button class="btn" id="askcp" type="button" style="background:#2f9bff;color:#fff">주소 복사</button>
+<a class="btn main" id="askgo" style="text-decoration:none">메일 쓰기</a>
+</div>
+<div class="tools" style="grid-template-columns:1fr;margin-top:8px"><button class="btn" id="askclose" type="button" style="background:#2a160814;color:inherit">닫기</button></div>
 </div>
 </div>
 
@@ -2975,7 +2990,7 @@ const bgm=!SH?bgm0:(()=>{let want=false,k='box';
 $('opts').addEventListener('click',e=>{const b=e.target.closest('[data-tog]');if(b){setP(b.dataset.tog,!pOn(b.dataset.tog));sfx('tap')}});
 const nextStage=()=>{const c=S&&S.stage!=null?S.stage:(P.stage|0);return c<MASTER&&stgOpen(c+1)?c+1:c};
 $('sclose').onclick=()=>closeModal('shop');
-addEventListener('keydown',e=>{if(e.key==='Escape'&&NYP.back())return;if(e.key==='Escape')(document.querySelector('#oddsm.on')?['oddsm']:['shop','vol','recm','rankm','helpm','quitm','attm','diffm','ttlm','tutm','gm','mvm','gom','cpm','gfm','adm','pnm','sym']).forEach(closeModal);if(e.key==='Escape'&&document.querySelector('#nickm.on'))nkSkip()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&NYP.back())return;if(e.key==='Escape')(document.querySelector('#oddsm.on')?['oddsm']:['shop','vol','recm','rankm','helpm','quitm','attm','diffm','ttlm','tutm','gm','mvm','gom','cpm','askm','gfm','adm','pnm','sym']).forEach(closeModal);if(e.key==='Escape'&&document.querySelector('#nickm.on'))nkSkip()});
 /* 기기 뒤로가기(안드로이드 하단 버튼·뒤로 제스처)를 게임 안의 '뒤로'와 똑같이 처리 */
 function navGuard(){if(SVC)return;try{if(!(history.state&&history.state.nyang))history.pushState({nyang:1},'')}catch(e){}}
 function topModal(){const o=$('oddsm');if(o.classList.contains('on')&&!o.classList.contains('out'))return o;
@@ -3896,6 +3911,11 @@ async function cpKey(){
   return[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id)))].map(b=>b.toString(16).padStart(2,'0')).join('')}
 $('ocpn').onclick=()=>{$('cpcode').value='';openModal('cpm');setTimeout(()=>$('cpcode').focus(),50)};
 $('cpclose').onclick=()=>closeModal('cpm');
+// 문의하기: 메일 앱을 열고 게임 버전을 미리 적어 둬요. 메일 앱이 없으면 주소를 복사해요
+$('askgo').href='mailto:'+$('askad').textContent+'?subject='+encodeURIComponent('[묘한오락실] 문의')+'&body='+encodeURIComponent('어떤 게임인가요: \r\n내용: \r\n\r\n\r\n(아래는 지우지 말아 주세요)\r\n'+$('askv').textContent);
+$('oask').onclick=()=>openModal('askm');
+$('askclose').onclick=()=>closeModal('askm');
+$('askcp').onclick=async()=>{try{await navigator.clipboard.writeText($('askad').textContent);toast('메일 주소를 복사했어요!')}catch(e){toast('복사하지 못했어요. 주소를 길게 눌러 복사해 주세요')}};
 $('cpcode').addEventListener('keydown',e=>{if(e.key==='Enter')$('cpgo').click()});
 $('cpgo').onclick=async()=>{
   const code=cpNorm($('cpcode').value);
@@ -4033,6 +4053,7 @@ const NOTES=[
     '첫 화면에 <b>상점</b>이 생겼어요. 모든 게임이 같이 쓰는 아이템, 닉네임 변경권, 결과 창 테두리가 있어요. 닉네임 변경권은 이제 냥서치 상점이 아니라 여기에서 팔아요.',
     '<b>오늘의 임무</b> 3개와 이번 주 임무, 하루 5판까지 1.4배를 주는 <b>오늘의 게임</b>, 판이 끝나면 가끔 나오는 <b>선물 상자</b>가 생겼어요.',
     '모든 게임의 <b>결과 화면</b>을 새로 만들고, 고양이마다 <b>울음소리</b>를 다르게 했어요.',
+    '옵션에 <b>문의하기</b>가 생겼어요. 버그나 의견을 메일로 보내 주세요.',
     '모든 게임에 새 칭호 90여 가지가 생기고, 칭호 이름표가 등급마다 다른 모양이 됐어요. 출석이 쌓이면 7·14·21·30일에 큰 선물도 받아요.']},
   {v:'2026-12-24v',t:'🐱 진짜 고양이 목소리예요',items:[
     '모든 게임의 <b>야옹</b>과 고양이 방의 <b>골골송</b>을 진짜 고양이 녹음으로 바꿨어요.',
@@ -4228,10 +4249,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   3a9d3a9d86 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   5807f272d2 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='3a9d3a9d86',BASE='../';let last=0,skip='',bar=null;
+  const VER='5807f272d2',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

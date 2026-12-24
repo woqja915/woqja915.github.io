@@ -103,6 +103,9 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 .card.c6{animation-delay:.28s}
 .c6 .art{background:linear-gradient(180deg,#7cc4ff 0,#cfeaff 62%,#b9b2a6 62%)}
 .c6 .play{background:#2c6db5}.c6 .glv{color:#2c6db5}.c6 .glv b{background:#2c6db5}
+.card.c7{animation-delay:.32s}
+.c7 .art{background:linear-gradient(180deg,#d6e1e8 0 58%,#e2472f 58% 66%,#ffe7bd 66%)}
+.c7 .play{background:#b52e1a}.c7 .glv{color:#c8361f}.c7 .glv b{background:#c8361f}
 .c5 .art{background:linear-gradient(180deg,#fff1dc 0 64%,#d9a066 64%)}
 .c5 .art svg{height:108px;margin-top:30px}
 .c5 .tag{background:#a3541a}
@@ -204,7 +207,7 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 <g fill="#fff" stroke="#2a1608" stroke-width="2"><circle cx="75" cy="66" r="3.4"/><circle cx="84" cy="54" r="3"/></g>
 <path d="M112 46q14 6 18-6" fill="none" stroke="#2a1608" stroke-width="10" stroke-linecap="round"/><path d="M112 46q14 6 18-6" fill="none" stroke="#ff9a2e" stroke-width="5" stroke-linecap="round"/><g data-cat="0" data-mood="pop" transform="translate(83 4) scale(.46) rotate(14 50 50)"></g></svg>
 </div>
-<div class="body"><h2>폴짝! 캣타워</h2><p>웅크렸다 폴짝! 꼭대기까지 올라요</p>
+<div class="body"><h2>폴짝 캣타워</h2><p>웅크렸다 폴짝! 꼭대기까지 올라요</p>
 <div class="glv" id="l4"></div><div class="stat"><span id="s4"></span></div></div>
 </button>
 <button class="card c6" id="g6" type="button">
@@ -219,6 +222,17 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 </div>
 <div class="body"><h2>거기 서, 쥐!</h2><p>생선 도둑을 쫓아 더 멀리!</p>
 <div class="glv" id="l6"></div><div class="stat"><span id="s6"></span></div></div>
+</button>
+<button class="card c7" id="g7" type="button">
+<div class="art" data-g="factory"><img src="shots/factory.jpg" alt="" width="720" height="450" onerror="this.remove()"><span class="tag">공장 키우기</span>
+<svg viewBox="0 0 150 120"><g stroke="#2a1608" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="-4" y="88" width="158" height="13" rx="6" fill="#4b3a3d"/><path d="M8 95h6M30 95h6M52 95h6M74 95h6M96 95h6M118 95h6M140 95h4" stroke="#8a7377"/>
+<path d="M22 86q-4-24 18-25q24 0 23 25zM88 86q-4-24 18-25q24 0 23 25z" fill="#ff9a2e"/><path d="M88 86q-4-24 18-25q24 0 23 25z" fill="#5fa8f5"/></g>
+<g data-cat="0" data-mood="press" transform="translate(10 22) scale(.54) rotate(-14 50 50)"></g><g data-cat="1" data-mood="press" transform="translate(76 22) scale(.54) rotate(-14 50 50)"></g>
+<g stroke="#2a1608" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="68" cy="26" r="12" fill="#ffd23f"/><circle cx="136" cy="26" r="12" fill="#ffd23f"/><path d="M61 24q2-6 7-6M129 24q2-6 7-6" stroke="#fff" fill="none"/>
+<path d="M64 84q7-9 15-3l6-5v16l-6-5q-8 6-15-3z" fill="#e09a45"/><path d="M142 92q-12-8-8-14q5-5 8 1q4-6 9-1q3 6-9 14z" fill="#ff8fb5"/></g></svg>
+</div>
+<div class="body"><h2>낮잠 공장</h2><p>푹 재우고 톡 깨우면 와르르!</p>
+<div class="glv" id="l7"></div><div class="stat"><span id="s7"></span></div></div>
 </button>
 <button class="card c5" id="g5" type="button">
 <div class="art" data-g="room"><img src="shots/room.jpg" alt="" width="720" height="450" onerror="this.remove()"><span class="tag">방 꾸미기</span><span class="dot" id="gift" hidden>선물이 와 있어요</span>
@@ -242,12 +256,6 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 </div>
 <div class="body"><h2>신규 게임</h2><p>새로운 고양이 게임을 만들고 있어요</p><div class="stat"><span lang="en">Coming Soon</span></div></div>
 </div>
-<div class="card soon" aria-hidden="true">
-<div class="art"><span class="tag">개발 중</span>
-<svg viewBox="0 0 150 120" aria-hidden="true"><g opacity=".5"><g data-cat="3" data-mood="idle" transform="translate(2 42) scale(.5)"></g><g data-cat="4" data-mood="idle" transform="translate(98 42) scale(.5)"></g><g data-cat="0" data-mood="idle" transform="translate(35 22) scale(.8)"></g></g><text x="75" y="88" text-anchor="middle" font-family="Jua,sans-serif" font-size="58" fill="#ffd23f" stroke="#2a1608" stroke-width="7" stroke-linejoin="round" paint-order="stroke">?</text></svg>
-</div>
-<div class="body"><h2>신규 게임</h2><p>새로운 고양이 게임을 만들고 있어요</p><div class="stat"><span lang="en">Coming Soon</span></div></div>
-</div>
 <div class="card soon s3" aria-hidden="true">
 <div class="art"><span class="tag">개발 중</span>
 <svg viewBox="0 0 150 120" aria-hidden="true"><g opacity=".5"><g data-cat="3" data-mood="idle" transform="translate(2 42) scale(.5)"></g><g data-cat="4" data-mood="idle" transform="translate(98 42) scale(.5)"></g><g data-cat="0" data-mood="idle" transform="translate(35 22) scale(.8)"></g></g><text x="75" y="88" text-anchor="middle" font-family="Jua,sans-serif" font-size="58" fill="#ffd23f" stroke="#2a1608" stroke-width="7" stroke-linejoin="round" paint-order="stroke">?</text></svg>
@@ -259,7 +267,7 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 </div>
 </div>
 <div class="beta" id="beta" hidden>🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요</div>
-<p id="ver">베타 버전 2026.12.24.1733</p>
+<p id="ver">베타 버전 2026.12.25.0442</p>
 <script src="common.js"></script>
 <script src="plus.js"></script>
 <script src="voice.js"></script>
@@ -272,7 +280,8 @@ function show(){
   $('coins').textContent=P.coins|0;$('lv').innerHTML='<span class="lvt">종합 </span>Lv.'+x.L;
   $('xp').innerHTML=`묘한오락실 종합 Lv.${x.L} · 다음 레벨까지 ${x.need-x.cur} 경험치<div class="bar"><i style="width:${x.pct}%"></i></div>`;
   const gl=(id,k)=>{const g=NY.xpInfo((P.gxp||{})[k]|0);$(id).innerHTML=`<b>Lv.${g.L}</b><span class="bar"><i style="width:${g.pct}%"></i></span><small>${g.cur}/${g.need}</small>`};
-  gl('l1','search');gl('l2','pang');gl('l3','merge');gl('l4','jump');gl('l6','run');gl('l5','room');
+  gl('l1','search');gl('l2','pang');gl('l3','merge');gl('l4','jump');gl('l6','run');gl('l7','factory');gl('l5','room');
+  const Fc=P.factory&&typeof P.factory==='object'?P.factory:null;$('s7').textContent=(Fc?.z?.hr|0)>0?`간식 ${NY.big(Fc.all)} 개`:'첫 직원을 기다려요';
   $('s6').textContent=(P.runBest|0)?`최고 ${(P.runBest|0).toLocaleString()}m`:'처음 해 봐요';
   const J=P.jump&&typeof P.jump==='object'?P.jump:null,s1=J&&Array.isArray(J.stars)?J.stars:[],s2=J&&Array.isArray(J.s2)?J.s2:[],st=Array.from({length:Math.max(s1.length,s2.length)},(_,i)=>Math.max(s1[i]|0,s2[i]|0));
   const jStars=st.reduce((a,b)=>a+(b|0),0),jClear=st.filter(v=>(v|0)>0).length;
@@ -300,6 +309,7 @@ $('g3').onclick=()=>NYSHELL.open('merge/');
 $('g4').onclick=()=>NYSHELL.open('jump/');
 $('g5').onclick=()=>NYSHELL.open('room/');
 $('g6').onclick=()=>NYSHELL.open('run/');
+$('g7').onclick=()=>NYSHELL.open('factory/');
 // 출석·랭킹·선물함·옵션: 냥서치의 화면을 캣타워 위 창으로 띄워요
 const att=()=>{const P=NY.load(),d=new Date(),k=`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;return !(P.att&&P.att.last===k)};
 const dot=()=>{$('attdot').hidden=!att()};
@@ -403,17 +413,17 @@ T.onclick=e=>{const f=e.target.closest&&e.target.closest('.fr');
  const k=NYP.mateId();music.meow(k);pet('press');hearts(3);tell(pick(['골골골…','거기 좋아!','조금만 더~',NYP.names[k]+' 기분 최고!','오늘은 뭐 할까?']))};
 const blink=()=>{if(!document.hidden&&!RD){const e=pick([...T.querySelectorAll('.fr .eye')]);if(e){e.classList.add('blink');setTimeout(()=>e.classList.remove('blink'),220)}}setTimeout(blink,900+Math.random()*1800)};
 show();dot();greet();blink();addEventListener('pageshow',()=>{show();dot()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){show();dot()}});   // 켜 둔 채 날이 바뀌어도 새 임무·출석이 보이게
-{const q=new URLSearchParams(location.search).get('svc'),h=/^#(search|pang|merge|jump|room|run)$/.exec(location.hash);if(h)NYSHELL.open(h[1]+'/');else if(/^(att|rank|gift|opt|notes|nick|ttl)$/.test(q||'')){history.replaceState(null,'',location.pathname);sv(q,q==='rank'?'total':undefined)}
+{const q=new URLSearchParams(location.search).get('svc'),h=/^#(search|pang|merge|jump|room|run|factory)$/.exec(location.hash);if(h)NYSHELL.open(h[1]+'/');else if(/^(att|rank|gift|opt|notes|nick|ttl)$/.test(q||'')){history.replaceState(null,'',location.pathname);sv(q,q==='rank'?'total':undefined)}
  else if(!sessionStorage.getItem('ny-start')){sessionStorage.setItem('ny-start','1');   // 처음 열 때: 업데이트 소식(새것이 있을 때만) → 출석
    setTimeout(()=>NY.svc('notes',{base:'',g:undefined,auto:1,onclose:()=>{show();if(att())sv('att')}}),400)}}
 }
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   ef2a2d2bc3 이 화면의 버전, ./ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   a00d8da028 이 화면의 버전, ./ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='ef2a2d2bc3',BASE='./';let last=0,skip='',bar=null;
+  const VER='a00d8da028',BASE='./';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

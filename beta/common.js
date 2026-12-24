@@ -42,7 +42,7 @@
     return{lv0,lv1,up,g0,g1,gup,...plus};
   }
   const xpInfo=x=>{const L=lvOf(x),a=lvAt(L),b=lvAt(L+1);return{L,cur:(x|0)-a,need:b-a,pct:Math.round(((x|0)-a)/(b-a)*100)}};
-    const GAMES={search:'냥서치',pang:'고양이 맞추기',merge:'고양이 키우기',room:'고양이 방',jump:'폴짝! 캣타워',run:'거기 서, 쥐!'};
+    const GAMES={search:'냥서치',pang:'고양이 맞추기',merge:'고양이 키우기',room:'고양이 방',jump:'폴짝 캣타워',run:'거기 서, 쥐!',factory:'낮잠 공장'};
 
   /* ---------- 캣타워 창: 냥서치의 출석·랭킹·선물함·옵션 화면을 투명한 창으로 띄워요 ----------
      kind: att | rank | gift | opt | notes, g: 랭킹 게임(total|search|pang|merge|jump|run|room) */
@@ -295,7 +295,7 @@
 @media(max-height:780px){.tmenu .tbtn.tower{min-height:52px;padding:7px 12px}}@media(max-height:640px){.tmenu .tbtn.tower{min-height:44px}.tmenu .tbtn.tower .ti{width:32px;height:32px}.tmenu .tbtn.tower small{display:none}}
 @media(orientation:landscape) and (min-width:600px) and (max-height:540px){.tmenu .tbtn.tower{min-height:38px;padding:4px 10px}.tmenu .tbtn.tower .ti{width:28px;height:28px}.tmenu .tbtn.tower b{font-size:15px}}`;document.head.append(s)}
     document.getElementById(oldId)?.remove();const b=document.createElement('button');b.type='button';b.id=oldId;b.className='tbtn tower';
-    b.innerHTML='<span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3.4" fill="currentColor"/><circle cx="16" cy="9" r="3.4" fill="currentColor" opacity=".7"/><circle cx="12" cy="16" r="3.4" fill="currentColor" opacity=".85"/></svg></span><span class="tl"><b>묘한오락실</b><small>고양이 게임 5개 더</small></span>';
+    b.innerHTML='<span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3.4" fill="currentColor"/><circle cx="16" cy="9" r="3.4" fill="currentColor" opacity=".7"/><circle cx="12" cy="16" r="3.4" fill="currentColor" opacity=".85"/></svg></span><span class="tl"><b>묘한오락실</b><small>고양이 게임 6개 더</small></span>';
     b.onclick=()=>goHome();document.querySelector('.tmenu .tbtn.play')?.after(b);return b}
   /* 뒤로가기(안드로이드 뒤로·Esc): 떠 있는 공통 창 닫기 → 게임의 fn() → 캣타워. fn은 무언가 닫거나 물었으면 true, 타이틀이라 할 게 없으면 false */
   let backFn=null,backT=0;
@@ -321,6 +321,12 @@
   function tie(b){if(!SH)return b;const go=b.start,end=b.stop;
     b.start=function(m,...a){if(m==='title'){end.call(b,.4);SH.music(true);return}SH.music(false);return go.call(b,m,...a)};
     b.stop=function(s,keep){end.call(b,s,keep);if(!keep)SH.music(true)};return b}
-  window.NY={tie,goHome,beep,meow,sound,towerBtn,back,GAMES,BETA,KEY,lvAt,lvOf,load,update,reward,xpInfo,home:'../',svc,panel,inv,use};
+  /* 큰 수를 한국식으로, 언제나 내림. NY.big(n) 짧게 '1.23만' / NY.big(n,1) 간판 '34억 2,682만' (아래 단위는 늘 네 자리). 9,999무량대수에서 멈춰요 */
+  const UNIT=['','만','억','조','경','해','자','양','구','간','정','재','극','항하사','아승기','나유타','불가사의','무량대수'];
+  function big(n,sign){n=n>0?Math.floor(Math.min(n,9.9999e71)):0;let u=0;while(u<17&&n>=+('1e'+4*(u+1)))u++;const b=+('1e'+4*u),cm=x=>String(x).replace(/\B(?=(\d{3})+$)/g,',');
+    if(!u)return cm(n);const v=n/b;
+    if(sign){const a=Math.floor(v),z=String(Math.min(9999,Math.max(0,Math.floor((n-a*b)/(b/1e4))))).padStart(4,'0');return cm(a)+UNIT[u]+' '+z[0]+','+z.slice(1)+UNIT[u-1]}
+    const d=v<10?2:v<100?1:0,f=Math.floor(v*10**d+1e-9)/10**d;return(d?f.toFixed(d):cm(f))+UNIT[u]}
+  window.NY={tie,goHome,beep,meow,sound,towerBtn,back,GAMES,BETA,KEY,lvAt,lvOf,load,update,reward,xpInfo,home:'../',svc,panel,inv,use,big};
 })();
 try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}   // 아이폰: 듣던 노래를 끊지 않고 게임 소리를 섞어요

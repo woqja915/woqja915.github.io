@@ -1050,7 +1050,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <h2 id="askt">문의하기</h2>
 <p>버그, 의견, 궁금한 점을 메일로 보내 주세요. 비밀번호는 적지 마세요.</p>
 <p id="askad" style="font:400 19px Jua,sans-serif;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;margin:12px 0 4px">myohan.help@gmail.com</p>
-<p class="note" id="askv">베타 버전 2026.12.24.1733</p>
+<p class="note" id="askv">베타 버전 2026.12.25.0442</p>
 <div class="tools" style="grid-template-columns:1fr 1fr;margin-top:12px">
 <button class="btn" id="askcp" type="button" style="background:#2f9bff;color:#fff">주소 복사</button>
 <a class="btn main" id="askgo" style="text-decoration:none">메일 쓰기</a>
@@ -3067,9 +3067,9 @@ let DB=null,UA=null,UID=null,rows=[],rtab='stage',canWrite=true,writing=Promise.
 const okT=v=>typeof v==='number'&&v>0&&v<360000;
 function rnote(t){$('rnote').textContent=t;$('rnote').hidden=!t}
 // 다른 게임 최고 기록 (캣타워 안에서만 보여요). 기록은 같은 기기 저장소에서 읽어 랭킹에 올려요
-const RG=[['search','냥서치'],['pang','고양이 맞추기'],['merge','고양이 키우기'],['jump','폴짝! 캣타워'],['run','거기 서, 쥐!'],['room','고양이 방']];
+const RG=[['search','냥서치'],['pang','고양이 맞추기'],['merge','고양이 키우기'],['jump','폴짝 캣타워'],['run','거기 서, 쥐!'],['room','고양이 방']];
 const RG_UNIT={pang:'점',merge:'점',jump:'점',run:'m',room:'아늑함'};
-const RG_NOTE={run:'거기 서, 쥐! 한 판 최고 거리',pang:'고양이 맞추기 한 판 최고 점수',merge:'고양이 키우기 한 판 최고 점수',jump:'폴짝! 캣타워 스테이지 최고 점수 합계',room:'고양이 방 최고 아늑함'};
+const RG_NOTE={run:'거기 서, 쥐! 한 판 최고 거리',pang:'고양이 맞추기 한 판 최고 점수',merge:'고양이 키우기 한 판 최고 점수',jump:'폴짝 캣타워 스테이지 최고 점수 합계',room:'고양이 방 최고 아늑함'};
 function gameBest(){const A=k=>P.jump&&Array.isArray(P.jump[k])?P.jump[k]:[],b2=A('b2'),j=A('best').length>b2.length?A('best').map((v,i)=>Math.max(+v||0,+b2[i]||0)):b2.map((v,i)=>Math.max(+v||0,+A('best')[i]||0));   // b2: 옛 버전이 best를 8칸으로 잘라도 남는 사본
   const n=v=>Math.max(0,Math.min(9999999,Math.floor(+v||0)));
   return{pang:n(P.pangBest),merge:n(P.mergeBest),jump:n(j.reduce((a,b)=>a+(+b||0),0)),room:n(P.room&&(P.room.best||P.room.cozy)),run:n(P.runBest)}}
@@ -3131,7 +3131,7 @@ async function renderRank(){
   if(live)rnote(RGK&&list.length?RG_NOTE[RGK]+' · 랭킹을 열 때 내 기록이 올라가요':list.length?(canWrite?'':'이 링크로 들어온 사람은 랭킹을 보기만 할 수 있어요. 내 기록은 이 기기에만 저장돼요.'):`아직 ${typeof rtab==='number'?rtab+'×'+rtab+' ':''}기록이 없어요. 첫 번째가 되어보세요!`);
 }
 // 다른 게임 칭호의 등급 (common.js의 tier와 같은 기준: 업적 보상 코인)
-const GTT={};Object.entries({common:'거실 산책냥|상자 신입냥|새내기 우체부|새내기 선수|맞추기 입문|키우기 입문|등반 입문|첫 100m|첫 인테리어',uncommon:'창고 입주냥|별 줍는 냥|창가 단골냥|별사탕 수집냥|반짝 메달|다락방 창문|골목 길잡이|별 모으는 발|버릇 관찰가|고양이 저금통|콤보 메이커|2천점 돌파|천점 돌파|턱시도 육성가|거실 정복자|등반 단골|골목 러너|아늑한 방 주인',rare:'택배 언박싱냥|중층 거주묘|생선 배달부|피버 중독냥|다락방 탐험가|털실 해방냥|피버 단골냥|연쇄 요정|먼지 털이꾼|지붕 위 산책가|별 줍는 고양이|동네 대표 선수|묘기 고양이|생선 부자|이야기 친구|맞추기 단골|폭발 전문가|꾸준한 집사|3천점 돌파|별 수집가|한 발의 명수|쥐잡이 명사수|바람의 러너|생선 수집가|동네 한 바퀴|꾸준한 러너|소품 수집가|인테리어 장인|손님맞이|성실한 밥당번',epic:'먼지 사냥꾼|별자리 관찰냥|연쇄 폭죽냥|바람 타는 냥|상자 속 은하수|7천점 돌파|밤하늘 우체부|메달 진열장|지붕 너머 선수|별길 달리기|소품 창고지기|궁전의 집사|고양이 박사|단골 집사|콤보 마스터|맞추기 명인|맞추기 장인|노련한 육성가|왕을 키운 집사|베테랑 집사|생선 탈환|별빛 수집가|등반 대장|1km 러너|장거리 러너|골목의 주인|드림 하우스|만석의 방|소품 박사',legendary:'만점 클럽|캣타워 정복자|도미노 대마왕|달빛 옥상의 주인|별나라 배달왕|무지개 포물선|골목 챔피언|골목의 전설|생선 가게 큰손|인테리어 거장|귤이 전문가|불꽃놀이 장인|왕실 집사|백발백중|대륙 횡단 러너|한 달 밥당번',mythic:'백팔십 개의 별|백이십 개의 별|은하수 주인|달에 닿은 등반가|완벽한 발자국|3km 러너|꿈의 방 건축가|별빛 저택|귤이의 전기 작가|백 일의 밥그릇|폭죽의 지배자|왕국의 창시자|구름 위의 등반가|바람을 앞선 자|인테리어의 신'}).forEach(([k,v])=>v.split('|').forEach(n=>GTT[n]=k));
+const GTT={};Object.entries({common:'거실 산책냥|상자 신입냥|새내기 우체부|새내기 선수|맞추기 입문|키우기 입문|등반 입문|첫 100m|첫 인테리어|첫 하품|사원증 받은 날|편지 왔어요|오 분만 더|억 소리 나는 간식|점심엔 진심',uncommon:'창고 입주냥|별 줍는 냥|창가 단골냥|별사탕 수집냥|반짝 메달|다락방 창문|골목 길잡이|별 모으는 발|버릇 관찰가|고양이 저금통|콤보 메이커|2천점 돌파|천점 돌파|턱시도 육성가|거실 정복자|등반 단골|골목 러너|아늑한 방 주인|젤리 지문|합창 기지개|첫 이삿짐|만석 공장|창문 열어 둔 사람',rare:'택배 언박싱냥|중층 거주묘|생선 배달부|피버 중독냥|다락방 탐험가|털실 해방냥|피버 단골냥|연쇄 요정|먼지 털이꾼|지붕 위 산책가|별 줍는 고양이|동네 대표 선수|묘기 고양이|생선 부자|이야기 친구|맞추기 단골|폭발 전문가|꾸준한 집사|3천점 돌파|별 수집가|한 발의 명수|쥐잡이 명사수|바람의 러너|생선 수집가|동네 한 바퀴|꾸준한 러너|소품 수집가|인테리어 장인|손님맞이|성실한 밥당번|쥐와 아는 사이|상자가 하나 빈다|푹 자고 온 사람|조용한 조 단위|알람보다 정확한 손|밤의 우체통|백 마리의 출근길|여덟 개의 콧방울|상자째 살아요|서랍 정리 중',epic:'먼지 사냥꾼|별자리 관찰냥|연쇄 폭죽냥|바람 타는 냥|상자 속 은하수|7천점 돌파|밤하늘 우체부|메달 진열장|지붕 너머 선수|별길 달리기|소품 창고지기|궁전의 집사|고양이 박사|단골 집사|콤보 마스터|맞추기 명인|맞추기 장인|노련한 육성가|왕을 키운 집사|베테랑 집사|생선 탈환|별빛 수집가|등반 대장|1km 러너|장거리 러너|골목의 주인|드림 하우스|만석의 방|소품 박사|닳지 않는 앞발|경이로운 부스러기|주문 밀린 적 없음|주소가 여덟 개|꿈을 깨우는 사람',legendary:'만점 클럽|캣타워 정복자|도미노 대마왕|달빛 옥상의 주인|별나라 배달왕|무지개 포물선|골목 챔피언|골목의 전설|생선 가게 큰손|인테리어 거장|귤이 전문가|불꽃놀이 장인|왕실 집사|백발백중|대륙 횡단 러너|한 달 밥당번|바다만큼 구운 간식|모두의 편지함|여덟 마음을 아는 이|일흔두 장의 밤',mythic:'백팔십 개의 별|백이십 개의 별|은하수 주인|달에 닿은 등반가|완벽한 발자국|3km 러너|꿈의 방 건축가|별빛 저택|귤이의 전기 작가|백 일의 밥그릇|폭죽의 지배자|왕국의 창시자|구름 위의 등반가|바람을 앞선 자|인테리어의 신|귤이를 재운 사람|별을 걸어 둔 집'}).forEach(([k,v])=>v.split('|').forEach(n=>GTT[n]=k));
 const OLDT={"대포 입문": "등반 입문", "대포 단골": "등반 단골", "포격 대장": "등반 대장", "달에 닿은 포수": "달에 닿은 등반가", "구름 위의 포수": "구름 위의 등반가", "퐁퐁 새내기": "맞추기 입문", "퐁퐁 콤보냥": "콤보 메이커", "퐁퐁 반짝냥": "2천점 돌파", "퐁퐁 단골손님": "맞추기 단골", "퐁퐁 폭탄냥": "폭발 전문가", "퐁퐁 콤보왕": "콤보 마스터", "퐁퐁 전설냥": "맞추기 명인", "새내기 뚱냥 집사": "키우기 입문", "말랑 뚱냥": "천점 돌파", "턱시도 뚱냥 집사": "턱시도 육성가", "성실한 뚱냥 집사": "꾸준한 집사", "포동포동 뚱냥": "3천점 돌파", "통통 뚱냥 박사": "노련한 육성가", "뚱냥왕의 친구": "왕을 키운 집사", "냥슝 새내기": "등반 입문", "거실 냥슝대장": "거실 정복자", "생선 되찾은 냥슝": "생선 탈환", "별 줍는 냥슝": "별 수집가", "와르르 별빛냥": "별빛 수집가", "한 방 냥슝": "한 발의 명수", "찍찍단 천적냥": "쥐잡이 명사수", "와르르 단골냥": "등반 단골", "첫 질주": "첫 100m", "골목 질주냥": "골목 러너", "바람 가르는 질주": "바람의 러너", "질주의 전설": "1km 러너", "생선 질주 수집가": "생선 수집가", "동네 한 바퀴 질주": "동네 한 바퀴", "쉬지 않는 질주냥": "장거리 러너", "매일매일 질주": "꾸준한 러너", "방 꾸미기 새내기": "첫 인테리어", "방 물건 수집가": "소품 수집가", "포근포근 방 장인": "인테리어 장인", "꿈의 방 건축냥": "드림 하우스", "방 손님 맞이꾼": "손님맞이", "손님 북적 방": "만석의 방", "방 밥당번": "성실한 밥당번"};
 function myDoc(){const best={};SIZES.forEach(s=>{if(okT(P.best[s]))best[s]=P.best[s]});
   let top=-1;STAGES.forEach(st=>{if(!st.master&&starsOf(st.i)>0)top=st.i});
@@ -3371,7 +3371,7 @@ function openTtl(){ttlSeen=new Set(P.ttlNew||[]);P.ttlNew=[];saveP();renderTtl()
 function renderTtl(){
   const got=TT.filter(ttOwned).length;$('ttlcnt').textContent=`${got} / ${TT.length}`;
   const cur=TT_BY[P.eq.title];
-  $('ttlcur').innerHTML=`<small>지금 달고 있는 칭호</small>${cur&&ttOwned(cur)?ttlHTML(cur.name,cur.tier,1):gtHTML()||'<b style="font:400 16px Jua,sans-serif">칭호 없음</b>'}<div class="ttlbar"><i style="width:${got/TT.length*100}%"></i></div><small>모은 칭호 ${got}개 · 랭킹에서 이름 앞에 보여요</small><small>여기는 냥서치·묘한오락실 칭호예요. 다른 게임 칭호는 그 게임의 칭호 창에 있어요.<br>${[['pang','맞추기'],['merge','키우기'],['jump','캣타워'],['run','달리기'],['room','방']].map(([k,n])=>`${n}\u00a0${Object.keys(P.ach?.[k]||{}).length}개`).join(' · ')}</small>`;
+  $('ttlcur').innerHTML=`<small>지금 달고 있는 칭호</small>${cur&&ttOwned(cur)?ttlHTML(cur.name,cur.tier,1):gtHTML()||'<b style="font:400 16px Jua,sans-serif">칭호 없음</b>'}<div class="ttlbar"><i style="width:${got/TT.length*100}%"></i></div><small>모은 칭호 ${got}개 · 랭킹에서 이름 앞에 보여요</small><small>여기는 냥서치·묘한오락실 칭호예요. 다른 게임 칭호는 그 게임의 칭호 창에 있어요.<br>${[['pang','맞추기'],['merge','키우기'],['jump','캣타워'],['run','달리기'],['room','방'],['factory','공장']].map(([k,n])=>`${n}\u00a0${Object.keys(P.ach?.[k]||{}).length}개`).join(' · ')}</small>`;
   $('ttlseg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===ttlF));
   const ach=TT.filter(t=>!t.price),shop=TT.filter(t=>t.price),cl=TT.filter(ttClaimable);
   const info=$('ttlinfo');info.className='ttlinfo '+ttlF;
@@ -3689,7 +3689,7 @@ async function gSyncStart(){
 const syGet=u=>{try{const s=JSON.parse(localStorage.getItem(KEY+'-sy')||'null');return s&&s.u===u?s:{}}catch(e){return{}}};
 const sySet=(u,at,p)=>{try{localStorage.setItem(KEY+'-sy',JSON.stringify({u,at,p}))}catch(e){}};
 const syClear=()=>{try{localStorage.removeItem(KEY+'-sy')}catch(e){}SY.ask=null;SY.hold=SY.off=false;closeModal('sym')};
-const isNew=()=>!(P.solved|0)&&!(P.pangPlays|0)&&!(P.mergePlays|0)&&!(P.runPlays|0)&&!(P.jump?.plays|0)&&!Object.values(P.gst||{}).some(g=>g?.n>0);
+const isNew=()=>!(P.solved|0)&&!(P.pangPlays|0)&&!(P.mergePlays|0)&&!(P.runPlays|0)&&!(P.jump?.plays|0)&&!P.factory?.k&&!Object.values(P.gst||{}).some(g=>g?.n>0);
 /* 서버를 다시 읽고 올릴지, 받을지, 물어볼지 정해요. pick: 창에서 고른 것 {k:'g'|'l', at: 그때 본 서버 시각}
    결과: up 올림 · down 받음 · same 그대로 · ask 물어봄 · hold 판이 끝나면 다시 · err 연결 실패 */
 function gSync(pick){const r=SY.chain.then(()=>gSyncOne(pick)).catch(()=>'err');SY.chain=r;return r}
@@ -3715,7 +3715,7 @@ async function gSyncOne(pick){
   }catch(e){if(e.clash&&n<2)continue;
     if(SY.ref===ref){SY.ready=!SY.ask&&!SY.hold;syncNote('구글 계정 저장소에 연결하지 못했어요. 이 기기에는 그대로 저장돼요.')}return'err'}
 }
-const symText=(p,at)=>`코인 ${(p?.coins|0).toLocaleString()} · 푼 판 ${p?.solved|0}<br>`+(at?new Date(at).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}):'시각 모름');
+const symText=(p,at)=>`코인 ${(p?.coins|0).toLocaleString()} · 푼 판 ${p?.solved|0}${p?.factory?.k?` · 이사 ${p.factory.mv|0}번`:''}<br>`+(at?new Date(at).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}):'시각 모름');
 function symShow(q){
   if(SY.ask!==q)return;
   const m=topModal();if(SVC&&!svcArmed||m&&m.id!==SVC_M){setTimeout(symShow,500,q);return}   // 다른 창이 닫힌 뒤에
@@ -4050,7 +4050,12 @@ $('adsend').onclick=async()=>{
 
 /* ---------- 업데이트 소식 (새 소식은 맨 위에 추가하고 v를 바꿔요) ---------- */
 const NOTES=[
-  {v:'2026-12-25d',t:'🐾 고양이 대포가 「폴짝! 캣타워」로 바뀌었어요',items:[
+  {v:'2026-12-25e',t:'💤 새 게임 「낮잠 공장」이 문을 열었어요',items:[
+    '고양이 직원들이 <b>자면서도 간식을 만들어요</b>. 푹 재웠다가 톡 깨우면 간식이 와르르 쏟아져요.',
+    '손가락으로 쓱 훑으면 <b>여러 마리를 이어서</b> 깨울 수 있어요. 점심 종이 울리면 모두 배불러서 꿀잠에 들어요.',
+    '게임을 꺼 둬도 <b>8시간까지</b> 간식이 쌓여요. 쉬는 동안에는 절반 속도로 만들어요.',
+    '공장이 커지면 새 동네로 이사해요. 한 번 연 뒤에는 인터넷이 잠깐 끊겨도 할 수 있어요.']},
+  {v:'2026-12-25d',t:'🐾 고양이 대포가 「폴짝 캣타워」로 바뀌었어요',items:[
     '이제 대포 대신 고양이가 <b>직접 뛰어요</b>. 뒤로 끌면 몸을 웅크리고, 놓으면 폴짝! 선반에서 선반으로 꼭대기까지 올라가요.',
     '발판이 <b>캣타워 선반</b>으로 바뀌고 숨숨집과 방울 장난감이 달렸어요.',
     '조작과 스테이지, 별과 최고 기록은 그대로예요. 대포가 들어간 칭호는 「등반 입문」처럼 이름만 바뀌었어요.']},
@@ -4225,7 +4230,7 @@ setTimeout(()=>{
 
 /* ---------- 게임방: 다른 게임 (지금은 시험판에서만 보여요) ---------- */
 const GAMES_ON=HUB;   // 캣타워(게임 고르는 화면)로 가는 버튼
-if(GAMES_ON){const t=$('tpang');t.hidden=false;t.querySelector('b').textContent='묘한오락실';t.querySelector('small').textContent='고양이 게임 5개 더';t.onclick=()=>{try{saveP()}catch(e){}NY.goHome()}}
+if(GAMES_ON){const t=$('tpang');t.hidden=false;t.querySelector('b').textContent='묘한오락실';t.querySelector('small').textContent='고양이 게임 6개 더';t.onclick=()=>{try{saveP()}catch(e){}NY.goHome()}}
 if(BETA){const b=document.createElement('div');b.className='betabar';b.textContent='🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요';document.body.append(b)}
 /* ---------- 캣타워 창 모드 ---------- */
 let svcArmed=false;
@@ -4266,10 +4271,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   ef2a2d2bc3 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   a00d8da028 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='ef2a2d2bc3',BASE='../';let last=0,skip='',bar=null;
+  const VER='a00d8da028',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

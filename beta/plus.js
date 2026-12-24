@@ -170,20 +170,20 @@ function game(P,c,x,g,lost){const S=st(P),q=sum(P),R={bc:0,bx:0,gift:null,why:[]
     const w=S.on,tk=k=>(w[k]|0)>0&&(w[k]--,w[k]||delete w[k],true);
     if(g===todayGame()&&(S.d.tg|0)<TODAY_N&&c>0&&!lost){S.d.tg=(S.d.tg|0)+1;pc+=TODAY_X*100;px+=TODAY_X*100;R.why.push('오늘의 게임')}
     // 진 판(lost)이나 코인이 없는 판에는 아이템을 쓰지 않아요 (경험치 책은 경험치를 10 넘게 받으면 써요)
-    if(!lost&&(c>0||x>=10)){const pt=c>0&&tk('party')?50:0,c2=c>0&&tk('coin2')?100:0,x2=x>0&&tk('xp2')?100:0;pc+=Math.max(pt,c2);px+=Math.max(pt,x2);if(pt)R.why.push('파티');if(c2||x2)R.why.push('두 배')}
-    if(scored)tk('score')}
+    if(g!=='factory'&&!lost&&(c>0||x>=10)){const pt=c>0&&tk('party')?50:0,c2=c>0&&tk('coin2')?100:0,x2=x>0&&tk('xp2')?100:0;pc+=Math.max(pt,c2);px+=Math.max(pt,x2);if(pt)R.why.push('파티');if(c2||x2)R.why.push('두 배')}
+    if(scored&&g!=='factory')tk('score')}
   scored=false;
   // 작은 보너스도 버려지지 않게 소수점은 모아 뒀다가 줘요. 여러 보너스가 겹쳐도 기본의 1.5배, 코인은 100개까지만 더 받아요
   const fc=S.fc+Math.min(COINX,c*Math.min(EXTRA[0],pc/100)),fx=S.fx+x*Math.min(EXTRA[1],px/100);R.bc=Math.floor(fc+1e-6);R.bx=Math.floor(fx+1e-6);S.fc=+(fc-R.bc).toFixed(3);S.fx=+(fx-R.bx).toFixed(3);
   if(g!=='room'&&c+x>0){
     for(const m of[S.d,S.w]){m.n=(m.n|0)+1;m.g[g]=(m.g[g]|0)+1;m.c=(m.c|0)+c+R.bc;m.x=(m.x|0)+x+R.bx}
     S.tot.n=(S.tot.n|0)+1;
-    const now=Date.now(),luck=(S.on.luck|0)>0;
+    const now=Date.now(),luck=g!=='factory'&&(S.on.luck|0)>0;
     if(c>0&&Math.abs(now-(S.gt||0))>20000){S.gt=now;S.gp=(S.gp|0)+1;if(luck&&!--S.on.luck)delete S.on.luck;   // 너무 짧은 판을 되풀이해서는 상자가 안 나와요
       if(S.gp>=GPITY||Math.random()*100<GP*(luck?2:1)){S.gp=0;S.tot.gift=(S.tot.gift|0)+1;R.gift=giveGift(P,S,GIFT.game)}}}
   return R}
 /* ---------- 임무 ---------- */
-const GN={search:'냥서치',pang:'고양이 맞추기',merge:'고양이 키우기',jump:'폴짝! 캣타워',run:'거기 서, 쥐!'},
+const GN={search:'냥서치',pang:'고양이 맞추기',merge:'고양이 키우기',jump:'폴짝 캣타워',run:'거기 서, 쥐!'},
   MA=[['n',4,'아무 게임이나 4판 하기',50],['c',150,'게임에서 코인 150개 벌기',60],['x',120,'게임에서 경험치 120 모으기',50],['n',6,'아무 게임이나 6판 하기',70]],
   MB=[['g:pang',2],['g:merge',1],['g:jump',2],['g:run',2],['g:search',1]].map(([k,n])=>[k,n,`${GN[k.slice(2)]} ${n}판 하기`,50]),
   MC=[['kinds',2,'서로 다른 게임 2가지 하기',40],['tg',1,'오늘의 게임 한 판 하기',40],['kinds',3,'서로 다른 게임 3가지 하기',70],['tg',3,'오늘의 게임 3판 하기',70]],
@@ -227,7 +227,7 @@ const art=(a,vb='0 0 48 48')=>`<svg viewBox="${vb}" aria-hidden="true">${a}</svg
    NYP.end({game,kind:'win'|'over',title,sub,
      stars:0~3|null, score:숫자(보너스 전 점수. 글자를 주면 그대로 보여요)|null, scoreLabel:'점수', unit:'점', best:이전 최고(숫자), isNew:true|false, low:true(작을수록 좋은 기록), note:'기록 문구를 직접 쓸 때', score2:NYP.score 결과,
      rows:[[이름,값,{hot:true}]] 또는 [{k,v,hot}], coins,xp(보너스 전), res:NY.reward 결과,
-     goal:{text,done}, next:{text,now,max}, extra:'짧은 덧붙임 HTML', buttons:[{id,text,main,on,keep}], onclose})
+     goal:{text,done}, next:{text,now,max}, extra:'짧은 덧붙임 HTML', line:'짝꿍이 할 말(없으면 무작위)', buttons:[{id,text,main,on,keep}], onclose})
    단추를 누르면 창을 닫고 on()을 불러요 (keep:true면 안 닫아요). 화면을 누르면 연출을 건너뛰어요. 뒤로가기는 onclose, 없으면 마지막 단추 */
 const LINES={win:['역시 우리 집사!','봤지? 우리가 해냈어!','한 판만 더 할래?','나 지금 꼬리 섰어!'],rec:['신기록이야, 신기록!','오늘 우리 전설이다!','이거 자랑해도 돼?'],over:['괜찮아, 옆에 있을게','거의 다 왔었어!','다음엔 꼭 되겠다','간식 먹고 다시 하자']};
 let E=null;
@@ -285,7 +285,7 @@ function end(q){css();closeEnd();
       passed(tot)}
     await stars;
     if(rec){await W(120);stamp(f('.stp'));mood('pop');hop(30);if(!skip)setTimeout(()=>{if(!gone){const a=f('.stp');if(a)conf(26,...at(a))}},180);await W(420)}
-    show(f('.cm .h'));say(pick(rec?LINES.rec:win?LINES.win:LINES.over));if(!skip)NY.meow&&NY.meow(mateOf(P),wow?.7:.45);
+    show(f('.cm .h'));say(q.line||pick(rec?LINES.rec:win?LINES.win:LINES.over));if(!skip)NY.meow&&NY.meow(mateOf(P),wow?.7:.45);
     for(const w of fa('.rw')){show(w,w.classList.contains('hot'));if(w.classList.contains('hot')){snd([[784,0,.1],[1175,.05,.22]]);if(!skip)quake(3);await W(180)}else{snd([[587,0,.05,.05]]);await W(70)}}
     if(f('.gs')){show(f('.gs'));snd([[1865,.1,.06],[2794,.14,.18]]);
       const x1=NY.xpInfo(P.xp),x0=NY.xpInfo(Math.max(0,(P.xp|0)-xAll)),s=f('.xb s'),w=v=>s.style.transform=`scaleX(${v/100})`;f('.lv').textContent='Lv.'+x0.L;w(x0.pct);show(f('.xb'));show(f('.wy'));
@@ -335,7 +335,7 @@ function css(){if(document.getElementById('nypluscss'))return;const s=$c('style'
 #nye .stg{flex:0 1 auto;position:relative;display:grid;justify-items:center;margin-top:2px}
 #nye .mt{position:relative;width:min(168px,25vh);transform-origin:50% 100%;margin-bottom:-11px;z-index:2;filter:drop-shadow(0 5px 0 #0002)}#nye .mt svg{width:100%;height:auto}
 #nye .sts{display:flex;align-items:flex-end;gap:4px;height:58px;margin-bottom:-8px}#nye .sts i{width:48px;height:48px}#nye .sts .s2{width:60px;height:60px;margin-bottom:6px}#nye .sts svg{display:block;width:100%}#nye .sts i:not(.on) svg{filter:grayscale(1) brightness(.5);opacity:.32}
-#nye .bub{position:absolute;left:calc(50% + min(52px,9vh));bottom:58%;max-width:calc(50% - 46px);padding:6px 11px;border-radius:15px 15px 15px 4px;background:#fff;font:400 14.5px/1.25 Jua,sans-serif;box-shadow:0 3px 0 #0002;transform-origin:0 100%}#nye .sts~.bub{bottom:auto;top:60px}
+#nye .bub{position:absolute;left:calc(50% + min(52px,9vh));bottom:58%;max-width:max(92px,calc(50% - 46px));padding:6px 11px;border-radius:15px 15px 15px 4px;background:#fff;font:400 14.5px/1.25 Jua,sans-serif;box-shadow:0 3px 0 #0002;transform-origin:0 100%}#nye .sts~.bub{bottom:auto;top:60px}
 #nye .h{visibility:hidden}#nye .rw.h,#nye .xb.h{visibility:visible;opacity:.45}#nye .rw.h>*,#nye .xb.h>*{visibility:hidden}#nye .gs.h,#nye .lu.h,#nye .gf.h{visibility:visible;opacity:.45}#nye .gs.h .g>*,#nye .lu.h>*,#nye .gf.h>*{visibility:hidden}#nye .lu.h,#nye .gf.h{background:#f1ebe2;box-shadow:none}
 #nye .pn{position:relative;flex:0 1 auto;min-height:0;display:flex;border-radius:26px;background:#fffaf1;box-shadow:0 0 0 5px var(--f1,#e0a45c),0 0 0 8px #2a1608,0 14px 26px #0004}
 #nye .pi{flex:1;overflow:auto;overscroll-behavior:contain;padding:13px 14px 12px;display:grid;gap:8px;align-content:start;scrollbar-width:none}
@@ -347,7 +347,7 @@ function css(){if(document.getElementById('nypluscss'))return;const s=$c('style'
 #nye .stp{position:absolute;right:-3px;top:-5px;padding:4px 11px 3px;border:3.5px solid #e0243a;border-radius:12px;color:#e0243a;background:#fffaf1e6;font:400 21px/1.1 Jua,sans-serif;transform:rotate(-9deg);box-shadow:inset 0 0 0 2px #fffaf1,inset 0 0 0 3.5px #e0243a}
 #nye .bb{display:grid;gap:2px}#nye .bb u,#nye .nx u,#nye .xb u{display:block;height:10px;border-radius:5px;background:#ecdcc6;overflow:hidden}#nye .bb s,#nye .nx s{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,#ff9736,#ffc93c)}#nye .bb.ov s{background:linear-gradient(90deg,#e8366c,#a06bf0)}
 #nye .cm{margin:-3px 0 0;display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:#b0481a}#nye .cm b{font:400 16.500px/1.25 Jua,sans-serif}#nye .cm em{flex:none;font:400 13px/1.2 Jua,sans-serif;color:#80613a}#nye.rec .cm{color:#c2264f}
-#nye .rs{display:grid;grid-template-columns:1fr 1fr;gap:6px}#nye .rw{margin:0;display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:34px;padding:4px 11px;border-radius:12px;background:#f7ead6;font-size:14px;line-height:1.2}#nye .rw b{font:400 17px Jua,sans-serif;white-space:nowrap}#nye .rw.w{grid-column:1/-1}#nye .rw.hot{grid-column:1/-1;min-height:41px;background:linear-gradient(100deg,#ffd23f,#ff9ec4);box-shadow:0 0 0 2.5px #2a1608}#nye .rw.hot span{font:400 16px Jua,sans-serif}#nye .rw.hot b{font-size:24px}
+#nye .rs{display:grid;grid-template-columns:1fr 1fr;gap:6px}#nye .rw{margin:0;display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:34px;padding:4px 11px;border-radius:12px;background:#f7ead6;font-size:14px;line-height:1.2}#nye .rw b{font:400 17px Jua,sans-serif;white-space:nowrap}#nye .rw.w{grid-column:1/-1}#nye .rw.hot{grid-column:1/-1;min-height:41px;background:linear-gradient(100deg,#ffd23f,#ff9ec4);box-shadow:0 0 0 2.5px #2a1608}#nye .rw.hot span{font:400 16px Jua,sans-serif}#nye .rw.hot b{font-size:clamp(17px,5.9vw,24px)}
 #nye .gs{display:grid;grid-template-columns:1fr 1fr;gap:6px}#nye .g{display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:14px;background:#fff0c2}#nye .g.c2{background:#ebe2ff}#nye .g svg{width:34px;flex:none}#nye .g b{display:block;font:400 21px/1.05 Jua,sans-serif}#nye .g b i{font-style:normal}#nye .g small{display:block;font-size:12.5px;line-height:1.2}
 #nye .wy{margin:-3px 0 -1px;text-align:center;font-size:13px;color:#6a4a20}
 #nye .xb{display:flex;align-items:center;gap:8px;font:400 13.5px Jua,sans-serif;color:#4a2a9a}#nye .xb u{flex:1;background:#e2d8ff}#nye .xb s{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#7c4dff,#2f9bff);transform-origin:0 50%;transition:transform .32s ease-out}#nye .xb em{font-style:normal;min-width:52px;text-align:right}
@@ -365,7 +365,7 @@ function css(){if(document.getElementById('nypluscss'))return;const s=$c('style'
 .f-star>.fb{background:radial-gradient(circle,#ffe27a 1.8px,transparent 2.4px) 0 0/17px 17px,radial-gradient(circle,#fff 1px,transparent 1.5px) 8px 8px/13px 13px,#26307a}.f-gold>.fb{background:linear-gradient(115deg,#ffe98a,#e09b00 22%,#fff6c4 38%,#ffc21f 56%,#b87400 74%,#ffe98a)}
 .f-aurora>.fb{background:linear-gradient(100deg,#5cf0c0,#4cc8ff,#9b7bff,#ff7ad0,#ffd84a,#5cf0c0) 0 0/300% 100%;animation:nyeA 6s linear infinite}@keyframes nyeA{to{background-position:-300% 0}}
 @media(max-height:720px){#nye .mt{width:min(116px,18vh)}#nye .sts~.bub{top:50px}#nye .sts{height:48px}#nye .sts i{width:40px;height:40px}#nye .sts .s2{width:50px;height:50px}#nye .nm{font-size:44px}#nye .pi{gap:6px;padding:10px 12px}#nye h2{font-size:28px}#nye .bs{margin-top:17px}#nye .bs button{min-height:48px}}
-@media(orientation:landscape) and (max-height:540px){#nye .in{width:min(760px,100%);display:grid;grid-template-columns:210px 1fr;gap:4px 18px;align-items:center}#nye .pn{grid-column:2;grid-row:1/3;max-height:calc(100dvh - 90px)}#nye .bs{grid-column:2;margin-top:8px}}
+@media(orientation:landscape) and (max-height:540px){#nye .mt:first-child~.bub{left:calc(50% + 11px)}#nye .in{width:min(760px,100%);display:grid;grid-template-columns:210px 1fr;gap:4px 18px;align-items:center}#nye .pn{grid-column:2;grid-row:1/3;max-height:calc(100dvh - 90px)}#nye .bs{grid-column:2;margin-top:8px}}
 @media(prefers-reduced-motion:reduce){.nyt,.nyt::after,.nymate g,.nymate .eye,#nye *,#nyx *{animation:none!important;transition:none!important}}
 #nyx{position:fixed;inset:0;z-index:9200;display:none;place-items:center;background:#2a1608a6;padding:10px;color:#2a1608;font:15px/1.4 "Gowun Dodum",system-ui,sans-serif;word-break:keep-all;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#nyx.on{display:grid}#nyx button{all:unset;box-sizing:border-box;cursor:pointer}#nyx button:focus-visible{outline:3px solid #7c4dff;outline-offset:2px}#nyx h3{margin:14px 2px 8px;font:400 17px/1.2 Jua,sans-serif}
 #nyx .c{place-items:stretch;place-content:normal;width:min(460px,100%);height:min(780px,calc(100dvh - 24px));display:flex;flex-direction:column;overflow:hidden;background:#fff3e2;border-radius:26px;box-shadow:0 0 0 4px #e0a45c,0 0 0 7px #2a1608,0 18px 40px #0007}
@@ -394,7 +394,7 @@ function css(){if(document.getElementById('nypluscss'))return;const s=$c('style'
 @media(max-height:700px){#nyx .mw{width:104px}#nyx .bk{height:38px}#nyx .ch{margin:3px 0}#nyx .dt{padding:7px 12px 9px}#nyx .dt small{display:none}}@media(max-width:380px){#nyx .b{padding:4px 8px;font-size:15px}#nyx .ub .b{min-width:68px}#nyx .tb button{font-size:14.500px}}
 `;document.head.append(s)}
 /* ---------- 상점·꾸미기 창 (한 창에 탭 다섯 개) ---------- */
-const TABS=[['mate','짝꿍'],['wear','장신구'],['pet','펫'],['use','아이템'],['more','더보기']],GL=[['search','냥서치','도구·고양이 옷·음악'],['pang','고양이 맞추기','시간·힌트·폭죽'],['merge','고양이 키우기','망치·바꾸기·흔들기'],['jump','폴짝! 캣타워','조준·폭탄·연장'],['run','거기 서, 쥐!','방패·자석·이어달리기'],['room','고양이 방','가구와 소품']];
+const TABS=[['mate','짝꿍'],['wear','장신구'],['pet','펫'],['use','아이템'],['more','더보기']],GL=[['search','냥서치','도구·고양이 옷·음악'],['pang','고양이 맞추기','시간·힌트·폭죽'],['merge','고양이 키우기','망치·바꾸기·흔들기'],['jump','폴짝 캣타워','조준·폭탄·연장'],['run','거기 서, 쥐!','방패·자석·이어달리기'],['factory','낮잠 공장','콧방울·모자·잠옷'],['room','고양이 방','가구와 소품']];
 let X=null;
 const cur=()=>{const P=load();return{P,S:st(P)}},coinI='<i class="cn"></i>',pct=v=>`+${v}%`,
   slotOf=id=>IT[id].s,wearIds=s=>Object.keys(IT).filter(id=>s==='pet'?IT[id].s==='pet':IT[id].s!=='pet');
@@ -414,7 +414,7 @@ function drawX(top){const{P,S}=cur(),c=X.c,t=X.tab,old=c.querySelector('.bd'),ke
       ft=`<div class="dt"><div><b>${it.n}</b> <span class="lvl">${lv?`${lv}단계`:RKO[it.r]}</span><small>${it.d}</small><p>${KKO[it.k]} <b>${pct(val(i,lv||1))}</b>${lv&&!max?` → 다음 단계 <b>${pct(val(i,lv+1))}</b>`:max?' · 끝까지 강화했어요':''}</p></div><div class="bb2">${lv?B('wear',i,on?'벗기':'입히기',on?'':'g'):''}${max?'':it.only&&!lv?`<span class="on1">${it.only}</span>`:B('buy',i,`${lv?'강화':'사기'} ${coinI}${num(cost)}`,'m',P.coins<cost)+B('shard',i,`조각 ${sh}개로`,'s',S.sh<sh)}</div></div>`}}
   if(t==='use'){const f=(id,it)=>{const n=S.inv[id]|0,on=S.on[id]|0;return`<div class="ur"><span class="ua">${art(it.a)}</span><div><b>${it.n}</b><small>${it.t}</small><em>${on?`켜졌어요 · 남은 판 ${on}`:`가진 것 ${n}개`}</em></div><div class="ub">${n?it.on?`<button type="button" class="b g" data-x="on" data-v="${id}">켜기</button>`:it.open?`<button type="button" class="b g" data-x="open" data-v="${id}">열기</button>`:'':''}<button type="button" class="b m${P.coins<it.p?' off':''}" data-x="ubuy" data-v="${id}">${coinI}${it.p}</button></div></div>`};
     const od=T=>`<ul>${T.map(r=>`<li><span>${r.t}</span><b>${r.p}%</b></li>`).join('')}</ul>`;
-    h=`<p class="nt">여섯 게임이 같이 쓰는 아이템이에요. 놀기 전에 켜 두면 다음 판에 저절로 쓰여요.</p>${Object.entries(USE).map(([k,v])=>f(k,v)).join('')}
+    h=`<p class="nt">게임이 같이 쓰는 아이템이에요. 놀기 전에 켜 두면 다음 판에 저절로 쓰여요. 고양이 방과 낮잠 공장에서는 안 쓰여요.</p>${Object.entries(USE).map(([k,v])=>f(k,v)).join('')}
     <button type="button" class="ow" data-x="odds" aria-expanded="${X.odds}">상자에서 나오는 것과 확률 ${X.odds?'접기':'보기'}</button>${X.odds?`<div class="od"><h3>한 판이 끝나고 나오는 선물 상자</h3><p>코인을 받는 판마다 ${GP}% (선물 부르는 방울을 켜면 ${GP*2}%), 늦어도 ${GPITY}판 안에는 꼭 나와요. 20초 안에 다시 끝난 판은 세지 않아요.</p>${od(GIFT.game)}<h3>행운 상자 · 임무 상자</h3>${od(GIFT.box)}</div>`:''}
     <p class="nt">짝꿍·오늘의 게임·두 배 아이템이 겹치면 기본의 ${EXTRA[0]*100}%까지, 코인은 한 판에 ${COINX}개까지만 더 받아요. 진짜 돈으로 사는 것은 없어요.</p>`}
   if(t==='more')h=`<div class="ur nk"><span class="ua">${art(p('M5 14H43V36H5Z','#fff',2.8)+o(13,25,4,'#ff9f4a',2)+l('M21 21h15M21 28h10',INK,2.8))}</span><div><b>닉네임 변경권</b><small>${!P.nick||P.nickAuto?'처음 정하는 이름은 무료예요':'랭킹에 보이는 이름을 한 번 바꿔요'}</small><em>지금 이름 ${esc(P.nick||'아직 없어요')} · 변경권 ${P.nickTix|0}장</em></div><div class="ub"><button type="button" class="b g" data-x="nick">이름 바꾸기</button><button type="button" class="b m${P.coins<3000?' off':''}" data-x="tix">${coinI}3,000</button></div></div>

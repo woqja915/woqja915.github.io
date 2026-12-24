@@ -52,6 +52,9 @@ body{background-color:#7cc4ff;color:var(--ink);font:16px/1.5 "Gowun Dodum",syste
 .toast{position:absolute;left:50%;top:66px;transform:translateX(-50%);z-index:3;padding:8px 16px;border-radius:16px;background:#2a1608e6;color:#fff7ef;font:400 16px/1.3 Jua,sans-serif;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis;pointer-events:none;opacity:0;transition:opacity .2s}
 .toast.on{opacity:1}
 .scene{position:fixed;inset:0;z-index:9;touch-action:none}.scene[hidden],.goal[hidden],#goal[hidden]{display:none}
+.pads{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:11px}.pad{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:88px;border-radius:22px;color:#2a1608;font:400 21px Jua,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 5px 0 #0005,inset 0 0 0 3px #2a1608}.pad b{font-weight:400}.pad svg{width:30px;height:30px}.pd{background:#8fd0ff}.pj{background:#ffc83c}.pad.dn{transform:translateY(4px);box-shadow:0 1px 0 #0005,inset 0 0 0 3px #2a1608;filter:brightness(1.1)}.pad.hl{animation:padhl .5s ease-in-out infinite alternate}@keyframes padhl{to{box-shadow:0 5px 0 #0005,inset 0 0 0 3px #2a1608,0 0 0 6px #fff}}
+@media(orientation:landscape) and (max-height:480px){.pads{display:contents}.pad{position:absolute;z-index:3;top:56px;bottom:68px;width:calc(50% - 150px);min-height:0;flex-direction:column}.pd{left:10px}.pj{right:10px}}
+@media(orientation:portrait) and (max-height:680px),(orientation:landscape) and (min-height:481px) and (max-height:680px){.pad{min-height:72px}.pads{padding-top:9px}}@media(prefers-reduced-motion:reduce){.pad.hl{animation:none;box-shadow:inset 0 0 0 3px #2a1608,0 0 0 6px #fff}}
 .tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding-top:11px}
 .tbn{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;grid-template-rows:auto auto;align-content:center;justify-items:center;row-gap:1px;min-height:56px;padding:4px 2px 5px;border-radius:14px;background:#fff7ef;color:var(--ink);font:400 clamp(13px,3.6vw,16px)/1.05 Jua,sans-serif;text-align:center;box-shadow:0 5px 0 #0d1d33;transition:transform 80ms ease-out,box-shadow 80ms ease-out}
 .tbn:not(:disabled):active{transform:translateY(4px);box-shadow:0 1px 0 #0d1d33}
@@ -204,7 +207,7 @@ kbd{white-space:nowrap;font:inherit;padding:0 5px;border-radius:5px;background:#
 <div class="tbeta" id="tbeta" hidden>🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요</div>
 <div class="tlogo">
 <div class="tshot"><h1 class="tname">거기 서, 쥐!</h1><img src="../shots/run.jpg" width="720" height="450" alt="생선을 훔쳐 담 위로 달아나는 쥐를 고양이가 쫓아가는 놀이 화면"><button class="tmate" id="tmate" type="button" aria-label="내 짝꿍 꾸미기"></button><button class="tprey" id="tprey" type="button"><canvas width="176" height="144" aria-hidden="true"></canvas><b>쫓을 상대</b></button></div>
-<p class="tsub">생선을 모을수록 가까워져요. 톡 점프, 아래로 쓱!</p>
+<p class="tsub">오른손은 점프, 왼손은 슬라이드로 쫓아가요.</p>
 <div class="tgt" id="tgt"></div>
 </div>
 <div class="twrap">
@@ -237,6 +240,7 @@ kbd{white-space:nowrap;font:inherit;padding:0 5px;border-radius:5px;background:#
 </div>
 </div>
 <div class="wrap" id="wrap"><div class="stage" id="stage"><canvas id="cv" aria-label="거기 서, 쥐! 게임 화면"></canvas><div class="fev" id="fev" aria-hidden="true"><i></i><b>생선 파티</b></div><div class="goal" id="goal"><canvas id="gface" width="60" height="60" aria-hidden="true"></canvas><span id="gtx"></span><u><i id="gbar"></i></u></div><span class="betab" id="beta" hidden>🧪 시험판</span><div class="pstrip" id="pstrip" aria-live="polite"></div><div class="toast" id="toast" role="status"></div><div id="fl"></div></div></div>
+<div class="pads" id="pads"><button class="pad pd" id="pduck" type="button" tabindex="-1" aria-label="슬라이드"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v13M6 12l6 6 6-6M5 21h14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>슬라이드</b></button><button class="pad pj" id="pjump" type="button" tabindex="-1" aria-label="점프"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V7M6 12l6-6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>점프</b></button></div>
 <div class="tools" id="tools" aria-label="아이템">
 <button class="tbn" id="ishield" type="button" data-use="shield"><span class="tic" aria-hidden="true"></span><span class="tl">방패</span><span class="bdg" id="nshield"></span></button>
 <button class="tbn" id="imagnet" type="button" data-use="magnet"><span class="tic" aria-hidden="true"></span><span class="tl">자석</span><span class="bdg" id="nmagnet"></span></button>
@@ -251,11 +255,12 @@ kbd{white-space:nowrap;font:inherit;padding:0 5px;border-radius:5px;background:#
 <div class="card">
 <h2 id="ht">게임 방법</h2>
 <div class="how3">
-<div><canvas id="hw0" aria-hidden="true"></canvas><b>톡!</b>누르면 점프해요</div>
-<div><canvas id="hw1" aria-hidden="true"></canvas><b>꾹~</b>길게 누르면 높이 뛰어요</div>
-<div><canvas id="hw2" aria-hidden="true"></canvas><b>아래로 쓱!</b>쓸면 미끄러져요</div>
+<div><canvas id="hw0" aria-hidden="true"></canvas><b>점프</b>오른쪽 단추를 눌러요</div>
+<div><canvas id="hw1" aria-hidden="true"></canvas><b>길게 점프</b>꾹 누르면 높이 뛰어요</div>
+<div><canvas id="hw2" aria-hidden="true"></canvas><b>슬라이드</b>왼쪽 단추를 누르는 동안 미끄러져요</div>
 </div>
 <p class="hnote">생선 도둑이 담 위로 달아나요. 생선을 모을수록 가까워지고, <b>12개</b>를 모으면 잡아서 <b>생선 파티</b>가 열려요. 많이 잡으면 쫓을 상대가 늘어요.</p>
+<p class="hnote">단추 대신 화면을 톡 누르거나 아래로 쓸어도 돼요.</p>
 <p class="hnote">높이 뛰면 <b>윗길</b>에 올라가요. 장애물이 적고 생선이 많아요. 달리다 보면 골목마다 친구가 기다려요.</p>
 <ul class="hlist" id="hitems"></ul>
 <p class="hnote">주운 생선은 그대로 묘한오락실 코인이 돼요. (PC: <kbd>스페이스</kbd> 점프 · <kbd>↓</kbd> 미끄러지기)</p>
@@ -564,20 +569,22 @@ const KIND={
   box2:  {need:'jump',a:[38,22],b:[78,38]},
   stack: {need:'high',a:[24,50],b:[36,74]},
   bird:  {need:'duck',a:[32,18],b:[32,18],y0:32},
-  balloon:{need:'duck',a:[28,34],b:[28,34],y0:32}
+  balloon:{need:'duck',a:[28,34],b:[28,34],y0:32},
+  sign:  {need:'duck',a:[40,84],b:[46,84],y0:32},   // 가게 간판: 높아서 꼭 미끄러져야 해요
+  line:  {need:'duck',a:[80,70],b:[150,70],y0:32}    // 빨래줄: 길게 미끄러져요
 };
 const RECOV={jump:.42,high:.66,duck:.42},snap=x=>Math.ceil(x/.2-1e-6)*.2;   // 지나간 뒤 다시 움직일 때까지, 0.2초 격자(음악 8분음표)
 
 /* 도전 코스 30개: 씨앗이 정해져 늘 같은 길이에요. [이름, 씨앗, 길이 m, 생선 목표, 셋째 별(w 싹쓸이·p 파티·g 황금 생선·s 트램펄린), 몇 번, 금메달 점수]
    다섯 코스마다 새로운 것: 기본 → 황금 생선 → 트램펄린 → 참새 떼·물웅덩이 → 빠른 골목 → 모두 섞기 */
-const CRS=[['첫 산책',1,120,8,'w',2,3000],['생선 가게 앞',2,140,29,'w',4,5500],['빵 굽는 아침',3,165,19,'p',1,3500],['우체통 모퉁이',4,190,25,'w',4,5500],['놀이터 한 바퀴',5,220,26,'p',1,6000],
-  ['시장 입구',6,180,46,'g',1,6500],['과일 가게 골목',7,205,16,'w',2,3500],['황금 생선 소문',8,230,60,'g',1,8000],['떡집 할머니',9,255,30,'p',1,4500],['시장 대잔치',10,300,69,'g',1,9000],
-  ['빨래 널린 날',11,210,58,'s',2,10000],['트램펄린 마당',12,235,56,'w',6,10500],['이불 위로 통통',13,260,109,'s',2,20000],['바람 부는 옥상',14,290,99,'p',2,20000],['지붕 끝까지',15,340,123,'s',3,21000],
-  ['불 켜진 골목',16,220,32,'w',4,9500],['참새 떼 소동',17,245,49,'p',2,7500],['물웅덩이 길',18,270,45,'w',5,7000],['쌓인 상자 탑',19,300,44,'p',1,6000],['풍선 아저씨',20,350,30,'w',3,4000],
-  ['비 갠 아침',21,280,36,'w',4,5000],['무지개 지름길',22,310,41,'p',1,6000],['젖은 돌담길',23,340,44,'w',5,6500],['번개 배달부',24,380,42,'p',2,10000],['빗속의 전력질주',25,430,47,'w',5,7000],
-  ['별밤 준비 운동',26,320,74,'w',7,15000],['달빛 시장',27,360,68,'s',2,12000],['반딧불 마당',28,410,85,'p',2,15500],['은하수 직선로',29,460,88,'s',3,15500],['골목 챔피언',30,550,82,'g',1,20000]].map(([n,s,len,fish,g3,k3,ms],i)=>{const q=Math.floor(i/5);return{i,n,s,len,fish,g3,k3,ms,z:[0,1,2,3,4,5][q],gold:q===1||q===5,spring:q===2||q===5,mix:q===3?[{bird:6,balloon:3,box:2,stack:1},{puddle:6,pot:2,box:2,bird:1},{stack:5,box2:3,bird:3},{bird:5,puddle:5},{balloon:5,stack:3,puddle:3}][i%5]:null,t0:q===4?18+(i%5)*5:q===5?10+(i%5)*4:0}});
+const CRS=[['첫 산책',1,120,23,'w',2,3000],['생선 가게 앞',2,140,25,'w',4,5500],['빵 굽는 아침',3,165,20,'p',1,3500],['우체통 모퉁이',4,190,38,'w',4,5500],['놀이터 한 바퀴',5,220,49,'p',1,6000],
+  ['시장 입구',6,180,40,'g',1,6000],['과일 가게 골목',7,205,33,'w',2,3500],['황금 생선 소문',109,230,48,'g',1,7000],['떡집 할머니',9,255,57,'p',1,4500],['시장 대잔치',10,300,58,'g',1,9000],
+  ['빨래 널린 날',11,210,80,'s',2,10000],['트램펄린 마당',12,235,65,'w',6,10500],['이불 위로 통통',13,260,81,'s',2,19000],['바람 부는 옥상',14,290,63,'p',2,15000],['지붕 끝까지',15,340,113,'s',3,21000],
+  ['불 켜진 골목',16,220,67,'w',4,9500],['참새 떼 소동',17,245,43,'p',2,7000],['물웅덩이 길',18,270,62,'w',5,7000],['쌓인 상자 탑',19,300,53,'p',1,6000],['풍선 아저씨',20,350,57,'w',3,4000],
+  ['비 갠 아침',21,280,68,'w',4,5000],['무지개 지름길',22,310,72,'p',1,6000],['젖은 돌담길',23,340,59,'w',5,6500],['번개 배달부',24,380,36,'p',2,7500],['빗속의 전력질주',25,430,109,'w',5,7000],
+  ['별밤 준비 운동',26,320,88,'w',7,15000],['달빛 시장',27,360,94,'s',2,12000],['반딧불 마당',28,410,79,'p',2,15500],['은하수 직선로',29,460,98,'s',3,15500],['골목 챔피언',30,550,134,'g',1,20000]].map(([n,s,len,fish,g3,k3,ms],i)=>{const q=Math.floor(i/5);return{i,n,s,len,fish,g3,k3,ms,z:[0,1,2,3,4,5][q],gold:q===1||q===5,spring:q===2||q===5,mix:q===3?[{bird:6,balloon:3,box:2,stack:1},{puddle:6,pot:2,box:2,bird:1},{stack:5,box2:3,bird:3},{bird:5,puddle:5},{balloon:5,stack:3,puddle:3}][i%5]:null,t0:q===4?18+(i%5)*5:q===5?10+(i%5)*4:0}});
 const CCH=['동네 한 바퀴','지붕 너머','별밤 대회'],G3={w:'싹쓸이',p:'생선 파티',g:'황금 생선',s:'트램펄린'},CTIP=['생선을 주우며 끝까지 달려요','높이 뜬 황금 생선은 길게 눌러 뛰어요. 생선 5개만큼 세요','트램펄린을 밟으면 하늘 높이 통! 날아올라요','참새와 물웅덩이가 한꺼번에 나와요','처음부터 빠르게 달려요','지금까지 만난 것이 모두 나와요'];
-let crs=null,X0=0,cs={},springs=[],spN=0,fevSec=6;
+let crs=null,X0=0,cs={},springs=[],spN=0,fevSec=6,runD=true,runN=0;
 // 메달은 저장하지 않고 최고 점수로 정해요: 동·은·금·무지개
 const MDN=['','동메달','은메달','금메달','무지개 메달'],mdAt=(c,n)=>Math.round(c.ms*[0,.5,.75,1,1.2][n]/100)*100,medal=(c,v)=>[4,3,2,1].find(n=>v>=mdAt(c,n))||0;
 const gotG3=()=>crs.g3==='w'?cs.w:crs.g3==='p'?fevN:crs.g3==='g'?cs.g:cs.s;
@@ -597,20 +604,21 @@ function resetCore(s,first){
   t=0;ticks=0;catX=0;y=0;vy=0;onGround=true;plat=null;fromPlat=false;holding=false;holdT=0;jumpBuf=0;jumpQ=false;jumpAt=-9;jumpBase=0;coyT=0;cancelT=0;duckHeld=false;duckT=0;ducking=false;hiJump=false;
   obs=[];coins=[];plats=[];groups={};got=0;nextT=2;nextU=9;teach=first?0:9;nearT=0;zoneN=0;bestDone=false;met=[];
   fevG=fevT=fevN=0;result=null;paused=false;deathCause='';autoHoldT=0;autoOffAt=0;invT=0;revived=false;magT=0;boost=false;shieldOn=false;used={magnet:0,boost:0,revive:0,shield:0};
-  X0=0;springs=[];spN=0;cs={w:0,g:0,s:0,near:0,bc:0,n:0,t:-99,max:0,sc:0};
+  X0=0;springs=[];spN=0;runD=true;runN=2;cs={w:0,g:0,s:0,near:0,bc:0,n:0,t:-99,max:0,sc:0};
   if(crs){ticks=Math.round(crs.t0*60);t=ticks*DT;X0=catX=DAt(t);nextT=snap(t+2);nextU=nextT+7;teach=9}
   coinRow(t+.7,t+1.2);   // 출발하자마자 생선 4개: 일찍 끝나도 빈손은 아니에요
 }
 
 /* ---------- 길 만들기: 장애물마다 '귤이 앞에 닿는 시각 T'를 정하고, 묶음 → 쉼으로 놓아요 ---------- */
 const passTime=o=>(o.w+CW)/(vAt(o.T)+o.vb);
-function chooseKind(T){
-  if(crs&&crs.mix&&T>crs.t0+6)return pick(crs.mix);
-  if(T<9)return pick({box:5,puddle:3,pot:2});
-  if(T<22)return pick({box:4,puddle:3,pot:3,stack:2,bird:3});
-  if(T<40)return pick({box:3,box2:2,puddle:3,pot:3,stack:3,bird:4,balloon:3});
-  return pick({box:3,box2:3,puddle:3,pot:3,stack:3,bird:5,balloon:3});
-}
+// 점프(J)와 슬라이드(D)를 번갈아: 같은 동작은 두 번까지만 이어져요 (첫 판 연습은 점프부터)
+const isD=k=>KIND[k].need==='duck';
+function chooseKind(T,alt){
+  const d=alt?!runD:runN>=2?!runD:rnd()<(runD?.42:.58),M=crs&&crs.mix&&T>crs.t0+6?crs.mix:null;
+  let J={box:4,puddle:3,pot:3},D={sign:4,line:2};
+  if(T>=9){J.stack=T<40?3:4;D.bird=3;D.line=3}if(T>=22){J.box2=3;D.balloon=2}
+  if(M){const j={},q={sign:1,line:1};for(const k in M)(isD(k)?q:j)[k]=M[k];J=Object.keys(j).length?j:J;D=q}
+  const k=pick(d?D:J);runN=d===runD?runN+1:1;runD=d;return k}
 function addObs(k,T,base=0){
   const K=KIND[k],q=Math.min(1,Math.max(0,T-15)/(GROW-15)),o={id:uid++,k,need:K.need,w:K.a[0]+(K.b[0]-K.a[0])*q,h:K.a[1]+(K.b[1]-K.a[1])*q,y0:base+(K.y0||0),base,vb:0,T,ts:t,ph:rnd()*6.28,gap:99};
   if(k==='bird')o.vb=(T<22?rr(30,60):rr(60,150))*.8;
@@ -625,6 +633,7 @@ const midT=o=>o.T+(o.w+CW)/2/vAt(o.T);
 function group(A){if(crs&&crs.gold&&A.length>4&&A[0].y===18&&gid%2){const c=A[A.length>>1];c.y=152;c.v=5}const g=gid++;groups[g]={n:A.length,got:0};for(const c of A)coins.push({...c,g,got:false})}
 function coinRow(T0,T1){const n=Math.min(6,Math.floor((T1-T0)/.11));if(n<3)return;const a=DAt(T0)+CF,b=DAt(T1)+CF;group(Array.from({length:n},(_,i)=>({x:a+(b-a)*(i+.5)/n,y:18})))}
 function coinArc(o){const m=midT(o);group([-3,-2,-1,0,1,2,3].map(i=>({x:DAt(m+i*.06)+3,y:hopAt(i*.06)+20})))}
+function coinLow(o){const m=midT(o);group([-2,-1,0,1,2].map(i=>({x:DAt(m+i*.07)+3,y:14})))}   // 미끄러지며 먹는 생선
 const SPV=900,T0ok=()=>nextT>crs.t0+4;
 function chunk(){
   if(crs&&crs.spring&&T0ok()&&++spN%3===0){const T=nextT;springs.push({x:DAt(T)+CF,T,sq:0,sv:0});group([1,2,3,4,5,6,7].map(i=>{const s=.1*i;return{x:DAt(T+s)+3,y:SPV*s-GRAV*s*s/2+20}}));nextT=snap(T+2*SPV/GRAV+.75);return}
@@ -632,16 +641,16 @@ function chunk(){
   if(teach>1&&T>=nextU){                                // 윗길: 높은 점프로만 올라가요
     const Ta=T+.4,Tb=Ta+2.4+Math.floor(rnd()*4)*.2,p={id:uid++,Ta,Tb,x0:DAt(Ta),x1:DAt(Tb),k:['awning','plank','wall'][Math.floor(rnd()*3)],sq:0,sv:0};plats.push(p);
     let q=Ta+.6;
-    for(let i=0;i<2&&q<Tb-.4;i++){let k=chooseKind(q);if(k==='stack')k='box';   // 윗길 밑에는 높이 뛸 일이 없게
+    for(let i=0;i<2&&q<Tb-.4;i++){let k=chooseKind(q);if(k==='stack')k='box';if(k==='sign'||k==='line')k='bird';   // 윗길 밑에는 높이 뛸 일이 없게, 간판은 윗길에 가려서 참새로
       const o=addObs(k,q);q=snap(q+passTime(o)+RECOV[o.need]+.6-.5*d)}
     let ob=null;const r0=rnd(),r1=rnd();if(DAt(Ta)>=450*PER_M)ob=addObs(r0<.6?'box':'pot',Ta+.9+r1*(Tb-Ta-1.5),PLAT_H);
     const A=[],m=ob?midT(ob):0;for(let i=0;i<7;i++){const tt=Ta+.4+(Tb-Ta-.75)*i/6;A.push({x:DAt(tt)+3,y:PLAT_H+20+(ob&&Math.abs(tt-m)<.29?hopAt(tt-m):0)})}group(A);
     nextT=Math.max(q,snap(Tb+1.08));nextU=nextT+7+rnd()*4;return}
-  const n=T<8?1:T<30?1+(rnd()<.5):2+(rnd()<.35+.3*d);
+  const cmb=T>13&&teach>1&&rnd()<.3,n=cmb?3+Math.floor(rnd()*(T<40?2:3)):T<8?1:T<30?1+(rnd()<.5):2+(rnd()<.35+.3*d);   // cmb: 점프-슬라이드-점프를 빠르게 이어 가는 길
   for(let i=0;i<n;i++){
-    let k=chooseKind(nextT);if(teach<2&&nextT>=9){k=teach?'bird':'stack';teach++}   // 첫 판: 쌓인 상자와 참새를 먼저 만나요
-    const o=addObs(k,nextT),f0=o.T+passTime(o)+RECOV[o.need]*.6,s=i<n-1?SG[0]-SG[1]*d:SG[2]-SG[3]*d;
-    const a=rnd(),b=rnd();if(o.need!=='duck'&&a<CP[1]*cm)coinArc(o);
+    let k=chooseKind(nextT,cmb&&i>0);if(teach<2&&nextT>=9){k=teach?'bird':'stack';teach++;runD=isD(k);runN=1}   // 첫 판: 쌓인 상자와 참새를 먼저 만나요
+    const o=addObs(k,nextT),f0=o.T+passTime(o)+RECOV[o.need]*.6,s=i<n-1?cmb?.12:SG[0]-SG[1]*d:SG[2]-SG[3]*d;
+    const a=rnd(),b=rnd();if(o.need==='duck'){if(a<CP[1]*1.6*cm)coinLow(o)}else if(a<CP[1]*1.4*cm)coinArc(o);
     nextT=snap(o.T+passTime(o)+RECOV[o.need]+s*(.8+.4*rnd()));
     if(nextT-.35-f0>.4&&b<CP[0]*cm)coinRow(f0,nextT-.35)}
 }
@@ -770,7 +779,13 @@ const OL=3;
 function crate(x,a,w,h,c='#e3ad69'){ // 왼쪽 a, 바닥 0 에서 위로
   x.fillStyle=c;x.strokeStyle=INK;x.lineWidth=OL;rbox(x,a+1.5,-h+1.5,w-3,h-3,3);x.fill();x.save();x.clip();x.fillStyle='#ffffff40';x.fillRect(a,-h,w,h*.24);x.fillStyle='#2a160822';x.fillRect(a,-h*.2,w,h*.2);x.fillStyle='#fbe2ae';x.fillRect(a+w/2-w*.09,-h,w*.18,h);x.restore();x.stroke();
   x.save();x.translate(a+w/2-.5,-h*.47);const s=Math.min(w,h)*.021;fishPath(x,s);x.strokeStyle='#8a5426';x.lineWidth=3;x.stroke();x.fillStyle='#8a5426';x.fill();x.restore()}
+const CLO=['#ff9ab8','#fffdf4','#9fd8ff','#ffe07a','#b5e6a0'];
 const ART={
+  line:(x,w,h)=>{x.strokeStyle=INK;x.lineWidth=2.6;x.beginPath();x.moveTo(-w/2-6,-h-1);x.quadraticCurveTo(0,-h+7,w/2+6,-h-1);x.stroke();const m=Math.max(2,Math.round(w/34)),q=w/m;x.lineWidth=OL;
+    for(let i=0;i<m;i++){const a=-w/2+q*(i+.5),b=-h+4,z=q*.42;x.fillStyle=CLO[i%5];x.beginPath();if(i%3===1){x.rect(a-z,b,z*2,h-5);x.fill();x.stroke();x.strokeStyle='#ff9ab8';x.lineWidth=4;for(const e of[.3,.7]){x.beginPath();x.moveTo(a-z+2,b+(h-5)*e);x.lineTo(a+z-2,b+(h-5)*e);x.stroke()}x.strokeStyle=INK;x.lineWidth=OL}
+      else{x.moveTo(a-z*.6,b);x.lineTo(a+z*.6,b);x.lineTo(a+z*1.12,b+16);x.lineTo(a+z*.66,b+22);x.lineTo(a+z*.72,-1);x.lineTo(a-z*.72,-1);x.lineTo(a-z*.66,b+22);x.lineTo(a-z*1.12,b+16);x.closePath();x.fill();x.stroke()}
+      x.fillStyle='#e0a45c';for(const e of[-.5,.5]){x.fillRect(a+z*e-2,b-5,4,10)}}},
+  sign:(x,w,h)=>{x.strokeStyle=INK;x.lineWidth=3;for(const e of[-.3,.3]){x.beginPath();x.moveTo(e*w,-h);x.lineTo(e*w,-46);x.stroke()}x.lineWidth=OL;x.fillStyle='#e0457a';rbox(x,-w/2,-48,w,47,8);x.fill();x.stroke();x.fillStyle='#fffdf4';rbox(x,-w/2+5,-43,w-10,37,5);x.fill();x.save();x.translate(1,-30);drawFish(x,w*.0145,'#ff8a1f');x.restore();x.fillStyle=INK;x.font='400 12px Jua,sans-serif';x.textAlign='center';x.fillText('생선',0,-10)},
   box:(x,w,h)=>crate(x,-w*.6,w*1.2,h*1.2),   // 잘 보이게 그림만 1.2배
   box2:(x,w,h)=>{crate(x,-w/2,w*.52,h*.94,'#d99e58');crate(x,w*.02,w*.48,h)},
   stack:(x,w,h)=>{crate(x,-w/2,w,h*.52,'#d99e58');x.save();x.translate(1,-h*.5);x.rotate(.03);crate(x,-w*.47,w*.94,h*.5);x.restore()},
@@ -792,6 +807,8 @@ const balloonImg=n=>floorSpr('ball',50,92,x=>{x.translate(0,-51);x.strokeStyle=I
 function drawObs(o,x,by,tm,n){
   if(o.k==='bird'){const c=birdImg([0,1,2,1][Math.floor(tm*14+o.ph)&3],n);g.drawImage(c,x+o.w/2-c.w/2,by-o.y0+15-c.h+Math.sin(tm*7+o.ph)*1.5,c.w,c.h);return}
   if(o.k==='balloon'){const c=balloonImg(n),b=Math.sin(tm*2.2+o.ph)*2;g.drawImage(c,x+o.w/2-c.w/2,by-o.y0-b+39-c.h,c.w,c.h);return}
+  const hg=o.k==='line'||o.k==='sign';if(hg){ // 뒤에 선 기둥은 연하게: 부딪히지 않아요
+    const T=o.y0+o.h,w=o.w/2+6;g.strokeStyle=n?'#8f86c0':'#b98f63';g.lineWidth=5;g.lineCap='round';g.beginPath();for(const a of o.k==='line'?[x-6,x+o.w+6]:[x+o.w+12]){g.moveTo(a,by-2);g.lineTo(a,by-T-4)}if(o.k==='sign')g.lineTo(x+2,by-T-4);g.stroke();const c=obsImg(o.k,o.w,o.h,n);g.drawImage(c,x+o.w/2-c.w/2,by-o.y0+6-c.h,c.w,c.h);return}
   const e=o.k==='puddle'?0:6,c=obsImg(o.k,o.w+e,o.h+e*.8,n);g.drawImage(c,x+o.w/2-c.w/2,by-o.base+6-c.h,c.w,c.h);
   if(o.k==='puddle'&&!RM.matches){const r=(tm*1.2+o.ph)%1;g.globalAlpha=(1-r)*.9;g.strokeStyle='#fff';g.lineWidth=1.8;g.beginPath();g.ellipse(x+o.w*.4,by+3,o.w*(.08+r*.24),1.5+r*3.5,0,0,7);g.stroke();g.globalAlpha=1}}
 
@@ -1017,12 +1034,12 @@ function drawRunner(X,h){const k=MATE[runner],air=!onGround,fly=vt-jumpT,ld=vt-l
   if(shieldOn||tw){const c=spr('bub'+(shieldOn?1:0),104,104,x=>{const q=x.createRadialGradient(0,0,26,0,0,48);q.addColorStop(0,'#fff0');q.addColorStop(1,shieldOn?'#7cc4ff90':'#ff9fc470');x.fillStyle=q;x.beginPath();x.arc(0,0,47,0,7);x.fill();x.strokeStyle=shieldOn?'#fff':'#ffd0e0';x.lineWidth=3;x.stroke();x.lineWidth=4;x.beginPath();x.arc(0,0,38,3.6,4.5);x.stroke()});g.drawImage(c,X-50,-h-82,104,104)}
   fevUI();if(magT>0){const q=(vt/500)%1;g.strokeStyle='#ff5a6e';g.lineWidth=3;for(let i=0;i<2;i++){const e=(q+i*.5)%1;g.globalAlpha=(1-e)*.8*(magT<2&&Math.floor(vt/150)&1?.3:1);g.beginPath();g.arc(X+18,-h-30,98-e*62,-.7,.7);g.stroke()}g.globalAlpha=1}}
 /* 첫 안내: 말 대신 손가락 그림으로 */
-let hints=null;
+let hints=null,hintK='';
 // 첫 판의 '쓱' 안내를 보고 쓸면, 일찍 쓸었어도 그 장애물을 지날 때까지 미끄러져요
 const slideMin=()=>{const o=hints&&obs.find(o=>o.id===hints.swipe&&!o.gone);return o?Math.max(SLIDE_MIN,(obsX(o)+o.w-catX-CB)/(vAt(t)+o.vb)+.1):SLIDE_MIN};
-function drawHints(camX){if(!hints||E)return;for(const o of obs){const need=o.need==='jump'?'tap':o.need==='high'?'hold':'swipe';if(!hints[need]||o.gone||o.base)continue;if(hints[need]!==true&&hints[need]!==o.id)continue;const x=obsX(o)-camX,d=x-CAT_SX;if(d>vAt(t)*({tap:.6,hold:.72}[need]||1.25))continue;if(d<-10){if(d<-o.w-14)hints[need]=0;continue}hints[need]=o.id;hintAt(need,clamp(x+o.w/2,150,330),-Math.max(150,o.y0+o.h+84))}
+function drawHints(camX){if(!hints||E)return;hintK='';for(const o of obs){const need=o.need==='jump'?'tap':o.need==='high'?'hold':'swipe';if(!hints[need]||o.gone||o.base)continue;if(hints[need]!==true&&hints[need]!==o.id)continue;const x=obsX(o)-camX,d=x-CAT_SX;if(d>vAt(t)*({tap:.6,hold:.72}[need]||1.25))continue;if(d<-10){if(d<-o.w-14)hints[need]=0;continue}hints[need]=o.id;hintAt(need,clamp(x+o.w/2,150,330),-Math.max(150,o.y0+o.h+84))}
   if(hints.up){const p=plats[0];if(p&&!plat){const x=p.x0-camX,d=p.Ta-t;if(d<1.5&&d>-.1)hintAt('up',clamp(x+20,190,330),-PLAT_H-88);if(d<-.4)hints.up=0}}}
-function hintAt(k,x,y){const s={tap:'톡!',hold:'꾹~',swipe:'아래로 쓱!',up:'꾹~ 위로!'}[k],b=txt(s,27,'#e0457a','#fffdf4',6),q=(vt%700)/700;g.drawImage(b,x-b.w/2,y-b.h/2-54,b.w,b.h);
+function hintAt(k,x,y){hintK=k==='swipe'?'d':'j';const s={tap:'점프!',hold:'길게 점프!',swipe:'슬라이드!',up:'길게 점프!'}[k],b=txt(s,27,'#e0457a','#fffdf4',6),q=(vt%700)/700;g.drawImage(b,x-b.w/2,y-b.h/2-54,b.w,b.h);
   const h=spr('hand',50,54,z=>{z.fillStyle='#fff';z.strokeStyle=INK;z.lineWidth=3;const d=new Path2D('M-5 0V-14A5 5 0 0 1 5 -14V0L14 3Q19 5 18 11L15 20Q14 25 9 25H-3Q-7 25 -9 22L-17 13Q-19 9 -15 7Q-12 6 -9 9L-5 13Z');z.fill(d);z.stroke(d)});let dy=0,r=0;
   if(RM.matches){}else if(k==='tap'){dy=q<.3?-10+q*33:0;r=q>.3?(q-.3)/.7:0}else if(k==='swipe')dy=-14+Math.min(1,q*1.6)*32;else{const z=(vt%1300)/1300;dy=z<.15?-10+z*66:0;r=z>.15?.55:0}
   if(r){g.globalAlpha=k==='tap'?1-r:.9;g.strokeStyle='#e0457a';g.lineWidth=4;g.beginPath();g.arc(x,y+dy-14,8+r*18,0,7);g.stroke();g.globalAlpha=1}
@@ -1072,8 +1089,8 @@ function camStep(dt){const T=E?0:Math.max(0,y-170)*1;camY+=(T-camY)*(1-Math.exp(
    10. 넘어지는 장면: 부딪힌 것마다 달라요. 만난 친구들이 모이고 찰칵
    ===================================================================== */
 let E=null,endSeen=false;
-const GAG={box:'상자는 못 참지냥',pot:'나 꽃냥이다냥',puddle:'물은 싫다냥…',bird:'거기 내 머리다냥',balloon:'어, 난다냥?',quit:'오늘은 여기까지다냥',goal:'잡았다냥!'},gagOf=k=>k==='box2'||k==='stack'?'box':GAG[k]?k:'box';
-const WHY={box:'생선 상자',box2:'상자 더미',stack:'쌓인 상자',pot:'화분',puddle:'물웅덩이',bird:'참새',balloon:'풍선'};
+const GAG={box:'상자는 못 참지냥',pot:'나 꽃냥이다냥',puddle:'물은 싫다냥…',line:'옷이 나를 입었다냥',sign:'오늘은 쉽니다냥',bird:'거기 내 머리다냥',balloon:'어, 난다냥?',quit:'오늘은 여기까지다냥',goal:'잡았다냥!'},gagOf=k=>k==='box2'||k==='stack'?'box':GAG[k]?k:'box';
+const WHY={box:'생선 상자',box2:'상자 더미',stack:'쌓인 상자',pot:'화분',puddle:'물웅덩이',line:'빨래줄',sign:'가게 간판',bird:'참새',balloon:'풍선'};
 function endScene(cause){const T=RM.matches?800:endSeen?1100:1600,k=gagOf(cause||'quit');endSeen=true;evs=[];fxs=fxs.filter(f=>f.f!=='t');FRD=null;bgm.stop(.25);$('goal').hidden=true;
   const pl=[62,-62,112,-112,160],t1=now();E={k,t:vt,T,pan:0,h0:y,x:catX,L:met.map((f,i)=>({k:MATE[f],dx:pl[i],at:T*.34+i*T*.05}))};
   $('scene').hidden=false;$('scene').onclick=()=>{if(now()-t1>=400)showResult()};
@@ -1097,9 +1114,10 @@ function drawScene(camX,snap){const k=MATE[runner],X=E.x-camX,T=E.T,s=E.done||RM
   else if(E.k==='pot'){putCat(g,k,X,0,'sit',u<.6?'wow':'press',{sx:1+ela,sy:1-ela});const z=u<.4?0:kf((u-.4)/.6,[[0,0],[.55,1.35],[1,1]]);if(z){g.save();g.translate(X,-58*(1-ela));g.scale(z,z);const c=spr('fl1',56,56,x=>{x.strokeStyle=INK;x.lineWidth=6;x.beginPath();x.moveTo(0,26);x.lineTo(0,2);x.stroke();x.strokeStyle='#4fa04a';x.lineWidth=2.6;x.stroke();x.fillStyle='#63b858';x.strokeStyle=INK;x.lineWidth=2.4;for(const d of[-1,1]){x.beginPath();x.ellipse(d*8,16,8,4,d*-.4,0,7);x.fill();x.stroke()}flower(x,0,-7,7.5)});g.drawImage(c,-28,-46,56,56);g.restore()}
     const c=spr('soil',90,24,x=>{x.fillStyle='#8a5a3c';x.strokeStyle=INK;x.lineWidth=2.6;x.beginPath();x.ellipse(0,9,36,7,0,Math.PI,0);x.closePath();x.fill();x.stroke();x.fillStyle='#e8794c';for(const[a,b]of[[-34,8],[30,7]]){x.beginPath();x.moveTo(a-7,b+2);x.lineTo(a,b-9);x.lineTo(a+8,b+2);x.closePath();x.fill();x.stroke()}});g.drawImage(c,X-45,-17,90,24)}
   else if(E.k==='puddle'){const c=obsImg('puddle',96,5,0);g.drawImage(c,X-c.w/2,6-c.h,c.w,c.h);const w=wetImg(k),j=E.done||RM.matches?0:Math.sin(s*.09)*2.6*(s>T*.42?1:0);g.save();g.translate(X+j,0);g.scale(.78+ela,1.02-ela);g.translate(0,-FOOT);g.drawImage(w,-w.u/2,-w.u/2,w.u,w.u);g.restore();g.fillStyle='#6fc0ff';g.strokeStyle='#225a9c';g.lineWidth=1.6;for(const[a,b]of[[-22,-48],[23,-40],[-26,-18],[25,-14]]){g.beginPath();g.moveTo(X+a,b-6);g.quadraticCurveTo(X+a+5,b+1,X+a,b+3);g.quadraticCurveTo(X+a-5,b+1,X+a,b-6);g.fill();g.stroke()}}
+  else if(E.k==='line'||E.k==='sign'){putCat(g,k,X,0,'sit',u<.6?'wow':'press',{sx:1+ela,sy:1-ela});const c=E.k==='line'?spr('hatc',64,44,x=>{x.fillStyle=CLO[0];x.strokeStyle=INK;x.lineWidth=OL;x.beginPath();x.moveTo(-12,-14);x.lineTo(12,-14);x.lineTo(27,2);x.lineTo(18,9);x.lineTo(15,5);x.quadraticCurveTo(0,-2,-15,5);x.lineTo(-18,9);x.lineTo(-27,2);x.closePath();x.fill();x.stroke()}):obsImg('sign',42,84,0),d=(1-u)*(1-u)*40;if(E.k==='line')g.drawImage(c,X-32,-88-d+ela*20,64,44);else{g.save();g.translate(X,-d);g.scale(.62,.62);g.drawImage(c,0,c.h-56,c.width,56*px,-c.w/2,-50,c.w,56);g.restore()}}
   else if(E.k==='bird'){putCat(g,k,X,0,'sit',u<.5?'wow':'press',{sx:1+ela,sy:1-ela});const c=birdImg(u<.7?Math.floor(s/50)%3:2,0),b=E.done||RM.matches?0:Math.abs(Math.sin(s/110))*3;g.drawImage(c,X-c.w/2+2,-52-b-(1-u)*26-c.h+6,c.w,c.h)}
   else if(E.k==='balloon'){const h=30*u*(2-u)+(E.done||RM.matches?0:Math.sin(s/170)*4),sw=E.done||RM.matches?.06:Math.sin(s/240)*.12;g.save();g.translate(X,-h-60);g.rotate(sw);const c=balloonImg(0);g.save();g.translate(2,-22);g.scale(1.35,1.35);g.drawImage(c,-c.w/2,-c.h/2-6,c.w,c.h);g.restore();putCat(g,k,0,-62,'hang',u<.5?'wow':'pop');g.restore()}
-  if(!snap&&(s>T*.46||RM.matches)){const b=bub(GAG[E.k]),tp={box:96,pot:114,puddle:92,bird:112,balloon:172,quit:92,goal:138}[E.k],z=RM.matches||E.done?1:clamp((s-T*.46)/90,.3,1);g.save();g.translate(X,-tp);g.scale(z,z);g.drawImage(b,-b.w/2,-b.h/2,b.w,b.h);g.restore()}}
+  if(!snap&&(s>T*.46||RM.matches)){const b=bub(GAG[E.k]),tp={box:96,pot:114,puddle:92,line:112,sign:96,bird:112,balloon:172,quit:92,goal:138}[E.k],z=RM.matches||E.done?1:clamp((s-T*.46)/90,.3,1);g.save();g.translate(X,-tp);g.scale(z,z);g.drawImage(b,-b.w/2,-b.h/2,b.w,b.h);g.restore()}}
 /* =====================================================================
    11. 판 시작 · 위쪽 표시
    ===================================================================== */
@@ -1216,6 +1234,13 @@ $('wrap').addEventListener('pointerdown',e=>{if(state==='intro'){e.preventDefaul
 $('wrap').addEventListener('pointermove',e=>{if(!ptr||e.pointerId!==ptr.id||ptr.sw)return;const dy=e.clientY-ptr.y,dx=e.clientX-ptr.x;if(dy>=18&&dy>Math.abs(dx)){ptr.sw=true;duck(true,slideMin())}});   // 손을 떼지 않으면 계속 미끄러져요
 const pend=e=>{if(!ptr||e.pointerId!==ptr.id)return;const s=ptr.sw;ptr=null;release();if(s)duck(false)};
 for(const k of['pointerup','pointercancel','lostpointercapture'])$('wrap').addEventListener(k,pend);
+// 양손 엄지 단추: 왼쪽 슬라이드(누르는 동안 계속), 오른쪽 점프(길게 누르면 높이). 두 손가락을 따로 세요
+for(const[id,dn,up]of[['pjump',press,release],['pduck',()=>duck(true,slideMin()),()=>duck(false)]]){const b=$(id);let p=null;
+  b.addEventListener('pointerdown',e=>{e.preventDefault();if(state==='intro'){endIntro();return}if(p!==null||state!=='run'||paused)return;p=e.pointerId;try{b.setPointerCapture(p)}catch(_){}b.classList.add('dn');dn()});
+  const end=e=>{if(p===null||e&&e.pointerId!==undefined&&e.pointerId!==p)return;p=null;b.classList.remove('dn');up()};
+  for(const k of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(k,end);addEventListener('blur',()=>end());
+  b.addEventListener('mousedown',e=>e.preventDefault());b.addEventListener('contextmenu',e=>e.preventDefault())}
+let padK='';const padHL=k=>{if(k===padK)return;padK=k;$('pjump').classList.toggle('hl',k==='j');$('pduck').classList.toggle('hl',k==='d')};
 const upKey=k=>k===' '||k==='ArrowUp'||k==='w'||k==='W',dnKey=k=>k==='ArrowDown'||k==='s'||k==='S';
 addEventListener('keydown',e=>{const k=e.key;
   if(document.querySelector('#nyp.on,#nysvc')||NY.sound.isOpen||NYP.isOpen)return;   // 공통 창이 떠 있으면 게임 단추가 눌리지 않게
@@ -1248,7 +1273,7 @@ addEventListener('resize',fit);try{new ResizeObserver(fit).observe($('wrap'))}ca
 addEventListener('load',fit);
 // 캔버스 글자는 글꼴 조각이 늦게 오면 딴 글꼴로 구워져요 → 쓰는 글자를 미리 받고, 받은 뒤 다시 구워요
 if(document.fonts){const rebake=()=>{TX.clear();if(state==='run')bakeQ=[...BG.values()].map(c=>[c.k,c.l,1]);else BG.clear()};document.fonts.addEventListener?.('loadingdone',rebake);document.fonts.ready.then(rebake);
-  document.fonts.load('16px Jua',Object.values(GAG).join('')+ZN.join('')+SIGN.join('')+'톡꾹아래로쓱위로!~같이가냥힘내라막았다시달린윗길싹쓸이슬최고기록을넘었로켓끝+0123456789거기서,메롱Z누르면바출발잡?'+PREY.map(q=>q.n).join('')).catch(()=>{})}
+  document.fonts.load('16px Jua',Object.values(GAG).join('')+ZN.join('')+SIGN.join('')+'톡꾹아래로쓱위로!~같이가냥힘내라막았다시달린윗길싹쓸이슬최고기록을넘었로켓끝+0123456789거기서,메롱Z누르면바출발잡?슬라이드길게점프옷이나를입었오늘은쉽니생선'+PREY.map(q=>q.n).join('')).catch(()=>{})}
 
 /* =====================================================================
    14. 타이틀 화면
@@ -1278,7 +1303,7 @@ function loop(n){requestAnimationFrame(loop);
   else{vt+=dt*1000;if(!manual&&state==='run'){acc+=dt;while(acc>=DT-1e-9){tick();if(boost&&state==='run')tick();acc-=DT}}}
   pump();if(NYP.ending)return;
   fxs=fxs.filter(f=>vt-f.t<f.l);if(state==='run'){hist.push([vt,y,ducking,onGround,vy]);while(hist.length&&hist[0][0]<vt-900)hist.shift();preyStep(dt);if(ducking&&onGround&&(slideD+=dt)>.06){slideD=0;dust(catX-24,-y-2,1,.5)}bakeStep()}
-  camStep(Math.min(dt,.033));hud();updTools();draw()}
+  camStep(Math.min(dt,.033));hud();updTools();draw();padHL(state==='run'&&hints?hintK:'')}
 
 /* =====================================================================
    16. 단추 · 상점 · 칭호 · 기록 · 랭킹
@@ -1404,10 +1429,10 @@ window.__RUN={
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   3a440d4d5a 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   6ac8e071f9 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='3a440d4d5a',BASE='../';let last=0,skip='',bar=null;
+  const VER='6ac8e071f9',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

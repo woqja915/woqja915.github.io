@@ -89,7 +89,7 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 .stat{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;font:400 15px Jua,sans-serif}
 .play{padding:6px 16px;border-radius:999px;background:#2a1608;color:#fff7ef}
 .c2 .play{background:#c2185b}
-.card.soon{cursor:default}.soon .art{background:linear-gradient(150deg,#8d7fb8,#4d4275)}.soon [data-cat]{filter:brightness(0)}.card.soon:hover,.card.soon:active{transform:none;box-shadow:0 7px 0 #3a1f0b33,0 12px 24px #0002}
+.card.soon{cursor:default}.soon{flex-direction:row;margin:14px auto 0;max-width:560px}.soon .art{width:104px;aspect-ratio:auto;background:linear-gradient(150deg,#8d7fb8,#4d4275)}.soon .art svg{height:62px}.soon .body{padding:10px 14px 12px;gap:2px}.soon h2{font-size:20px}.soon h2 small{margin-left:4px;padding:1px 8px;border-radius:999px;background:#2a1608;color:#fff7ef;font-size:12.5px;vertical-align:2px}.soon p{font-size:13px;line-height:1.35;word-break:keep-all}.soon b{font:400 14px Jua,sans-serif;color:#5b4a9c}.soon [data-cat]{filter:brightness(0)}.card.soon:hover,.card.soon:active{transform:none;box-shadow:0 7px 0 #3a1f0b33,0 12px 24px #0002}
 .glv{display:flex;align-items:center;gap:8px;margin-top:6px;font:400 14px Jua,sans-serif}
 .glv b{flex:none;padding:1px 9px;border-radius:999px;color:#fff;background:#ff9f4a}
 .c2 .glv b{background:#ff5d8f}.c3 .glv b{background:#6fbf4a}
@@ -103,13 +103,10 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 .card.c6{animation-delay:.28s}
 .c6 .art{background:linear-gradient(180deg,#7cc4ff 0,#cfeaff 62%,#b9b2a6 62%)}
 .c6 .play{background:#2c6db5}.c6 .glv{color:#2c6db5}.c6 .glv b{background:#2c6db5}
-.wide{margin:0 auto;max-width:560px;width:100%;background:#fff7ef}
-@media(min-width:600px){.wide{max-width:760px;flex-direction:row}.wide .art{width:44%;height:auto;min-height:170px}}
 .c5 .art{background:linear-gradient(180deg,#fff1dc 0 64%,#d9a066 64%)}
 .c5 .art svg{height:108px;margin-top:30px}
-.c5 .play{background:#a3541a}
 .c5 .tag{background:#a3541a}
-.c5 .rlv{display:inline-block;margin-top:6px;padding:1px 10px;border-radius:999px;background:linear-gradient(135deg,#c98b5a,#e8862a);color:#fff;font:400 14px Jua,sans-serif;width:max-content}
+.c5 .glv{color:#b8641f}.c5 .glv b{background:#b8641f}
 .dot{position:absolute;top:10px;right:10px;display:flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:999px;background:#fff7efee;font:400 13px Jua,sans-serif;box-shadow:0 2px 6px #0002}
 .dot::before{content:"";width:10px;height:10px;border-radius:50%;background:#e0243a;box-shadow:0 0 0 2px #fff}
 .dot[hidden]{display:none}
@@ -132,11 +129,11 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 #htoast{position:fixed;left:50%;bottom:26px;z-index:60;transform:translate(-50%,20px);width:max-content;max-width:90vw;padding:11px 18px;border-radius:16px;background:#2a1608;color:#fff7ef;font:400 16px/1.35 Jua,sans-serif;text-align:center;opacity:0;pointer-events:none;transition:.2s}#htoast.on{opacity:1;transform:translate(-50%,0)}
 .cards{grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px}.art{flex:none;height:auto;aspect-ratio:16/11;overflow:hidden}.art svg{height:78%}.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}.art .tag,.art .dot,.art .td{z-index:2}
 .cards .body{padding:9px 12px 12px}.cards h2{font-size:20px}.cards p{font-size:13px;line-height:1.35;word-break:keep-all}.cards .stat{font-size:14px;padding-top:4px}.cards .tag{top:8px;left:8px;font-size:12.5px;padding:1px 8px}
-.cards .tg{order:-1;box-shadow:0 0 0 3px #ffd23f,0 0 0 5.5px #2a1608,0 14px 24px #0003}
+.cards .dot{top:auto;bottom:8px;right:8px}.cards .tg{order:-1;box-shadow:0 0 0 3px #ffd23f,0 0 0 5.5px #2a1608,0 14px 24px #0003}
 .td{position:absolute;left:0;right:0;bottom:0;padding:12px 10px 6px;background:linear-gradient(#2a160800,#2a1608d9 45%);color:#fff;font-size:13px;line-height:1.3;text-align:left}.td b{display:block;width:max-content;margin-bottom:3px;padding:1px 8px;border-radius:8px;background:#ffd23f;color:#2a1608;font:400 15px Jua,sans-serif}
-@media(min-width:600px){.cards{grid-template-columns:repeat(3,1fr);max-width:860px;gap:16px}.sect,.wide{max-width:860px}.wide .art{aspect-ratio:auto;min-height:210px}#vw{display:none}}
+@media(min-width:600px){.cards{grid-template-columns:repeat(3,1fr);max-width:860px;gap:16px}.sect,.soon{max-width:860px}#vw{display:none}}
 /* 휴대폰 아이콘 보기: 놀이 화면 사진 대신 그림만 작게 */
-@media(max-width:599.9px){.ico .cards{grid-template-columns:repeat(3,1fr);gap:12px 10px}.ico .card .art{aspect-ratio:1}.ico .card .art img,.ico .card .tag,.ico .card p,.ico .card .glv,.ico .card .stat,.ico .rlv{display:none}.ico .card .art svg{width:84%;height:84%;margin:0}.ico .wide{width:calc((100% - 20px)/3);margin:10px 0 0}.ico .card .dot{padding:0;background:none;box-shadow:none;font-size:0}.ico .card .body{padding:7px 4px 9px;justify-content:center}.ico .card h2{font-size:15px;line-height:1.2;text-align:center;word-break:keep-all}.ico .card .td{padding:0 0 5px;background:none;font-size:0}.ico .card .td b{margin:0 auto;padding:1px 7px;font-size:12.5px}}
+@media(max-width:599.9px){.ico .cards{grid-template-columns:repeat(3,1fr);gap:12px 10px}.ico .cards .art{aspect-ratio:1}.ico .cards .art img,.ico .cards .tag,.ico .cards p,.ico .cards .glv,.ico .cards .stat{display:none}.ico .cards .art svg{width:84%;height:84%;margin:0}.ico .cards .dot{top:8px;bottom:auto;padding:0;background:none;box-shadow:none;font-size:0}.ico .cards .body{padding:7px 4px 9px;justify-content:center}.ico .cards h2{font-size:15px;line-height:1.2;text-align:center;word-break:keep-all}.ico .cards .td{padding:0 0 5px;background:none;font-size:0}.ico .cards .td b{margin:0 auto;padding:1px 7px;font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -221,16 +218,7 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 <div class="body"><h2>골목 달리기</h2><p>뛰어넘고 달려서 더 멀리!</p>
 <div class="glv" id="l6"></div><div class="stat"><span id="s6"></span></div></div>
 </button>
-<div class="card soon">
-<div class="art"><span class="tag">개발 중</span>
-<svg viewBox="0 0 150 120" aria-hidden="true"><g opacity=".5"><g data-cat="3" data-mood="idle" transform="translate(2 42) scale(.5)"></g><g data-cat="4" data-mood="idle" transform="translate(98 42) scale(.5)"></g><g data-cat="0" data-mood="idle" transform="translate(35 22) scale(.8)"></g></g><text x="75" y="88" text-anchor="middle" font-family="Jua,sans-serif" font-size="58" fill="#ffd23f" stroke="#2a1608" stroke-width="7" stroke-linejoin="round" paint-order="stroke">?</text></svg>
-</div>
-<div class="body"><h2>신규 게임</h2><p>새로운 고양이 게임을 만들고 있어요</p><div class="stat"><span lang="en">Coming Soon</span></div></div>
-</div>
-</div>
-<section class="mis" id="mis" aria-label="임무"></section>
-<h2 class="sect">꾸미기</h2>
-<button class="card c5 wide" id="g5" type="button">
+<button class="card c5" id="g5" type="button">
 <div class="art" data-g="room"><img src="shots/room.jpg" alt="" width="720" height="450" onerror="this.remove()"><span class="tag">방 꾸미기</span><span class="dot" id="gift" hidden>선물이 와 있어요</span>
 <svg viewBox="0 0 160 120"><g stroke="#2a1608" stroke-width="2.5" stroke-linejoin="round">
 <rect x="104" y="14" width="40" height="40" rx="4" fill="#bfe6ff"/><path d="M124 14v40M104 34h40" fill="none"/><rect x="100" y="52" width="48" height="6" rx="3" fill="#e8c08f"/>
@@ -243,13 +231,20 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 
 <path d="M134 82q-3-6 2-8q5 2 2 8z" fill="#ff5d8f"/></svg>
 </div>
-<div class="body"><h2>고양이 방</h2><p>다른 게임에서 모은 코인으로 고양이 방을 꾸며요. 꾸밀수록 손님 고양이가 놀러 와요!</p>
-<span class="rlv" id="l5">방 Lv.1</span><div class="stat"><span id="s5"></span><span class="play">방 꾸미러 가기 ›</span></div></div>
+<div class="body"><h2>고양이 방</h2><p>꾸밀수록 손님 고양이가 놀러 와요</p>
+<div class="glv" id="l5"></div><div class="stat"><span id="s5"></span></div></div>
 </button>
+</div>
+<div class="card soon">
+<div class="art"><svg viewBox="0 0 150 120" aria-hidden="true"><g opacity=".5"><g data-cat="3" data-mood="idle" transform="translate(2 42) scale(.5)"></g><g data-cat="4" data-mood="idle" transform="translate(98 42) scale(.5)"></g><g data-cat="0" data-mood="idle" transform="translate(35 22) scale(.8)"></g></g><text x="75" y="88" text-anchor="middle" font-family="Jua,sans-serif" font-size="58" fill="#ffd23f" stroke="#2a1608" stroke-width="7" stroke-linejoin="round" paint-order="stroke">?</text></svg>
+</div>
+<div class="body"><h2>신규 게임 <small>개발 중</small></h2><p>새로운 고양이 게임을 만들고 있어요</p><b lang="en">Coming Soon</b></div>
+</div>
+<section class="mis" id="mis" aria-label="임무"></section>
 </div>
 </div>
 <div class="beta" id="beta" hidden>🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요</div>
-<p id="ver">베타 버전 2026.12.24.1149</p>
+<p id="ver">베타 버전 2026.12.24.1153</p>
 <script src="common.js"></script>
 <script src="plus.js"></script>
 <script src="voice.js"></script>
@@ -262,14 +257,13 @@ function show(){
   $('coins').textContent=P.coins|0;$('lv').innerHTML='<span class="lvt">종합 </span>Lv.'+x.L;
   $('xp').innerHTML=`묘한오락실 종합 Lv.${x.L} · 다음 레벨까지 ${x.need-x.cur} 경험치<div class="bar"><i style="width:${x.pct}%"></i></div>`;
   const gl=(id,k)=>{const g=NY.xpInfo((P.gxp||{})[k]|0);$(id).innerHTML=`<b>Lv.${g.L}</b><span class="bar"><i style="width:${g.pct}%"></i></span><small>${g.cur}/${g.need}</small>`};
-  gl('l1','search');gl('l2','pang');gl('l3','merge');gl('l4','jump');gl('l6','run');
+  gl('l1','search');gl('l2','pang');gl('l3','merge');gl('l4','jump');gl('l6','run');gl('l5','room');
   $('s6').textContent=(P.runBest|0)?`최고 ${(P.runBest|0).toLocaleString()}m`:'처음 해 봐요';
   const J=P.jump&&typeof P.jump==='object'?P.jump:null,s1=J&&Array.isArray(J.stars)?J.stars:[],s2=J&&Array.isArray(J.s2)?J.s2:[],st=Array.from({length:Math.max(s1.length,s2.length)},(_,i)=>Math.max(s1[i]|0,s2[i]|0));
   const jStars=st.reduce((a,b)=>a+(b|0),0),jClear=st.filter(v=>(v|0)>0).length;
   $('s4').textContent=jClear?`별 ${jStars}개 · 스테이지 ${jClear}개${J.sky|0?` · 탑 ${J.sky|0}층`:''}`:'처음 해 봐요';
   const Rm=P.room&&typeof P.room==='object'?P.room:null,d=new Date(),td=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  $('l5').textContent='방 Lv.'+NY.lvOf((P.gxp||{}).room|0);
-  $('s5').textContent=Rm&&Rm.v===1?`🛋 아늑함 ${Rm.cozy|0} · 손님 ${Object.keys(Rm.guests||{}).length}/6`:'코인으로 방을 꾸며요';
+  $('s5').textContent=Rm&&Rm.v===1?`아늑함 ${Rm.cozy|0} · 손님 ${Object.keys(Rm.guests||{}).length}/6`:'코인으로 방을 꾸며요';
   $('gift').hidden=!!(Rm&&Rm.gift===td);
   $('s3').textContent=(P.mergeBest|0)?`최고 ${(P.mergeBest|0).toLocaleString()}점`:'처음 해 봐요';
   $('s1').textContent=(P.solved|0)?`푼 퍼즐 ${P.solved|0}개`:'처음 해 봐요';
@@ -401,10 +395,10 @@ show();dot();greet();blink();addEventListener('pageshow',()=>{show();dot()});doc
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   8f90cc47b1 이 화면의 버전, ./ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   501b1a24af 이 화면의 버전, ./ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='8f90cc47b1',BASE='./';let last=0,skip='',bar=null;
+  const VER='501b1a24af',BASE='./';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

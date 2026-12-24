@@ -1044,7 +1044,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <div class="modal" id="cpm" role="dialog" aria-modal="true" aria-labelledby="cpt">
 <div class="card center">
 <h2 id="cpt">쿠폰 입력</h2>
-<p>받은 쿠폰 코드를 넣으면 선물을 받아요. 쿠폰 하나는 한 사람이 한 번만 쓸 수 있어요.</p>
+<p>받은 쿠폰 코드를 넣으면 선물을 받아요. 구글 계정을 연결해야 쓸 수 있고, 쿠폰 하나는 구글 계정마다 한 번만 받아요.</p>
 <input id="cpcode" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: NYANG2027" style="width:100%;font:400 20px Jua,sans-serif;text-align:center;letter-spacing:.08em;padding:12px;border-radius:14px;border:2px solid #2a160833;background:light-dark(#fff,#1d1530);color:inherit;text-transform:uppercase">
 <div class="tools" style="grid-template-columns:1fr 1fr;margin-top:12px">
 <button class="btn" id="cpclose" type="button" style="background:#2a160814;color:inherit">닫기</button>
@@ -3890,21 +3890,27 @@ async function fsList(path){let all=[],pt='';do{const j=await fsReq('GET',path,n
 
 /* 쿠폰 쓰기 */
 const cpNorm=v=>(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,20);
+// 쿠폰은 구글 계정마다 한 번이에요. 탈퇴했다 다시 와도 같은 값: 구글 계정 번호의 SHA-256 (firestore.rules의 gKey와 같아야 해요)
+async function cpKey(){
+  const id=jwtOf((await fbAuth()).tok).firebase?.identities?.['google.com']?.[0];if(!id)throw new Error('google');
+  return[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id)))].map(b=>b.toString(16).padStart(2,'0')).join('')}
 $('ocpn').onclick=()=>{$('cpcode').value='';openModal('cpm');setTimeout(()=>$('cpcode').focus(),50)};
 $('cpclose').onclick=()=>closeModal('cpm');
 $('cpcode').addEventListener('keydown',e=>{if(e.key==='Enter')$('cpgo').click()});
 $('cpgo').onclick=async()=>{
   const code=cpNorm($('cpcode').value);
   if(code.length<4){toast('쿠폰 코드를 확인해 주세요');replay($('cpcode'),'shake');return}
+  if(!isG()){closeModal('cpm');openGoogle();toast('쿠폰은 구글 계정을 연결하면 받을 수 있어요');return}
   const b=$('cpgo');if(b.disabled)return;b.disabled=true;b.textContent='확인 중…';
   try{
     let c;try{c=fsDoc(await fsReq('GET','/coupons/'+code))}catch(e){if(e.status===404){toast('없는 쿠폰이에요');return}throw e}
-    try{await fsReq('GET','/coupons/'+code+'/used/'+UID);toast('이미 받은 쿠폰이에요');return}catch(e){if(e.status!==404)throw e}
+    const key=await cpKey();
+    for(const u of[key,UID])try{await fsReq('GET','/coupons/'+code+'/used/'+u);toast('이미 받은 쿠폰이에요');return}catch(e){if(e.status!==404)throw e}   // UID: 예전 기록
     if(c.until&&Date.now()>c.until){toast('기간이 끝난 쿠폰이에요');return}
     if(c.max&&(c.n|0)>=c.max){toast('선착순이 모두 끝난 쿠폰이에요');return}
     const root=c.name.slice(0,c.name.indexOf('/documents/')+11);
     try{await fsReq('POST',':commit',{writes:[
-      {update:{name:root+'coupons/'+code+'/used/'+UID,fields:fsFields({at:Date.now()})},currentDocument:{exists:false}},
+      {update:{name:root+'coupons/'+code+'/used/'+key,fields:fsFields({at:Date.now()})},currentDocument:{exists:false}},
       {transform:{document:c.name,fieldTransforms:[{fieldPath:'n',increment:{integerValue:'1'}}]},currentDocument:{exists:true}},
       {update:{name:root+'gifts/'+UID+'/box/c_'+code,fields:fsFields({r:c.r,msg:'쿠폰 '+code,at:Date.now(),got:false,cp:code})},currentDocument:{exists:false}}]})}
     catch(e){toast(e.status===409||/exist/i.test(e.message)?'이미 받은 쿠폰이에요':'쿠폰을 받지 못했어요. 이미 받았거나 마감됐을 수 있어요');return}
@@ -4222,10 +4228,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   e62ddc4c8a 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   3a9d3a9d86 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='e62ddc4c8a',BASE='../';let last=0,skip='',bar=null;
+  const VER='3a9d3a9d86',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

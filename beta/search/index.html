@@ -1047,7 +1047,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <h2 id="askt">문의하기</h2>
 <p>버그, 의견, 궁금한 점을 메일로 보내 주세요. 비밀번호는 적지 마세요.</p>
 <p id="askad" style="font:400 19px Jua,sans-serif;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;margin:12px 0 4px">myohan.help@gmail.com</p>
-<p class="note" id="askv">베타 버전 2026.12.24.1153</p>
+<p class="note" id="askv">베타 버전 2026.12.24.1157</p>
 <div class="tools" style="grid-template-columns:1fr 1fr;margin-top:12px">
 <button class="btn" id="askcp" type="button" style="background:#2f9bff;color:#fff">주소 복사</button>
 <a class="btn main" id="askgo" style="text-decoration:none">메일 쓰기</a>
@@ -4250,10 +4250,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   501b1a24af 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   8ecccd0518 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='501b1a24af',BASE='../';let last=0,skip='',bar=null;
+  const VER='8ecccd0518',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

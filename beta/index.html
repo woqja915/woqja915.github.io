@@ -89,7 +89,7 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 .stat{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;font:400 15px Jua,sans-serif}
 .play{padding:6px 16px;border-radius:999px;background:#2a1608;color:#fff7ef}
 .c2 .play{background:#c2185b}
-.card.soon{cursor:default}.soon{flex-direction:row;margin:14px auto 0;max-width:560px}.soon .art{width:104px;aspect-ratio:auto;background:linear-gradient(150deg,#8d7fb8,#4d4275)}.soon .art svg{height:62px}.soon .body{padding:10px 14px 12px;gap:2px}.soon h2{font-size:20px}.soon h2 small{margin-left:4px;padding:1px 8px;border-radius:999px;background:#2a1608;color:#fff7ef;font-size:12.5px;vertical-align:2px}.soon p{font-size:13px;line-height:1.35;word-break:keep-all}.soon b{font:400 14px Jua,sans-serif;color:#5b4a9c}.soon [data-cat]{filter:brightness(0)}.card.soon:hover,.card.soon:active{transform:none;box-shadow:0 7px 0 #3a1f0b33,0 12px 24px #0002}
+.card.soon{cursor:default}.soon .art{background:linear-gradient(150deg,#8d7fb8,#4d4275)}.soon [data-cat]{filter:brightness(0)}.card.soon:hover,.card.soon:active{transform:none;box-shadow:0 7px 0 #3a1f0b33,0 12px 24px #0002}
 .glv{display:flex;align-items:center;gap:8px;margin-top:6px;font:400 14px Jua,sans-serif}
 .glv b{flex:none;padding:1px 9px;border-radius:999px;color:#fff;background:#ff9f4a}
 .c2 .glv b{background:#ff5d8f}.c3 .glv b{background:#6fbf4a}
@@ -131,9 +131,9 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 .cards .body{padding:9px 12px 12px}.cards h2{font-size:20px}.cards p{font-size:13px;line-height:1.35;word-break:keep-all}.cards .stat{font-size:14px;padding-top:4px}.cards .tag{top:8px;left:8px;font-size:12.5px;padding:1px 8px}
 .cards .dot{top:auto;bottom:8px;right:8px}.cards .tg{order:-1;box-shadow:0 0 0 3px #ffd23f,0 0 0 5.5px #2a1608,0 14px 24px #0003}
 .td{position:absolute;left:0;right:0;bottom:0;padding:12px 10px 6px;background:linear-gradient(#2a160800,#2a1608d9 45%);color:#fff;font-size:13px;line-height:1.3;text-align:left}.td b{display:block;width:max-content;margin-bottom:3px;padding:1px 8px;border-radius:8px;background:#ffd23f;color:#2a1608;font:400 15px Jua,sans-serif}
-@media(min-width:600px){.cards{grid-template-columns:repeat(3,1fr);max-width:860px;gap:16px}.sect,.soon{max-width:860px}#vw{display:none}}
+@media(min-width:600px){.cards{grid-template-columns:repeat(3,1fr);max-width:860px;gap:16px}.sect{max-width:860px}#vw{display:none}}
 /* 휴대폰 아이콘 보기: 놀이 화면 사진 대신 그림만 작게 */
-@media(max-width:599.9px){.ico .cards{grid-template-columns:repeat(3,1fr);gap:12px 10px}.ico .cards .art{aspect-ratio:1}.ico .cards .art img,.ico .cards .tag,.ico .cards p,.ico .cards .glv,.ico .cards .stat{display:none}.ico .cards .art svg{width:84%;height:84%;margin:0}.ico .cards .dot{top:8px;bottom:auto;padding:0;background:none;box-shadow:none;font-size:0}.ico .cards .body{padding:7px 4px 9px;justify-content:center}.ico .cards h2{font-size:15px;line-height:1.2;text-align:center;word-break:keep-all}.ico .cards .td{padding:0 0 5px;background:none;font-size:0}.ico .cards .td b{margin:0 auto;padding:1px 7px;font-size:12.5px}}
+@media(max-width:599.9px){html:not(.ico) .s3{display:none}.ico .cards{grid-template-columns:repeat(3,1fr);gap:12px 10px}.ico .cards .art{aspect-ratio:1}.ico .cards .art img,.ico .cards .tag,.ico .cards p,.ico .cards .glv,.ico .cards .stat{display:none}.ico .cards .art svg{width:84%;height:84%;margin:0}.ico .cards .dot{top:8px;bottom:auto;padding:0;background:none;box-shadow:none;font-size:0}.ico .cards .body{padding:7px 4px 9px;justify-content:center}.ico .cards h2{font-size:15px;line-height:1.2;text-align:center;word-break:keep-all}.ico .cards .td{padding:0 0 5px;background:none;font-size:0}.ico .cards .td b{margin:0 auto;padding:1px 7px;font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -234,17 +234,30 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 <div class="body"><h2>고양이 방</h2><p>꾸밀수록 손님 고양이가 놀러 와요</p>
 <div class="glv" id="l5"></div><div class="stat"><span id="s5"></span></div></div>
 </button>
-</div>
 <div class="card soon">
-<div class="art"><svg viewBox="0 0 150 120" aria-hidden="true"><g opacity=".5"><g data-cat="3" data-mood="idle" transform="translate(2 42) scale(.5)"></g><g data-cat="4" data-mood="idle" transform="translate(98 42) scale(.5)"></g><g data-cat="0" data-mood="idle" transform="translate(35 22) scale(.8)"></g></g><text x="75" y="88" text-anchor="middle" font-family="Jua,sans-serif" font-size="58" fill="#ffd23f" stroke="#2a1608" stroke-width="7" stroke-linejoin="round" paint-order="stroke">?</text></svg>
+<div class="art"><span class="tag">개발 중</span>
+<svg viewBox="0 0 150 120" aria-hidden="true"><g opacity=".5"><g data-cat="3" data-mood="idle" transform="translate(2 42) scale(.5)"></g><g data-cat="4" data-mood="idle" transform="translate(98 42) scale(.5)"></g><g data-cat="0" data-mood="idle" transform="translate(35 22) scale(.8)"></g></g><text x="75" y="88" text-anchor="middle" font-family="Jua,sans-serif" font-size="58" fill="#ffd23f" stroke="#2a1608" stroke-width="7" stroke-linejoin="round" paint-order="stroke">?</text></svg>
 </div>
-<div class="body"><h2>신규 게임 <small>개발 중</small></h2><p>새로운 고양이 게임을 만들고 있어요</p><b lang="en">Coming Soon</b></div>
+<div class="body"><h2>신규 게임</h2><p>새로운 고양이 게임을 만들고 있어요</p><div class="stat"><span lang="en">Coming Soon</span></div></div>
+</div>
+<div class="card soon" aria-hidden="true">
+<div class="art"><span class="tag">개발 중</span>
+<svg viewBox="0 0 150 120" aria-hidden="true"><g opacity=".5"><g data-cat="3" data-mood="idle" transform="translate(2 42) scale(.5)"></g><g data-cat="4" data-mood="idle" transform="translate(98 42) scale(.5)"></g><g data-cat="0" data-mood="idle" transform="translate(35 22) scale(.8)"></g></g><text x="75" y="88" text-anchor="middle" font-family="Jua,sans-serif" font-size="58" fill="#ffd23f" stroke="#2a1608" stroke-width="7" stroke-linejoin="round" paint-order="stroke">?</text></svg>
+</div>
+<div class="body"><h2>신규 게임</h2><p>새로운 고양이 게임을 만들고 있어요</p><div class="stat"><span lang="en">Coming Soon</span></div></div>
+</div>
+<div class="card soon s3" aria-hidden="true">
+<div class="art"><span class="tag">개발 중</span>
+<svg viewBox="0 0 150 120" aria-hidden="true"><g opacity=".5"><g data-cat="3" data-mood="idle" transform="translate(2 42) scale(.5)"></g><g data-cat="4" data-mood="idle" transform="translate(98 42) scale(.5)"></g><g data-cat="0" data-mood="idle" transform="translate(35 22) scale(.8)"></g></g><text x="75" y="88" text-anchor="middle" font-family="Jua,sans-serif" font-size="58" fill="#ffd23f" stroke="#2a1608" stroke-width="7" stroke-linejoin="round" paint-order="stroke">?</text></svg>
+</div>
+<div class="body"><h2>신규 게임</h2><p>새로운 고양이 게임을 만들고 있어요</p><div class="stat"><span lang="en">Coming Soon</span></div></div>
+</div>
 </div>
 <section class="mis" id="mis" aria-label="임무"></section>
 </div>
 </div>
 <div class="beta" id="beta" hidden>🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요</div>
-<p id="ver">베타 버전 2026.12.24.1153</p>
+<p id="ver">베타 버전 2026.12.24.1157</p>
 <script src="common.js"></script>
 <script src="plus.js"></script>
 <script src="voice.js"></script>
@@ -395,10 +408,10 @@ show();dot();greet();blink();addEventListener('pageshow',()=>{show();dot()});doc
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   501b1a24af 이 화면의 버전, ./ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   8ecccd0518 이 화면의 버전, ./ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='501b1a24af',BASE='./';let last=0,skip='',bar=null;
+  const VER='8ecccd0518',BASE='./';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

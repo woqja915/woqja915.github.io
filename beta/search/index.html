@@ -1047,7 +1047,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <h2 id="askt">문의하기</h2>
 <p>버그, 의견, 궁금한 점을 메일로 보내 주세요. 비밀번호는 적지 마세요.</p>
 <p id="askad" style="font:400 19px Jua,sans-serif;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;margin:12px 0 4px">myohan.help@gmail.com</p>
-<p class="note" id="askv">베타 버전 2026.12.24.1132</p>
+<p class="note" id="askv">베타 버전 2026.12.24.1142</p>
 <div class="tools" style="grid-template-columns:1fr 1fr;margin-top:12px">
 <button class="btn" id="askcp" type="button" style="background:#2f9bff;color:#fff">주소 복사</button>
 <a class="btn main" id="askgo" style="text-decoration:none">메일 쓰기</a>
@@ -4054,6 +4054,7 @@ const NOTES=[
     '<b>오늘의 임무</b> 3개와 이번 주 임무, 하루 5판까지 1.4배를 주는 <b>오늘의 게임</b>, 판이 끝나면 가끔 나오는 <b>선물 상자</b>가 생겼어요.',
     '모든 게임의 <b>결과 화면</b>을 새로 만들고, 고양이마다 <b>울음소리</b>를 다르게 했어요.',
     '옵션에 <b>문의하기</b>가 생겼어요. 버그나 의견을 메일로 보내 주세요.',
+    '휴대폰에서 게임 목록을 <b>카드나 아이콘</b>으로 골라 볼 수 있어요.',
     '모든 게임에 새 칭호 90여 가지가 생기고, 칭호 이름표가 등급마다 다른 모양이 됐어요. 출석이 쌓이면 7·14·21·30일에 큰 선물도 받아요.']},
   {v:'2026-12-24v',t:'🐱 진짜 고양이 목소리예요',items:[
     '모든 게임의 <b>야옹</b>과 고양이 방의 <b>골골송</b>을 진짜 고양이 녹음으로 바꿨어요.',
@@ -4249,10 +4250,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   5807f272d2 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   fff4c84e25 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='5807f272d2',BASE='../';let last=0,skip='',bar=null;
+  const VER='fff4c84e25',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

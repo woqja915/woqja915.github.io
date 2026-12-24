@@ -229,7 +229,7 @@ kbd{white-space:nowrap;font:inherit;padding:0 5px;border-radius:5px;background:#
 <div><span id="bestl">최고</span><b id="best">0m</b></div>
 </div>
 <div class="pills">
-<span class="cpill" title="캣타워 코인"><i class="cdot"></i><b id="coins">0</b></span>
+<span class="cpill" title="묘한오락실 코인"><i class="cdot"></i><b id="coins">0</b></span>
 <button class="mute" id="vol" type="button" aria-label="음량 조절"></button>
 </div>
 </div>
@@ -254,7 +254,7 @@ kbd{white-space:nowrap;font:inherit;padding:0 5px;border-radius:5px;background:#
 </div>
 <p class="hnote">높이 뛰면 <b>윗길</b>에 올라가요. 장애물이 적고 생선이 많아요. 달리다 보면 골목마다 친구가 기다려요.</p>
 <ul class="hlist" id="hitems"></ul>
-<p class="hnote">주운 생선은 그대로 캣타워 코인이 돼요. (PC: <kbd>스페이스</kbd> 점프 · <kbd>↓</kbd> 미끄러지기)</p>
+<p class="hnote">주운 생선은 그대로 묘한오락실 코인이 돼요. (PC: <kbd>스페이스</kbd> 점프 · <kbd>↓</kbd> 미끄러지기)</p>
 <button class="btn" id="howok" type="button">알겠어요</button>
 </div>
 </div>
@@ -1338,10 +1338,10 @@ window.__RUN={
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   f032953151 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   e62ddc4c8a 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='f032953151',BASE='../';let last=0,skip='',bar=null;
+  const VER='e62ddc4c8a',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

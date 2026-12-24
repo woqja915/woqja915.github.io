@@ -374,7 +374,7 @@ button{touch-action:manipulation}
 <li>고양이를 터뜨려 판 위의 <b>피버</b> 막대를 채우면 7초 동안 점수가 2배예요.</li>
 <li>가만히 있으면 움직일 수 있는 고양이가 살짝 흔들려요.</li>
 </ul>
-<p style="font-size:14px;color:var(--soft)">점수만큼 코인과 경험치를 받아요. 캣타워의 다른 게임과 같은 코인이에요.</p>
+<p style="font-size:14px;color:var(--soft)">점수만큼 코인과 경험치를 받아요. 묘한오락실의 다른 게임과 같은 코인이에요.</p>
 <button class="btn" id="hclose" type="button">알겠어요</button>
 </div>
 </div>
@@ -1440,10 +1440,10 @@ window.__T={finish,STG,SM,get ST(){return ST},get left(){return left},set left(v
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   f032953151 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   e62ddc4c8a 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='f032953151',BASE='../';let last=0,skip='',bar=null;
+  const VER='e62ddc4c8a',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

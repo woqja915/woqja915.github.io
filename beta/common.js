@@ -52,7 +52,7 @@
     const w=document.createElement('div');w.id='nysvc';
     w.style.cssText='position:fixed;inset:0;z-index:9999;background:#2a160840;display:grid;place-items:center';
     w.innerHTML='<div style="font:400 18px Jua,sans-serif;color:#fff;text-shadow:0 2px 6px #0008">불러오는 중…</div>';
-    const f=document.createElement('iframe');f.title='캣타워';f.src=base+'search/?svc='+kind+(o.g?'&g='+o.g:'')+(o.auto?'&auto=1':'');
+    const f=document.createElement('iframe');f.title='묘한오락실';f.src=base+'search/?svc='+kind+(o.g?'&g='+o.g:'')+(o.auto?'&auto=1':'');
     if(o.auto){w.style.background='transparent';w.style.pointerEvents='none';f.style.pointerEvents='none';w.firstChild.textContent=''}
     f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:transparent;opacity:0;transition:opacity .15s';
     f.setAttribute('allowtransparency','true');w.append(f);document.body.append(w);
@@ -218,7 +218,7 @@
   function render(){
     const d=document.getElementById('nyp');if(!d||!cur)return;const P=load(),c=d.firstChild,name=GAMES[PG]||'',old=c.querySelector('.bd'),keep=old&&c.dataset.k===cur?old.scrollTop:0;let h='',t='';
     if(cur==='shop'){t='상점';
-      h=`<p class="sub">코인은 캣타워의 모든 게임이 같이 써요</p>`+([['판에서 직접 써요',x=>x.kind!=='perm'&&!x.auto],['가지고 있으면 저절로 도와줘요',x=>x.kind!=='perm'&&x.auto],['한 번 사면 계속 써요',x=>x.kind==='perm']].map(([nm,f])=>{const A=(PC.shop||[]).filter(f);return A.length?`<div class="nsec">${nm}</div>`+A.map(it=>{const have=inv(PG,it.id,P),perm=it.kind==='perm',max=perm?1:(it.max||9),full=have>=max,lack=it.price-(P.coins|0),eff=it.eff||(ITEM[PG+':'+it.id]||[])[0],op=!eff||more===it.id;
+      h=`<p class="sub">코인은 묘한오락실의 모든 게임이 같이 써요</p>`+([['판에서 직접 써요',x=>x.kind!=='perm'&&!x.auto],['가지고 있으면 저절로 도와줘요',x=>x.kind!=='perm'&&x.auto],['한 번 사면 계속 써요',x=>x.kind==='perm']].map(([nm,f])=>{const A=(PC.shop||[]).filter(f);return A.length?`<div class="nsec">${nm}</div>`+A.map(it=>{const have=inv(PG,it.id,P),perm=it.kind==='perm',max=perm?1:(it.max||9),full=have>=max,lack=it.price-(P.coins|0),eff=it.eff||(ITEM[PG+':'+it.id]||[])[0],op=!eff||more===it.id;
         return`<div class="it${full?' own':''}" data-it="${it.id}"><button class="ic" data-a="more" data-id="${it.id}" aria-label="${esc(it.name)} 설명">${pic(it)}</button><div><button class="mo" data-a="more" data-id="${it.id}" aria-expanded="${op}"><b>${esc(it.name)}</b><small>${esc(op?it.desc:eff)}${eff?` <em>${op?'접기':'자세히'}</em>`:''}</small></button>`+
           `<div class="pp"><span>${perm?(full?'계속 쓸 수 있어요':''):`가진 것 ${have}/${max}`}</span>${perm||max>9?'':Array.from({length:max},(_,i)=>`<i${i<have?' class="o"':''}></i>`).join('')}</div></div>`+
           (full?`<span class="bt full">${perm?'✓ 내 물건':'✓ 가득'}</span>`:`<button class="bt${lack>0?' off':''}" data-a="buy" data-id="${it.id}" aria-label="${esc(it.name)} ${it.price} 코인에 사기"><span>${CO}${it.price}</span><small>${lack>0?`${lack.toLocaleString()} 모자라요`:'사기'}</small></button>`)+'</div>'}).join(''):''}).join('')||'<p class="sub">아직 파는 물건이 없어요</p>')}
@@ -295,7 +295,7 @@
 @media(max-height:780px){.tmenu .tbtn.tower{min-height:52px;padding:7px 12px}}@media(max-height:640px){.tmenu .tbtn.tower{min-height:44px}.tmenu .tbtn.tower .ti{width:32px;height:32px}.tmenu .tbtn.tower small{display:none}}
 @media(orientation:landscape) and (min-width:600px) and (max-height:540px){.tmenu .tbtn.tower{min-height:38px;padding:4px 10px}.tmenu .tbtn.tower .ti{width:28px;height:28px}.tmenu .tbtn.tower b{font-size:15px}}`;document.head.append(s)}
     document.getElementById(oldId)?.remove();const b=document.createElement('button');b.type='button';b.id=oldId;b.className='tbtn tower';
-    b.innerHTML='<span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3.4" fill="currentColor"/><circle cx="16" cy="9" r="3.4" fill="currentColor" opacity=".7"/><circle cx="12" cy="16" r="3.4" fill="currentColor" opacity=".85"/></svg></span><span class="tl"><b>캣타워</b><small>고양이 게임 5개 더</small></span>';
+    b.innerHTML='<span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3.4" fill="currentColor"/><circle cx="16" cy="9" r="3.4" fill="currentColor" opacity=".7"/><circle cx="12" cy="16" r="3.4" fill="currentColor" opacity=".85"/></svg></span><span class="tl"><b>묘한오락실</b><small>고양이 게임 5개 더</small></span>';
     b.onclick=()=>goHome();document.querySelector('.tmenu .tbtn.play')?.after(b);return b}
   /* 뒤로가기(안드로이드 뒤로·Esc): 떠 있는 공통 창 닫기 → 게임의 fn() → 캣타워. fn은 무언가 닫거나 물었으면 true, 타이틀이라 할 게 없으면 false */
   let backFn=null,backT=0;

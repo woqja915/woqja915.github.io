@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1">
-<title>캣타워</title>
+<title>묘한오락실</title>
 <meta name="robots" content="noindex">
 <script>if(parent!==window)try{parent.NYSHELL&&parent.NYSHELL.close(location.search)}catch(e){}   // 게임 창 안에서 캣타워로 돌아오면 창만 닫아요</script>
 <meta name="robots" content="noindex">
@@ -150,14 +150,14 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 <g id="mate"></g>
 <rect x="92" y="154" width="136" height="14" rx="7" fill="#fff7ef" stroke="#2a1608" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 </svg><span class="say" id="say">어서 와, 집사!</span></button>
-<h1>캣타워</h1>
+<h1>묘한오락실</h1>
 <p class="sub">고양이 게임을 골라 보세요</p>
 <div class="xp" id="xp"></div>
 <div class="big">
 <button class="bb1 shop" id="mshop" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#2a1608" stroke-width="3" stroke-linejoin="round"><path d="M8 22v20h32V22" fill="#fff7ef"/><path d="M5 8h38l3 12q-3 6-8 2-4 5-9 0-5 5-10 0-5 5-9 0-5 4-8-2z" fill="#ff5d8f"/><path d="M15 8l-2 14M24 8v14M33 8l2 14" fill="none"/><path d="M19 42V30h10v12" fill="#c98b5a"/></g></svg><span><b>상점</b><small id="shopsub"></small></span></button>
 <button class="bb1 dress" id="mdress" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#2a1608" stroke-width="3" stroke-linejoin="round"><path d="M24 22L6 11q-3 11 0 24zM24 22l18-11q3 11 0 24z" fill="#8f6bff"/><circle cx="24" cy="23" r="7" fill="#ffd23f"/></g></svg><span><b>꾸미기</b><small id="dresssub"></small></span></button>
 </div>
-<nav class="menu" aria-label="캣타워 메뉴">
+<nav class="menu" aria-label="묘한오락실 메뉴">
 <button class="mb" id="matt" type="button"><span class="mi">📅</span><b>출석</b><i class="mdot" id="attdot" hidden></i></button>
 <button class="mb" id="mrank" type="button"><span class="mi">🏆</span><b>랭킹</b></button>
 <button class="mb" id="mttl" type="button"><span class="mi">🏅</span><b>칭호</b></button>
@@ -240,7 +240,7 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 </div>
 </div>
 <div class="beta" id="beta" hidden>🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요</div>
-<p id="ver">베타 버전 2026.12.24 · f03295</p>
+<p id="ver">베타 버전 2026.12.24 · e62ddc</p>
 <script src="common.js"></script>
 <script src="plus.js"></script>
 <script src="voice.js"></script>
@@ -251,7 +251,7 @@ NYP.base='';
 function show(){
   const P=NY.load(),x=NY.xpInfo(P.xp);
   $('coins').textContent=P.coins|0;$('lv').innerHTML='<span class="lvt">종합 </span>Lv.'+x.L;
-  $('xp').innerHTML=`캣타워 종합 Lv.${x.L} · 다음 레벨까지 ${x.need-x.cur} 경험치<div class="bar"><i style="width:${x.pct}%"></i></div>`;
+  $('xp').innerHTML=`묘한오락실 종합 Lv.${x.L} · 다음 레벨까지 ${x.need-x.cur} 경험치<div class="bar"><i style="width:${x.pct}%"></i></div>`;
   const gl=(id,k)=>{const g=NY.xpInfo((P.gxp||{})[k]|0);$(id).innerHTML=`<b>Lv.${g.L}</b><span class="bar"><i style="width:${g.pct}%"></i></span><small>${g.cur}/${g.need}</small>`};
   gl('l1','search');gl('l2','pang');gl('l3','merge');gl('l4','jump');gl('l6','run');
   $('s6').textContent=(P.runBest|0)?`최고 ${(P.runBest|0).toLocaleString()}m`:'처음 해 봐요';
@@ -387,10 +387,10 @@ show();dot();greet();blink();addEventListener('pageshow',()=>{show();dot()});doc
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   f032953151 이 화면의 버전, ./ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   e62ddc4c8a 이 화면의 버전, ./ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='f032953151',BASE='./';let last=0,skip='',bar=null;
+  const VER='e62ddc4c8a',BASE='./';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

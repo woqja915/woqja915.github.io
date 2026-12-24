@@ -270,7 +270,7 @@ body{background-color:#7fd6c2;color:var(--ink);font:16px/1.5 "Gowun Dodum",syste
 <li>한가운데 <b>3·5·10연속</b>이면 큰 보너스! 점수가 높으면 <b>동·은·금·무지개 메달</b>을 받아요.</li>
 <li>깬 스테이지도 <b>하루 첫 배달</b>은 코인을 넉넉히 받아요.</li>
 </ul>
-<p style="font-size:14px;opacity:.8">스테이지 3을 깨면 끝없는 탑이 열려요. 코인은 캣타워 게임이 함께 써요.</p>
+<p style="font-size:14px;opacity:.8">스테이지 3을 깨면 끝없는 탑이 열려요. 코인은 묘한오락실 게임이 함께 써요.</p>
 <button class="btn" id="howok" type="button">알겠어요</button>
 </div>
 </div>
@@ -1346,10 +1346,10 @@ window.__J={
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   f032953151 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   e62ddc4c8a 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='f032953151',BASE='../';let last=0,skip='',bar=null;
+  const VER='e62ddc4c8a',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

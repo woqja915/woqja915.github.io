@@ -934,7 +934,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <div class="modal" id="vol" role="dialog" aria-modal="true" aria-labelledby="vt">
 <div class="card">
 <h2 id="vt">옵션</h2>
-<button class="orow ohub" id="ohub" type="button"><span>계정 · 선물함 · 쿠폰 · 출석</span><b>캣타워에서</b></button>
+<button class="orow ohub" id="ohub" type="button"><span>계정 · 선물함 · 쿠폰 · 출석</span><b>묘한오락실에서</b></button>
 <h3 class="oh svc-x">소리</h3>
 <div class="vrows svc-x">
 <label class="vrow" for="bgmv"><span class="vi" id="bgmi"></span><span>배경음악</span><input type="range" id="bgmv" min="0" max="100" step="5"><b id="bgmvn"></b></label>
@@ -989,7 +989,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <div class="rkg" id="rkg" hidden><span>🏆 랭킹에 이름을 올리려면 <b>구글 로그인</b>을 해 주세요. 로그인 전 기록은 이 기기에만 저장돼요.</span><button class="btn" id="rkgbtn" type="button">구글 로그인</button></div>
 <ol class="rank" id="rank"></ol>
 <p class="note" id="rnote">랭킹을 불러오는 중…</p>
-<p class="note">닉네임은 캣타워나 냥서치의 <b>옵션 → 닉네임 바꾸기</b>에서 바꿔요.</p>
+<p class="note">닉네임은 묘한오락실이나 냥서치의 <b>옵션 → 닉네임 바꾸기</b>에서 바꿔요.</p>
 <div class="tools" style="grid-template-columns:1fr;padding-top:14px"><button class="btn main" id="rkclose">닫기</button></div>
 </div>
 </div>
@@ -1588,18 +1588,18 @@ const TT=[
 {id:"galaxy_cat",name:"은하수 여행자",tier:'mythic',desc:"오늘은 어느 별에서 잘까",price:10000},
 {id:"pl_first",name:"첫 장신구",tier:'common',desc:"머리가 조금 무거워졌다",cond:()=>(PLW())>=1,text:"장신구나 펫 1개 갖기",prog:()=>(PLW()),goal:()=>1},
 {id:"pl_gift",name:"선물 상자 개봉",tier:'common',desc:"두근두근, 뭐가 들었을까",cond:()=>(PLT("gift"))>=1,text:"선물 상자 1개 열기",prog:()=>(PLT("gift")),goal:()=>1},
-{id:"pl_lv5",name:"캣타워 이웃",tier:'common',desc:"이제 길을 잃지 않아요",cond:()=>(lvOf(P.xp))>=5,text:"종합 레벨 5 되기",prog:()=>(lvOf(P.xp)),goal:()=>5},
+{id:"pl_lv5",name:"오락실 이웃",tier:'common',desc:"이제 길을 잃지 않아요",cond:()=>(lvOf(P.xp))>=5,text:"종합 레벨 5 되기",prog:()=>(lvOf(P.xp)),goal:()=>5},
 {id:"pl_kinds",name:"다섯 놀이 구경",tier:'common',desc:"한 바퀴 다 돌아봤어요",cond:()=>(PLG(1))>=5,text:"다섯 게임을 모두 해서 Lv.2 되기",prog:()=>(PLG(1)),goal:()=>5},
 {id:"pl_wear5",name:"멋쟁이 짝꿍",tier:'uncommon',desc:"거울 앞을 떠나지 않아요",cond:()=>(PLW())>=5,text:"장신구와 펫 5개 모으기",prog:()=>(PLW()),goal:()=>5},
 {id:"pl_gift10",name:"선물 단골",tier:'uncommon',desc:"상자 소리만 들어도 알아요",cond:()=>(PLT("gift"))>=10,text:"선물 상자 10개 열기",prog:()=>(PLT("gift")),goal:()=>10},
 {id:"pl_mis10",name:"심부름꾼",tier:'uncommon',desc:"맡겨만 주세요",cond:()=>(PLT("m"))>=10,text:"임무 10개 끝내기",prog:()=>(PLT("m")),goal:()=>10},
-{id:"pl_lv10",name:"캣타워 주민",tier:'uncommon',desc:"우편함에 이름표를 달았어요",cond:()=>(lvOf(P.xp))>=10,text:"종합 레벨 10 되기",prog:()=>(lvOf(P.xp)),goal:()=>10},
+{id:"pl_lv10",name:"오락실 주민",tier:'uncommon',desc:"우편함에 이름표를 달았어요",cond:()=>(lvOf(P.xp))>=10,text:"종합 레벨 10 되기",prog:()=>(lvOf(P.xp)),goal:()=>10},
 {id:"pl_n100",name:"백 판의 발자국",tier:'uncommon',desc:"발자국이 길이 되었어요",cond:()=>(PLT("n"))>=100,text:"모든 게임을 합쳐 100판 하기",prog:()=>(PLT("n")),goal:()=>100},
 {id:"pl_wear12",name:"옷방 주인",tier:'rare',desc:"옷걸이가 모자라요",cond:()=>(PLW())>=12,text:"장신구와 펫 12개 모으기",prog:()=>(PLW()),goal:()=>12},
 {id:"pl_pet5",name:"장난감 대장",tier:'rare',desc:"방 안이 놀이터",cond:()=>(PLP())>=5,text:"펫 5마리 모으기",prog:()=>(PLP()),goal:()=>5},
 {id:"pl_up10",name:"반짝 강화가",tier:'rare',desc:"조금 더, 조금만 더!",cond:()=>(PLT("up"))>=10,text:"장신구 사기와 강화 10번 하기",prog:()=>(PLT("up")),goal:()=>10},
 {id:"pl_mis50",name:"임무 해결사",tier:'rare',desc:"못 할 일이 없어요",cond:()=>(PLT("m"))>=50,text:"임무 50개 끝내기",prog:()=>(PLT("m")),goal:()=>50},
-{id:"pl_lv20",name:"캣타워 터줏대감",tier:'rare',desc:"햇볕 드는 자리는 내가 알지",cond:()=>(lvOf(P.xp))>=20,text:"종합 레벨 20 되기",prog:()=>(lvOf(P.xp)),goal:()=>20},
+{id:"pl_lv20",name:"오락실 터줏대감",tier:'rare',desc:"햇볕 드는 자리는 내가 알지",cond:()=>(lvOf(P.xp))>=20,text:"종합 레벨 20 되기",prog:()=>(lvOf(P.xp)),goal:()=>20},
 {id:"pl_all5",name:"다재다능",tier:'rare',desc:"뭘 해도 제법이에요",cond:()=>(PLG(4))>=5,text:"다섯 게임 모두 Lv.5 되기",prog:()=>(PLG(4)),goal:()=>5},
 {id:"pl_wear20",name:"의상 담당 집사",tier:'epic',desc:"오늘 입을 옷은 정해 뒀어요",cond:()=>(PLW())>=20,text:"장신구와 펫 20개 모으기",prog:()=>(PLW()),goal:()=>20},
 {id:"pl_up40",name:"금빛 재봉사",tier:'epic',desc:"바늘 끝에서 빛이 나요",cond:()=>(PLT("up"))>=40,text:"장신구 사기와 강화 40번 하기",prog:()=>(PLT("up")),goal:()=>40},
@@ -1611,7 +1611,7 @@ const TT=[
 {id:"pl_n2000",name:"이천 판의 전설",tier:'legendary',desc:"발바닥이 닳도록 놀았어요",cond:()=>(PLT("n"))>=2000,text:"모든 게임을 합쳐 2000판 하기",prog:()=>(PLT("n")),goal:()=>2000},
 {id:"pl_att100",name:"백 일의 약속",tier:'legendary',desc:"하루도 잊은 적 없어요",cond:()=>(P.attTotal|0)>=100,text:"누적 출석 100일",prog:()=>(P.attTotal|0),goal:()=>100},
 {id:"pl_wearall",name:"옷장의 신",tier:'mythic',desc:"세상 모든 옷이 여기 있어요",cond:()=>(PLW())>=35,text:"장신구와 펫 35개 모두 모으기",prog:()=>(PLW()),goal:()=>35},
-{id:"pl_lv60",name:"캣타워의 별",tier:'mythic',desc:"꼭대기에서 반짝이는 이름",cond:()=>(lvOf(P.xp))>=60,text:"종합 레벨 60 되기",prog:()=>(lvOf(P.xp)),goal:()=>60}];
+{id:"pl_lv60",name:"오락실의 별",tier:'mythic',desc:"꼭대기에서 반짝이는 이름",cond:()=>(lvOf(P.xp))>=60,text:"종합 레벨 60 되기",prog:()=>(lvOf(P.xp)),goal:()=>60}];
 const TT_BY={};TT.forEach(t=>TT_BY[t.id]=t);const TT_NAME={};TT.forEach(t=>TT_NAME[t.name]=t);
 // 예전 칭호 이름(2026-12)도 랭킹에서 새 이름으로 보여요
 const OLD_TT={"고양이 그 자체": "고양이의 경지", "시간 멈춘 냥": "시간의 지배자", "우주 최강 집사": "최강의 집사", "끝없는 꾹꾹": "끝없는 연승", "티끌 없는 발": "무결점의 손끝", "컬렉터 냥": "완벽한 컬렉터", "냥코인 재벌": "코인 재벌", "왕관 쓴 냥": "왕관의 주인", "밤하늘 수호냥": "밤하늘 수호자", "색을 넘어선 냥": "색을 넘어선 자", "냥냥 마스터": "냥서치 마스터", "완벽주의냥": "완벽주의자", "왕방울 눈": "예리한 눈", "달빛 산책냥": "달빛 산책자", "골골 오케스트라": "오케스트라 지휘자", "무결점 냥": "무결점", "멈추지 않아": "멈추지 않는 손", "번개 앞발": "번개 손", "꾹꾹이 장인": "손끝 장인", "츄르 부자": "간식 부자", "숨숨집 주인": "은신처 주인", "연속 냥냥": "연속 클리어", "개근 냥이": "일주일 개근", "날쌘 앞발": "날쌘 손", "사재기 집사": "준비성 만렙", "츄르 배달부": "간식 배달부", "털뭉치": "털 묻은 집사", "박스 수집가": "상자 수집가", "새벽 우다다": "새벽의 질주", "수염 미용사": "고양이 미용사", "아기 집사": "새내기 집사", "출석 새싹": "출석 새내기", "헛발질 냥": "첫 실수", "힌트 중독냥": "힌트 마니아", "엿보기 냥": "슬쩍 보기", "천리안 냥": "천리안", "물약 한 모금": "첫 회복", "불사조 냥": "불사조", "방석 애착냥": "방석 애용가", "방석 수집 집사": "방석 수집가", "행운 중독냥": "행운 마니아", "불굴의 냥": "불굴의 의지", "상처뿐인 발": "상처투성이", "밴드 붙인 냥": "반창고 투혼", "도망친 냥": "전략적 후퇴", "시간 도둑냥": "시간 도둑", "냥상점 VIP": "상점 VIP", "첫 발자국": "첫 발걸음"};Object.keys(OLD_TT).forEach(k=>{if(TT_NAME[OLD_TT[k]])TT_NAME[k]=TT_NAME[OLD_TT[k]]});
@@ -2632,7 +2632,7 @@ function nickPay(v){nkPaid='';
   if(P.nick===v||nickFree())return true;
   if((P.nickTix|0)>0){P.nickTix--;nkPaid=' 변경권 1장을 썼어요.';return true}
   if(P.coins>=NICK_PRICE){if(!confirm(`닉네임 변경권이 없어요.\n${NICK_PRICE.toLocaleString()}코인으로 변경권을 사서 바로 바꿀까요?`))return false;P.coins-=NICK_PRICE;shownCoins=P.coins;$('coins').textContent=$('tcoins').textContent=P.coins;nkPaid=` ${NICK_PRICE.toLocaleString()}코인을 썼어요 (남은 코인 ${P.coins.toLocaleString()}).`;return true}
-  toast(`이름을 바꾸려면 닉네임 변경권이 필요해요 (캣타워 상점 ${NICK_PRICE.toLocaleString()}코인 · 코인 ${(NICK_PRICE-P.coins).toLocaleString()}개 모자라요)`);return false;
+  toast(`이름을 바꾸려면 닉네임 변경권이 필요해요 (묘한오락실 상점 ${NICK_PRICE.toLocaleString()}코인 · 코인 ${(NICK_PRICE-P.coins).toLocaleString()}개 모자라요)`);return false;
 }
 function nickNote(){const free=nickFree();if(free)return'';if((P.nickTix|0)>0)return`이름을 바꾸면 닉네임 변경권 1장을 써요 · 보유 ${P.nickTix|0}장`;
   return`변경권이 없어서 ${NICK_PRICE.toLocaleString()}코인을 써요 (지금 ${(P.coins|0).toLocaleString()}개${nickCan()?'':`, ${(NICK_PRICE-P.coins).toLocaleString()}개 모자라요`})`}
@@ -3061,7 +3061,7 @@ function renderTabs(){
   $('rgames').hidden=true;
   $('rgames').innerHTML=RG.map(([k,t])=>`<button role="tab" data-g="${k}" aria-selected="${k===rgame}">${t}</button>`).join('');
   $('rtabs').hidden=rgame!=='search'||SVC==='rank';
-  {const h=$('rankcard').querySelector('h2');if(h&&SVC==='rank')h.textContent=SVC_G==='total'?'캣타워 종합 랭킹':((RG.find(x=>x[0]===SVC_G)||[])[1]||'')+' 랭킹'}
+  {const h=$('rankcard').querySelector('h2');if(h&&SVC==='rank')h.textContent=SVC_G==='total'?'묘한오락실 종합 랭킹':((RG.find(x=>x[0]===SVC_G)||[])[1]||'')+' 랭킹'}
   $('rtabs').innerHTML=[['stage','단계'],...(HUB?[]:[['lv','레벨']]),['solved','많이 푼 집사'],['gold','황금 생선'],...SIZES.map(s=>[s,`${s}×${s}`])].map(([k,t])=>`<button role="tab" data-t="${k}" aria-selected="${String(k)===String(rtab)}">${t}</button>`).join('')}
 $('rgames').addEventListener('click',e=>{const g=e.target.closest('button')?.dataset.g;if(!g)return;rgame=g;renderTabs();renderRank()});
 $('rtabs').addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.t;if(!t)return;rtab=isNaN(+t)?t:+t;renderTabs();renderRank()});
@@ -3352,7 +3352,7 @@ function openTtl(){ttlSeen=new Set(P.ttlNew||[]);P.ttlNew=[];saveP();renderTtl()
 function renderTtl(){
   const got=TT.filter(ttOwned).length;$('ttlcnt').textContent=`${got} / ${TT.length}`;
   const cur=TT_BY[P.eq.title];
-  $('ttlcur').innerHTML=`<small>지금 달고 있는 칭호</small>${cur&&ttOwned(cur)?ttlHTML(cur.name,cur.tier,1):gtHTML()||'<b style="font:400 16px Jua,sans-serif">칭호 없음</b>'}<div class="ttlbar"><i style="width:${got/TT.length*100}%"></i></div><small>모은 칭호 ${got}개 · 랭킹에서 이름 앞에 보여요</small><small>여기는 냥서치·캣타워 칭호예요. 다른 게임 칭호는 그 게임의 칭호 창에 있어요.<br>${[['pang','맞추기'],['merge','키우기'],['jump','대포'],['run','달리기'],['room','방']].map(([k,n])=>`${n}\u00a0${Object.keys(P.ach?.[k]||{}).length}개`).join(' · ')}</small>`;
+  $('ttlcur').innerHTML=`<small>지금 달고 있는 칭호</small>${cur&&ttOwned(cur)?ttlHTML(cur.name,cur.tier,1):gtHTML()||'<b style="font:400 16px Jua,sans-serif">칭호 없음</b>'}<div class="ttlbar"><i style="width:${got/TT.length*100}%"></i></div><small>모은 칭호 ${got}개 · 랭킹에서 이름 앞에 보여요</small><small>여기는 냥서치·묘한오락실 칭호예요. 다른 게임 칭호는 그 게임의 칭호 창에 있어요.<br>${[['pang','맞추기'],['merge','키우기'],['jump','대포'],['run','달리기'],['room','방']].map(([k,n])=>`${n}\u00a0${Object.keys(P.ach?.[k]||{}).length}개`).join(' · ')}</small>`;
   $('ttlseg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===ttlF));
   const ach=TT.filter(t=>!t.price),shop=TT.filter(t=>t.price),cl=TT.filter(ttClaimable);
   const info=$('ttlinfo');info.className='ttlinfo '+ttlF;
@@ -4023,7 +4023,8 @@ const NOTES=[
   {v:'2026-12-25a',t:'🎀 짝꿍 고양이와 새 상점',items:[
     '<b>스테이지가 크게 늘었어요</b>: 고양이 맞추기 60개, 고양이 키우기 40개, 고양이 대포 48개, 골목 달리기 도전 코스 30개.',
     '<b>짝꿍 고양이</b>를 고르고 장신구 23가지와 펫 12가지로 꾸며요. 입힌 것에 따라 코인·경험치·점수를 더 받아요.',
-    '캣타워 첫 화면에 <b>상점</b>이 생겼어요. 모든 게임이 같이 쓰는 아이템, 닉네임 변경권, 결과 창 테두리가 있어요. 닉네임 변경권은 이제 냥서치 상점이 아니라 여기에서 팔아요.',
+    '게임 모음 이름이 캣타워에서 <b>묘한오락실</b>로 바뀌었어요. 기록과 코인은 그대로예요.',
+    '첫 화면에 <b>상점</b>이 생겼어요. 모든 게임이 같이 쓰는 아이템, 닉네임 변경권, 결과 창 테두리가 있어요. 닉네임 변경권은 이제 냥서치 상점이 아니라 여기에서 팔아요.',
     '<b>오늘의 임무</b> 3개와 이번 주 임무, 하루 5판까지 1.4배를 주는 <b>오늘의 게임</b>, 판이 끝나면 가끔 나오는 <b>선물 상자</b>가 생겼어요.',
     '모든 게임의 <b>결과 화면</b>을 새로 만들고, 고양이마다 <b>울음소리</b>를 다르게 했어요.',
     '모든 게임에 새 칭호 90여 가지가 생기고, 칭호 이름표가 등급마다 다른 모양이 됐어요. 출석이 쌓이면 7·14·21·30일에 큰 선물도 받아요.']},
@@ -4180,7 +4181,7 @@ setTimeout(()=>{
 
 /* ---------- 게임방: 다른 게임 (지금은 시험판에서만 보여요) ---------- */
 const GAMES_ON=HUB;   // 캣타워(게임 고르는 화면)로 가는 버튼
-if(GAMES_ON){const t=$('tpang');t.hidden=false;t.querySelector('b').textContent='캣타워';t.querySelector('small').textContent='고양이 게임 5개 더';t.onclick=()=>{try{saveP()}catch(e){}NY.goHome()}}
+if(GAMES_ON){const t=$('tpang');t.hidden=false;t.querySelector('b').textContent='묘한오락실';t.querySelector('small').textContent='고양이 게임 5개 더';t.onclick=()=>{try{saveP()}catch(e){}NY.goHome()}}
 if(BETA){const b=document.createElement('div');b.className='betabar';b.textContent='🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요';document.body.append(b)}
 /* ---------- 캣타워 창 모드 ---------- */
 let svcArmed=false;
@@ -4221,10 +4222,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   f032953151 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   e62ddc4c8a 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='f032953151',BASE='../';let last=0,skip='',bar=null;
+  const VER='e62ddc4c8a',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

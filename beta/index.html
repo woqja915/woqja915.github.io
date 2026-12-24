@@ -225,7 +225,7 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 <div class="art"><span class="tag">개발 중</span>
 <svg viewBox="0 0 150 120" aria-hidden="true"><g opacity=".5"><g data-cat="3" data-mood="idle" transform="translate(2 42) scale(.5)"></g><g data-cat="4" data-mood="idle" transform="translate(98 42) scale(.5)"></g><g data-cat="0" data-mood="idle" transform="translate(35 22) scale(.8)"></g></g><text x="75" y="88" text-anchor="middle" font-family="Jua,sans-serif" font-size="58" fill="#ffd23f" stroke="#2a1608" stroke-width="7" stroke-linejoin="round" paint-order="stroke">?</text></svg>
 </div>
-<div class="body"><h2>신규 게임</h2><p>새로운 고양이 게임을 만들고 있어요</p><div class="stat"><span>커밍 순!</span></div></div>
+<div class="body"><h2>신규 게임</h2><p>새로운 고양이 게임을 만들고 있어요</p><div class="stat"><span lang="en">Coming Soon</span></div></div>
 </div>
 </div>
 <section class="mis" id="mis" aria-label="임무"></section>
@@ -249,7 +249,7 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 </div>
 </div>
 <div class="beta" id="beta" hidden>🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요</div>
-<p id="ver">베타 버전 2026.12.24.1142</p>
+<p id="ver">베타 버전 2026.12.24.1143</p>
 <script src="common.js"></script>
 <script src="plus.js"></script>
 <script src="voice.js"></script>
@@ -401,10 +401,10 @@ show();dot();greet();blink();addEventListener('pageshow',()=>{show();dot()});doc
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   fff4c84e25 이 화면의 버전, ./ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   a04580fb92 이 화면의 버전, ./ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='fff4c84e25',BASE='./';let last=0,skip='',bar=null;
+  const VER='a04580fb92',BASE='./';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

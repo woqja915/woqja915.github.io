@@ -183,7 +183,7 @@ function game(P,c,x,g,lost){const S=st(P),q=sum(P),R={bc:0,bx:0,gift:null,why:[]
       if(S.gp>=GPITY||Math.random()*100<GP*(luck?2:1)){S.gp=0;S.tot.gift=(S.tot.gift|0)+1;R.gift=giveGift(P,S,GIFT.game)}}}
   return R}
 /* ---------- 임무 ---------- */
-const GN={search:'냥서치',pang:'고양이 맞추기',merge:'고양이 키우기',jump:'고양이 대포',run:'거기 서, 쥐!'},
+const GN={search:'냥서치',pang:'고양이 맞추기',merge:'고양이 키우기',jump:'폴짝! 캣타워',run:'거기 서, 쥐!'},
   MA=[['n',4,'아무 게임이나 4판 하기',50],['c',150,'게임에서 코인 150개 벌기',60],['x',120,'게임에서 경험치 120 모으기',50],['n',6,'아무 게임이나 6판 하기',70]],
   MB=[['g:pang',2],['g:merge',1],['g:jump',2],['g:run',2],['g:search',1]].map(([k,n])=>[k,n,`${GN[k.slice(2)]} ${n}판 하기`,50]),
   MC=[['kinds',2,'서로 다른 게임 2가지 하기',40],['tg',1,'오늘의 게임 한 판 하기',40],['kinds',3,'서로 다른 게임 3가지 하기',70],['tg',3,'오늘의 게임 3판 하기',70]],
@@ -394,7 +394,7 @@ function css(){if(document.getElementById('nypluscss'))return;const s=$c('style'
 @media(max-height:700px){#nyx .mw{width:104px}#nyx .bk{height:38px}#nyx .ch{margin:3px 0}#nyx .dt{padding:7px 12px 9px}#nyx .dt small{display:none}}@media(max-width:380px){#nyx .b{padding:4px 8px;font-size:15px}#nyx .ub .b{min-width:68px}#nyx .tb button{font-size:14.500px}}
 `;document.head.append(s)}
 /* ---------- 상점·꾸미기 창 (한 창에 탭 다섯 개) ---------- */
-const TABS=[['mate','짝꿍'],['wear','장신구'],['pet','펫'],['use','아이템'],['more','더보기']],GL=[['search','냥서치','도구·고양이 옷·음악'],['pang','고양이 맞추기','시간·힌트·폭죽'],['merge','고양이 키우기','망치·바꾸기·흔들기'],['jump','고양이 대포','조준·폭탄·연장'],['run','거기 서, 쥐!','방패·자석·이어달리기'],['room','고양이 방','가구와 소품']];
+const TABS=[['mate','짝꿍'],['wear','장신구'],['pet','펫'],['use','아이템'],['more','더보기']],GL=[['search','냥서치','도구·고양이 옷·음악'],['pang','고양이 맞추기','시간·힌트·폭죽'],['merge','고양이 키우기','망치·바꾸기·흔들기'],['jump','폴짝! 캣타워','조준·폭탄·연장'],['run','거기 서, 쥐!','방패·자석·이어달리기'],['room','고양이 방','가구와 소품']];
 let X=null;
 const cur=()=>{const P=load();return{P,S:st(P)}},coinI='<i class="cn"></i>',pct=v=>`+${v}%`,
   slotOf=id=>IT[id].s,wearIds=s=>Object.keys(IT).filter(id=>s==='pet'?IT[id].s==='pet':IT[id].s!=='pet');
@@ -453,7 +453,7 @@ function pop(g,t){css();const e=$c('div','nygp',`<div>${art(g.art)}<b>${esc(g.te
 function back(){const g=document.querySelector('.nygp');if(g){g.onclick();return true}if(X&&X.d.classList.contains('on')){closeX();return true}if(E){E.back();return true}return false}
 /* ---------- 칭호 이름표: 등급마다 재질이 다르고, 이름에 맞는 문장이 붙어요 ---------- */
 const TG_={paw:'<ellipse cx="8" cy="10.6" rx="3.6" ry="3"/><circle cx="3.6" cy="7.4" r="1.6"/><circle cx="6.4" cy="4.6" r="1.6"/><circle cx="9.6" cy="4.6" r="1.6"/><circle cx="12.4" cy="7.4" r="1.6"/>',fish:'<path d="M1.5 8C4 3.800 9 3.500 11 7L15 4.200V11.800L11 9C9 12.500 4 12.200 1.500 8Z"/>',crown:'<path d="M1.800 4.500L5 7.500L8 2.500L11 7.500L14.200 4.500L12.800 13H3.200Z"/>',star:'<path d="M8 1.200L10 5.800L15 6.200L11.200 9.500L12.400 14.400L8 11.800L3.600 14.400L4.800 9.500L1 6.200L6 5.800Z"/>',fire:'<path d="M8.500 1C9 4 13 6 13 10a5 5 0 0 1-10 .300C3 8 4.500 7 5 5c1 .5 1.500 1.300 1.600 2.200C8 6 8.700 3.500 8.500 1Z"/>',bolt:'<path d="M9.500 1L3 9h4l-1 6 7-8.500H8.800Z"/>',heart:'<path d="M8 14C-1 8 2 2 5 2.500Q7 2.800 8 5Q9 2.800 11 2.500C14 2 17 8 8 14Z"/>',moon:'<path d="M11 1.500A6.800 6.800 0 1 0 14.500 10.500A5.600 5.600 0 0 1 11 1.500Z"/>',gem:'<path d="M4 2.500H12L15 6.300L8 14.500L1 6.300Z"/>',home:'<path d="M8 1.500L15 7.500H13V14H9.800V10H6.200V14H3V7.500H1Z"/>',eye:'<path fill-rule="evenodd" d="M1 8Q8 .5 15 8Q8 15.500 1 8ZM8 5A3 3 0 1 0 8 11A3 3 0 1 0 8 5Z"/>',time:'<path fill-rule="evenodd" d="M8 1A7 7 0 1 0 8 15A7 7 0 1 0 8 1ZM7 4H9V7.500L11.500 9.500L10.300 11L7 8.500Z"/>',boot:'<path d="M4 1.500H9V7.500L14 9.500Q15 10 15 13H2.500V9Z"/>',gift:'<path d="M1.500 5H14.500V8H13.500V14.500H2.500V8H1.500ZM8 5C3 5 3 1 5.500 1Q7.500 1 8 4Q8.500 1 10.500 1C13 1 13 5 8 5Z"/>',shield:'<path d="M8 1L14 3Q14.500 11 8 15Q1.500 11 2 3Z"/>'},
-  TK=[['fish','생선|물고기|배달|낚'],['crown','왕|지배|주인|재벌|신$|창시|전설|대장|명인'],['fire','콤보|연쇄|피버|폭|불|포격|대포|연승'],['heart','하트|단짝|사랑|상처|회복|물약|짝꿍'],['moon','달|밤|별빛|구름|은하|하늘'],['star','별|스타|빛|마스터|완벽|무결'],['time','시간|초|개근|하루|한 달|한달|출석|매일|약속|꾸준'],['boot','달리|러너|질주|발걸음|100m|바퀴|바람|산책|km'],['bolt','번개|날쌘|질주|빠른|손'],['eye','눈|투시|천리안|힌트|보기|명사수|백발'],['home','방|집|인테리어|가구|하우스|타워|은신처'],['shield','철벽|방석|지킴|수호|불굴|도전'],['gift','선물|캔|상점|수집|옷장|컬렉|심부름|임무'],['gem','장인|박사|전문|달인|강화|코인|부자|금고']];
+  TK=[['fish','생선|물고기|배달|낚'],['crown','왕|지배|주인|재벌|신$|창시|전설|대장|명인'],['fire','콤보|연쇄|피버|폭|불|포격|대포|연승'],['heart','하트|단짝|사랑|상처|회복|물약|짝꿍'],['moon','달|밤|별빛|구름|은하|하늘'],['star','별|스타|빛|마스터|완벽|무결'],['time','시간|초|개근|하루|한 달|한달|출석|매일|약속|꾸준'],['boot','등반|달리|러너|질주|발걸음|100m|바퀴|바람|산책|km'],['bolt','번개|날쌘|질주|빠른|손'],['eye','눈|투시|천리안|힌트|보기|명사수|백발'],['home','방|집|인테리어|가구|하우스|타워|은신처'],['shield','철벽|방석|지킴|수호|불굴|도전'],['gift','선물|캔|상점|수집|옷장|컬렉|심부름|임무'],['gem','장인|박사|전문|달인|강화|코인|부자|금고']];
 const glyph=n=>{for(const[g,r]of TK)if(new RegExp(r).test(n))return TG_[g];return TG_.paw};
 function titleHTML(n,t='common',big){css();return`<span class="nyt n-${t}${big?' lg':''}"><i><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">${glyph(n)}</svg></i><b>${esc(n)}</b></span>`}
 const isOpen=()=>!!E||!!document.querySelector('.nygp')||!!document.getElementById('nyx')?.classList.contains('on');

@@ -196,7 +196,7 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 <div class="glv" id="l3"></div><div class="stat"><span id="s3"></span></div></div>
 </button>
 <button class="card c4" id="g4" type="button">
-<div class="art" data-g="jump"><img src="shots/jump.jpg" alt="" width="720" height="450" onerror="this.remove()"><span class="tag">대포 발사</span>
+<div class="art" data-g="jump"><img src="shots/jump.jpg" alt="" width="720" height="450" onerror="this.remove()"><span class="tag">캣타워 등반</span>
 <svg viewBox="0 0 150 120"><rect x="67" y="0" width="16" height="120" fill="#d9a066" stroke="#2a1608" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M67 14l16 5M67 26l16 5M67 74l16 5M67 86l16 5M67 98l16 5" stroke="#b27a44" stroke-width="3"/>
 <g stroke="#2a1608" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="42" width="52" height="11" rx="5.5" fill="#8fe0c8"/><rect x="96" y="66" width="48" height="11" rx="5.5" fill="#ffb7cd"/><rect x="14" y="106" width="62" height="11" rx="5.5" fill="#8fe0c8"/></g>
 <g data-cat="1" transform="translate(14 7) scale(.37)"></g>
@@ -204,7 +204,7 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 <g fill="#fff" stroke="#2a1608" stroke-width="2"><circle cx="75" cy="66" r="3.4"/><circle cx="84" cy="54" r="3"/></g>
 <path d="M112 46q14 6 18-6" fill="none" stroke="#2a1608" stroke-width="10" stroke-linecap="round"/><path d="M112 46q14 6 18-6" fill="none" stroke="#ff9a2e" stroke-width="5" stroke-linecap="round"/><g data-cat="0" data-mood="pop" transform="translate(83 4) scale(.46) rotate(14 50 50)"></g></svg>
 </div>
-<div class="body"><h2>고양이 대포</h2><p>뿅! 날아가 생선을 배달해요</p>
+<div class="body"><h2>폴짝! 캣타워</h2><p>웅크렸다 폴짝! 꼭대기까지 올라요</p>
 <div class="glv" id="l4"></div><div class="stat"><span id="s4"></span></div></div>
 </button>
 <button class="card c6" id="g6" type="button">
@@ -259,7 +259,7 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 </div>
 </div>
 <div class="beta" id="beta" hidden>🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요</div>
-<p id="ver">베타 버전 2026.12.24.1623</p>
+<p id="ver">베타 버전 2026.12.24.1733</p>
 <script src="common.js"></script>
 <script src="plus.js"></script>
 <script src="voice.js"></script>
@@ -410,10 +410,10 @@ show();dot();greet();blink();addEventListener('pageshow',()=>{show();dot()});doc
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   6ac8e071f9 이 화면의 버전, ./ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   ef2a2d2bc3 이 화면의 버전, ./ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='6ac8e071f9',BASE='./';let last=0,skip='',bar=null;
+  const VER='ef2a2d2bc3',BASE='./';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

@@ -442,7 +442,7 @@ const GUESTS=[
  {id:'g_pang',n:'퐁퐁냥',t:'고양이 맞추기에서 3,000점을 넘기면 놀러 와요',ok:(P,R)=>(P.pangBest|0)>=3000,k:11,pr:P=>[P.pangBest,3000],hi:'콤보 구경시켜 줄까냥?'},
  {id:'g_merge',n:'통통냥',t:'고양이 키우기에서 통통냥을 만들면 놀러 와요',ok:(P,R)=>(P.mergeTop|0)>=9,k:9,pr:P=>[P.mergeTop,9],hi:'문이 조금 좁았다냥'},
  {id:'g_search',n:'탐정냥',t:'냥서치 퍼즐을 30개 풀면 놀러 와요',ok:(P,R)=>(P.solved|0)>=30,k:7,pr:P=>[P.solved,30],hi:'간식 냄새의 범인을 찾으러 왔다냥'},
- {id:'g_jump',n:'비행냥',t:'고양이 대포에서 별을 12개 모으면 놀러 와요',ok:(P,R)=>jumpStars(P)>=12,k:12,pr:P=>[jumpStars(P),12],hi:'착륙 성공! 푹신하다냥'},
+ {id:'g_jump',n:'비행냥',t:'폴짝! 캣타워에서 별을 12개 모으면 놀러 와요',ok:(P,R)=>jumpStars(P)>=12,k:12,pr:P=>[jumpStars(P),12],hi:'착륙 성공! 푹신하다냥'},
  {id:'g_cozy',n:'아늑냥',t:'방의 아늑함이 300이 되면 놀러 와요',ok:(P,R)=>cozyOf(R)>=300,k:13,pr:(P,R)=>[cozyOf(R),300],hi:'이 방, 눕자마자 졸리다냥'},
  {id:'g_rich',n:'부자냥',t:'물건을 15개 모으면 놀러 와요',ok:(P,R)=>R.own.length>=15,k:14,pr:(P,R)=>[R.own.length,15],hi:'물건 보는 눈이 있다냥'}
 ];
@@ -1493,7 +1493,7 @@ let ntab='fr';
 function openBook(t){if(t)ntab=t;$('bookdot').hidden=true;renderBook();$('bookm').classList.add('on');$('nb').scrollTop=0}
 function renderBook(){
   document.querySelectorAll('.nt button').forEach(b=>{const on=b.dataset.n===ntab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});const P=NY.load(),n=$('nb');
-  if(ntab==='fr'){const C=normCat(P),t=mateOf(dayN());n.innerHTML='<p class="psum">방·맞추기·대포에서 함께 정이 들어요</p>'+CNAME.map((nm,i)=>{const L=loveLv(C.love[i]);return `<div class="fr"><canvas width="128" height="128"></canvas><div><b>${nm}</b>${hearts(C.love[i])}${i===t?' <span class="td">오늘 놀러 왔어요</span>':''}${STORY[i].slice(0,L).map(s=>`<p>${s}</p>`).join('')}${L<5?`<p class="lk">하트 ${L+1}칸이면 들려줄게요</p>`:''}</div></div>`}).join('');
+  if(ntab==='fr'){const C=normCat(P),t=mateOf(dayN());n.innerHTML='<p class="psum">방·맞추기·폴짝! 캣타워에서 함께 정이 들어요</p>'+CNAME.map((nm,i)=>{const L=loveLv(C.love[i]);return `<div class="fr"><canvas width="128" height="128"></canvas><div><b>${nm}</b>${hearts(C.love[i])}${i===t?' <span class="td">오늘 놀러 왔어요</span>':''}${STORY[i].slice(0,L).map(s=>`<p>${s}</p>`).join('')}${L<5?`<p class="lk">하트 ${L+1}칸이면 들려줄게요</p>`:''}</div></div>`}).join('');
     n.querySelectorAll('canvas').forEach((c,i)=>faceTo(c,MATE[i]))}
   else if(ntab==='gu'){n.innerHTML=`<p class="psum">만난 손님 ${nGuest(R)} / ${GUESTS.length}마리</p><div class="gb">`+GUESTS.map(gs=>{const t=R.guests[gs.id],d=t?new Date(t):null,[a,b]=gs.pr(P,R),v=Math.min(b,a|0);
       return `<div class="gc${t?' met':''}"><canvas width="220" height="184"${t?'':' style="filter:brightness(.3) saturate(.5);opacity:.75"'}></canvas><b>${t?gs.n:'???'}</b>${t?`<span class="ok">${CHK}${t>1?`${d.getMonth()+1}월 ${d.getDate()}일에 `:''}왔어요</span>`:''}<small>${gs.t}</small>${t?'':`<div class="nbr"><u><s style="width:${(v/b*100).toFixed(1)}%"></s></u>${v.toLocaleString()}/${b.toLocaleString()}</div>`}</div>`}).join('')+'</div>';
@@ -1675,10 +1675,10 @@ window.__R={look:lookOut,react:id=>react(SK.find(k=>R.slots[k]===id),id),idleNow
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   6ac8e071f9 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   ef2a2d2bc3 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='6ac8e071f9',BASE='../';let last=0,skip='',bar=null;
+  const VER='ef2a2d2bc3',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

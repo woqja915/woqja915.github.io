@@ -183,7 +183,7 @@ function game(P,c,x,g,lost){const S=st(P),q=sum(P),R={bc:0,bx:0,gift:null,why:[]
       if(S.gp>=GPITY||Math.random()*100<GP*(luck?2:1)){S.gp=0;S.tot.gift=(S.tot.gift|0)+1;R.gift=giveGift(P,S,GIFT.game)}}}
   return R}
 /* ---------- 임무 ---------- */
-const GN={search:'냥서치',pang:'고양이 맞추기',merge:'고양이 키우기',jump:'고양이 대포',run:'골목 달리기'},
+const GN={search:'냥서치',pang:'고양이 맞추기',merge:'고양이 키우기',jump:'고양이 대포',run:'거기 서, 쥐!'},
   MA=[['n',4,'아무 게임이나 4판 하기',50],['c',150,'게임에서 코인 150개 벌기',60],['x',120,'게임에서 경험치 120 모으기',50],['n',6,'아무 게임이나 6판 하기',70]],
   MB=[['g:pang',2],['g:merge',1],['g:jump',2],['g:run',2],['g:search',1]].map(([k,n])=>[k,n,`${GN[k.slice(2)]} ${n}판 하기`,50]),
   MC=[['kinds',2,'서로 다른 게임 2가지 하기',40],['tg',1,'오늘의 게임 한 판 하기',40],['kinds',3,'서로 다른 게임 3가지 하기',70],['tg',3,'오늘의 게임 3판 하기',70]],
@@ -394,7 +394,7 @@ function css(){if(document.getElementById('nypluscss'))return;const s=$c('style'
 @media(max-height:700px){#nyx .mw{width:104px}#nyx .bk{height:38px}#nyx .ch{margin:3px 0}#nyx .dt{padding:7px 12px 9px}#nyx .dt small{display:none}}@media(max-width:380px){#nyx .b{padding:4px 8px;font-size:15px}#nyx .ub .b{min-width:68px}#nyx .tb button{font-size:14.500px}}
 `;document.head.append(s)}
 /* ---------- 상점·꾸미기 창 (한 창에 탭 다섯 개) ---------- */
-const TABS=[['mate','짝꿍'],['wear','장신구'],['pet','펫'],['use','아이템'],['more','더보기']],GL=[['search','냥서치','도구·고양이 옷·음악'],['pang','고양이 맞추기','시간·힌트·폭죽'],['merge','고양이 키우기','망치·바꾸기·흔들기'],['jump','고양이 대포','조준·폭탄·연장'],['run','골목 달리기','방패·자석·이어달리기'],['room','고양이 방','가구와 소품']];
+const TABS=[['mate','짝꿍'],['wear','장신구'],['pet','펫'],['use','아이템'],['more','더보기']],GL=[['search','냥서치','도구·고양이 옷·음악'],['pang','고양이 맞추기','시간·힌트·폭죽'],['merge','고양이 키우기','망치·바꾸기·흔들기'],['jump','고양이 대포','조준·폭탄·연장'],['run','거기 서, 쥐!','방패·자석·이어달리기'],['room','고양이 방','가구와 소품']];
 let X=null;
 const cur=()=>{const P=load();return{P,S:st(P)}},coinI='<i class="cn"></i>',pct=v=>`+${v}%`,
   slotOf=id=>IT[id].s,wearIds=s=>Object.keys(IT).filter(id=>s==='pet'?IT[id].s==='pet':IT[id].s!=='pet');

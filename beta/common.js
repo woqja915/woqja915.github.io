@@ -42,7 +42,7 @@
     return{lv0,lv1,up,g0,g1,gup,...plus};
   }
   const xpInfo=x=>{const L=lvOf(x),a=lvAt(L),b=lvAt(L+1);return{L,cur:(x|0)-a,need:b-a,pct:Math.round(((x|0)-a)/(b-a)*100)}};
-    const GAMES={search:'냥서치',pang:'고양이 맞추기',merge:'고양이 키우기',room:'고양이 방',jump:'고양이 대포',run:'골목 달리기'};
+    const GAMES={search:'냥서치',pang:'고양이 맞추기',merge:'고양이 키우기',room:'고양이 방',jump:'고양이 대포',run:'거기 서, 쥐!'};
 
   /* ---------- 캣타워 창: 냥서치의 출석·랭킹·선물함·옵션 화면을 투명한 창으로 띄워요 ----------
      kind: att | rank | gift | opt | notes, g: 랭킹 게임(total|search|pang|merge|jump|run|room) */

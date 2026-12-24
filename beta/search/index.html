@@ -1050,7 +1050,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <h2 id="askt">문의하기</h2>
 <p>버그, 의견, 궁금한 점을 메일로 보내 주세요. 비밀번호는 적지 마세요.</p>
 <p id="askad" style="font:400 19px Jua,sans-serif;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;margin:12px 0 4px">myohan.help@gmail.com</p>
-<p class="note" id="askv">베타 버전 2026.12.24.1316</p>
+<p class="note" id="askv">베타 버전 2026.12.24.1608</p>
 <div class="tools" style="grid-template-columns:1fr 1fr;margin-top:12px">
 <button class="btn" id="askcp" type="button" style="background:#2f9bff;color:#fff">주소 복사</button>
 <a class="btn main" id="askgo" style="text-decoration:none">메일 쓰기</a>
@@ -3067,9 +3067,9 @@ let DB=null,UA=null,UID=null,rows=[],rtab='stage',canWrite=true,writing=Promise.
 const okT=v=>typeof v==='number'&&v>0&&v<360000;
 function rnote(t){$('rnote').textContent=t;$('rnote').hidden=!t}
 // 다른 게임 최고 기록 (캣타워 안에서만 보여요). 기록은 같은 기기 저장소에서 읽어 랭킹에 올려요
-const RG=[['search','냥서치'],['pang','고양이 맞추기'],['merge','고양이 키우기'],['jump','고양이 대포'],['run','골목 달리기'],['room','고양이 방']];
+const RG=[['search','냥서치'],['pang','고양이 맞추기'],['merge','고양이 키우기'],['jump','고양이 대포'],['run','거기 서, 쥐!'],['room','고양이 방']];
 const RG_UNIT={pang:'점',merge:'점',jump:'점',run:'m',room:'아늑함'};
-const RG_NOTE={run:'골목 달리기 한 판 최고 거리',pang:'고양이 맞추기 한 판 최고 점수',merge:'고양이 키우기 한 판 최고 점수',jump:'고양이 대포 스테이지 최고 점수 합계',room:'고양이 방 최고 아늑함'};
+const RG_NOTE={run:'거기 서, 쥐! 한 판 최고 거리',pang:'고양이 맞추기 한 판 최고 점수',merge:'고양이 키우기 한 판 최고 점수',jump:'고양이 대포 스테이지 최고 점수 합계',room:'고양이 방 최고 아늑함'};
 function gameBest(){const A=k=>P.jump&&Array.isArray(P.jump[k])?P.jump[k]:[],b2=A('b2'),j=A('best').length>b2.length?A('best').map((v,i)=>Math.max(+v||0,+b2[i]||0)):b2.map((v,i)=>Math.max(+v||0,+A('best')[i]||0));   // b2: 옛 버전이 best를 8칸으로 잘라도 남는 사본
   const n=v=>Math.max(0,Math.min(9999999,Math.floor(+v||0)));
   return{pang:n(P.pangBest),merge:n(P.mergeBest),jump:n(j.reduce((a,b)=>a+(+b||0),0)),room:n(P.room&&(P.room.best||P.room.cozy)),run:n(P.runBest)}}
@@ -4050,6 +4050,10 @@ $('adsend').onclick=async()=>{
 
 /* ---------- 업데이트 소식 (새 소식은 맨 위에 추가하고 v를 바꿔요) ---------- */
 const NOTES=[
+  {v:'2026-12-25b',t:'🐭 골목 달리기가 「거기 서, 쥐!」로 바뀌었어요',items:[
+    '낮잠 자는 고양이의 머리를 밟고 달아나는 <b>생선 도둑</b>을 쫓아가요. 생선을 모을수록 가까워지고, 12개를 모으면 잡아서 생선 파티가 열려요.',
+    '많이 잡으면 <b>다람쥐, 꽃게, 태엽 오리, 로봇 청소기</b>도 쫓을 수 있어요. 타이틀의 「쫓을 상대」에서 골라요.',
+    '최고 기록과 별, 칭호는 그대로예요.']},
   {v:'2026-12-25a',t:'🎀 짝꿍 고양이와 새 상점',items:[
     '<b>스테이지가 크게 늘었어요</b>: 고양이 맞추기 60개, 고양이 키우기 40개, 고양이 대포 48개, 골목 달리기 도전 코스 30개.',
     '<b>짝꿍 고양이</b>를 고르고 장신구 23가지와 펫 12가지로 꾸며요. 입힌 것에 따라 코인·경험치·점수를 더 받아요.',
@@ -4254,10 +4258,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   0a48732fd0 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   3a440d4d5a 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='0a48732fd0',BASE='../';let last=0,skip='',bar=null;
+  const VER='3a440d4d5a',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

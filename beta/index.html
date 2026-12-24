@@ -217,7 +217,7 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 <ellipse cx="46" cy="72" rx="29" ry="17" fill="#ff9a2e" stroke="#2a1608" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M34 56v10M44 55v11" stroke="#d9600a" stroke-width="5" stroke-linecap="round"/><path d="M24 81q20 9 42 1" stroke="#fff1dc" stroke-width="6" fill="none" stroke-linecap="round"/>
 <g data-cat="0" data-mood="pop" transform="translate(48 16) scale(0.56) rotate(4 50 50)"></g><path d="M2 28h22M10 16h16M0 40h10" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
 </div>
-<div class="body"><h2>골목 달리기</h2><p>뛰어넘고 달려서 더 멀리!</p>
+<div class="body"><h2>거기 서, 쥐!</h2><p>생선 도둑을 쫓아 더 멀리!</p>
 <div class="glv" id="l6"></div><div class="stat"><span id="s6"></span></div></div>
 </button>
 <button class="card c5" id="g5" type="button">
@@ -259,7 +259,7 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 </div>
 </div>
 <div class="beta" id="beta" hidden>🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요</div>
-<p id="ver">베타 버전 2026.12.24.1316</p>
+<p id="ver">베타 버전 2026.12.24.1608</p>
 <script src="common.js"></script>
 <script src="plus.js"></script>
 <script src="voice.js"></script>
@@ -410,10 +410,10 @@ show();dot();greet();blink();addEventListener('pageshow',()=>{show();dot()});doc
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   0a48732fd0 이 화면의 버전, ./ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   3a440d4d5a 이 화면의 버전, ./ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='0a48732fd0',BASE='./';let last=0,skip='',bar=null;
+  const VER='3a440d4d5a',BASE='./';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

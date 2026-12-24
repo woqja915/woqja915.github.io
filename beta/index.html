@@ -136,7 +136,7 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 .td{position:absolute;left:0;right:0;bottom:0;padding:12px 10px 6px;background:linear-gradient(#2a160800,#2a1608d9 45%);color:#fff;font-size:13px;line-height:1.3;text-align:left}.td b{display:block;width:max-content;margin-bottom:3px;padding:1px 8px;border-radius:8px;background:#ffd23f;color:#2a1608;font:400 15px Jua,sans-serif}
 @media(min-width:600px){.cards{grid-template-columns:repeat(3,1fr);max-width:860px;gap:16px}.sect,.wide{max-width:860px}.wide .art{aspect-ratio:auto;min-height:210px}#vw{display:none}}
 /* 휴대폰 아이콘 보기: 놀이 화면 사진 대신 그림만 작게 */
-@media(max-width:599.9px){.ico .cards{grid-template-columns:repeat(3,1fr);gap:12px 10px}.ico .cards .art{aspect-ratio:1}.ico .cards .art img,.ico .cards .tag,.ico .cards p,.ico .cards .glv,.ico .cards .stat{display:none}.ico .cards .art svg{width:84%;height:84%}.ico .cards .body{padding:7px 4px 9px;justify-content:center}.ico .cards h2{font-size:15px;line-height:1.2;text-align:center;word-break:keep-all}.ico .cards .td{padding:0 0 5px;background:none;font-size:0}.ico .cards .td b{margin:0 auto;padding:1px 7px;font-size:12.5px}}
+@media(max-width:599.9px){.ico .cards{grid-template-columns:repeat(3,1fr);gap:12px 10px}.ico .card .art{aspect-ratio:1}.ico .card .art img,.ico .card .tag,.ico .card p,.ico .card .glv,.ico .card .stat,.ico .rlv{display:none}.ico .card .art svg{width:84%;height:84%;margin:0}.ico .wide{width:calc((100% - 20px)/3);margin:10px 0 0}.ico .card .dot{padding:0;background:none;box-shadow:none;font-size:0}.ico .card .body{padding:7px 4px 9px;justify-content:center}.ico .card h2{font-size:15px;line-height:1.2;text-align:center;word-break:keep-all}.ico .card .td{padding:0 0 5px;background:none;font-size:0}.ico .card .td b{margin:0 auto;padding:1px 7px;font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -249,7 +249,7 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 </div>
 </div>
 <div class="beta" id="beta" hidden>🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요</div>
-<p id="ver">베타 버전 2026.12.24.1143</p>
+<p id="ver">베타 버전 2026.12.24.1149</p>
 <script src="common.js"></script>
 <script src="plus.js"></script>
 <script src="voice.js"></script>
@@ -401,10 +401,10 @@ show();dot();greet();blink();addEventListener('pageshow',()=>{show();dot()});doc
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   a04580fb92 이 화면의 버전, ./ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   8f90cc47b1 이 화면의 버전, ./ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='a04580fb92',BASE='./';let last=0,skip='',bar=null;
+  const VER='8f90cc47b1',BASE='./';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

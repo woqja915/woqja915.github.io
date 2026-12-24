@@ -290,6 +290,8 @@ button{font-family:inherit}
 .fph{margin:0 auto;padding:5px 5px 2px;width:max-content;max-width:100%;border-radius:7px;background:#fff;box-shadow:0 0 0 2.5px #2a1608,0 4px 0 1px #2a160830;transform:rotate(-2deg)}.fph img{display:block;margin:0 auto;height:clamp(84px,17vh,150px);width:auto;border-radius:4px}.fph figcaption{font:400 12px/1.5 Jua,sans-serif;color:#5a3a14;text-align:center}
 @media(max-height:760px){.fph{display:none}}
 @media(prefers-reduced-motion:reduce){#leftd.low b{animation:none}}
+/* 좁은 휴대폰: 점수·남은 수·다음 고양이가 겹치지 않게 */
+.stat>*{flex:none}@media(max-width:420px){.instg .pills .pill{display:none}}@media(max-width:340px){.case .pills .pill{display:none}}
 </style>
 </head>
 <body>
@@ -1089,7 +1091,7 @@ function start(si){
   leave();SM.close();const d=si==null?null:si<0?SPECIAL(-1-si):STG[si],P1=NY.load();ST=d?{...d,i:si,sp:si<0,g:d.g.map(g=>({...g,n:0})),mv:d.m[0],t:d.S||0,wt:0,yarn:0,plus:0}:null;
   LN=d&&d.L?TOP+72:TOP;wind=combB=0;leftK='';bell=false;bigLv=NY.inv('merge','bigup',P1);limit=3+.3*NY.inv('merge','tough',P1);FEV.sec=8+.6*NY.inv('merge','fevup',P1);{const k=SM.norm(P1).skin|0;skin=k&&NY.inv('merge','skin'+k,P1)?k:0}
   const take=id=>sel[id]&&startItems(si).includes(id)&&NY.use('merge',id);if(take('more5')){ST.mv+=5;ST.plus=5}if(take('bell'))bell=true;const fev0=take('fever');left=ST?ST.mv:0;
-  $('case').classList.toggle('instg',!!ST);$('leftd').hidden=!ST;$('leftl').textContent=ST&&ST.S?'남은 시간':'남은 고양이';
+  $('case').classList.toggle('instg',!!ST);$('leftd').hidden=!ST;$('leftl').textContent=ST&&ST.S?'남은 시간':innerWidth<=460?'남음':'남은 고양이';
   $('title').hidden=true;$('howm').classList.remove('on');$('pickm').classList.remove('on');drawSG();fit();
   $('pausem').classList.remove('on');paused=false;$('pz').hidden=true;fevG=fevT=fevN=0;fevUI();combo=0;maxC=0;recDone=false;
   const P=NY.load();best0=ST?0:P.mergeBest|0;metTop=P.mergeTop|0;met.clear();tut=!P.mergePlays&&!(si>0||si<0);tmr=vt;catS=normCat(P);matePx=px*MR/C11_R[MATE[catS.pick]];
@@ -1372,10 +1374,10 @@ window.__M={STG,SM,get ST(){return ST},get left(){return left},set left(v){left=
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   8ecccd0518 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   0a48732fd0 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='8ecccd0518',BASE='../';let last=0,skip='',bar=null;
+  const VER='0a48732fd0',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

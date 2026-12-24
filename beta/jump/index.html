@@ -186,6 +186,7 @@ body{background-color:#7fd6c2;color:var(--ink);font:16px/1.5 "Gowun Dodum",syste
   .stat{flex-wrap:wrap;gap:4px 14px}.bar{grid-area:bar;flex-direction:column;align-items:flex-start}.mis{grid-area:mis;flex-direction:column}.mis .m{flex:none}.wrap{grid-area:wrap}.case>.tools{grid-area:tools;grid-template-columns:1fr;gap:9px;padding-top:4px}.tools .tbn{min-height:0}}
 .scene{position:fixed;inset:0;z-index:9;touch-action:none}.scene[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.rec .rays,.pstrip span,.toast2.on,#score.bump,.tbtn .dot,#tower .pulse,.tri .rr2 svg.on{animation:none!important}}
+@media(max-width:340px){.case .pills .pill{display:none}}
 </style>
 </head>
 <body class="attitle">
@@ -1346,10 +1347,10 @@ window.__J={
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   8ecccd0518 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   0a48732fd0 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='8ecccd0518',BASE='../';let last=0,skip='',bar=null;
+  const VER='0a48732fd0',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

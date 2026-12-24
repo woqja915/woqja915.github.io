@@ -22,7 +22,7 @@ html{background-color:#f0773a}
 body{background:#ff9f4a radial-gradient(circle at 50% -10%,#ffd08a,#ff9f4a 55%,#f0773a);color:var(--ink);font:16px/1.5 "Gowun Dodum",system-ui,sans-serif}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='%232a1608'%3E%3Cellipse cx='20' cy='26' rx='7' ry='6'/%3E%3Ccircle cx='11' cy='17' r='3'/%3E%3Ccircle cx='17' cy='12' r='3'/%3E%3Ccircle cx='24' cy='12' r='3'/%3E%3Ccircle cx='30' cy='17' r='3'/%3E%3C/g%3E%3C/svg%3E")}
 .app{position:relative;max-width:980px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
-.top{display:flex;align-items:center;gap:8px}
+.top{display:flex;align-items:center;gap:8px}.top>.pill,.top>.lvb,.top>.volb{flex:none}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:#2a1608cc;color:#fff7ef;font:400 16px Jua,sans-serif}
 .pill .c{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe58a,#f0a500);box-shadow:inset 0 0 0 1.5px #a86a00}
 .menu{display:grid;width:100%;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px auto 0;max-width:520px}
@@ -112,7 +112,7 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 .dot[hidden]{display:none}
 .beta{position:fixed;left:50%;bottom:max(4px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:2px 10px;border-radius:999px;background:#2a1608;color:#ffd36b;font-size:12px;white-space:nowrap;opacity:.85;pointer-events:none}
 @media (prefers-reduced-motion:reduce){#mate,.hop,#mis *,.eye,.say,.card{animation:none!important}.hrt{display:none}}
-.nmb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:40px;max-width:58%;padding:3px 10px 3px 12px;border-radius:14px;background:#fff7efee;box-shadow:0 3px 0 #2a160822;color:var(--ink);font:400 16px/1.2 Jua,sans-serif}.nmb b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nmb>svg{width:18px;flex:none}
+.nmb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:40px;min-width:0;max-width:58%;padding:3px 10px 3px 12px;border-radius:14px;background:#fff7efee;box-shadow:0 3px 0 #2a160822;color:var(--ink);font:400 16px/1.2 Jua,sans-serif}.nmb b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nmb>svg{width:18px;flex:none}
 .nmb:focus-visible,.bb1:focus-visible,.mb:focus-visible,#mis button:focus-visible{outline:3px solid #2a1608;outline-offset:2px}
 .big{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:520px;margin:12px auto 0}
 .bb1{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:9px;min-height:66px;padding:8px 12px;border-radius:20px;color:#fff;box-shadow:0 0 0 3px #2a1608,0 6px 0 3px #0003;transition:transform .09s}.bb1:active{transform:translateY(4px);box-shadow:0 0 0 3px #2a1608,0 2px 0 3px #0003}
@@ -133,6 +133,8 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 .td{position:absolute;left:0;right:0;bottom:0;padding:12px 10px 6px;background:linear-gradient(#2a160800,#2a1608d9 45%);color:#fff;font-size:13px;line-height:1.3;text-align:left}.td b{display:block;width:max-content;margin-bottom:3px;padding:1px 8px;border-radius:8px;background:#ffd23f;color:#2a1608;font:400 15px Jua,sans-serif}
 @media(min-width:600px){.cards{grid-template-columns:repeat(3,1fr);max-width:860px;gap:16px}.sect{max-width:860px}#vw{display:none}}
 /* 휴대폰 아이콘 보기: 놀이 화면 사진 대신 그림만 작게 */
+@media(max-width:400px){.top .lvb{display:none}}   /* 레벨은 바로 아래에도 나와요 */
+@media(max-width:340px){.cards .glv{gap:4px}.cards .glv .bar{display:none}}
 @media(max-width:599.9px){html:not(.ico) .s3{display:none}.ico .cards{grid-template-columns:repeat(3,1fr);gap:12px 10px}.ico .cards .art{aspect-ratio:1}.ico .cards .art img,.ico .cards .tag,.ico .cards p,.ico .cards .glv,.ico .cards .stat{display:none}.ico .cards .art svg{width:84%;height:84%;margin:0}.ico .cards .dot{top:8px;bottom:auto;padding:0;background:none;box-shadow:none;font-size:0}.ico .cards .body{padding:7px 4px 9px;justify-content:center}.ico .cards h2{font-size:15px;line-height:1.2;text-align:center;word-break:keep-all}.ico .cards .td{padding:0 0 5px;background:none;font-size:0}.ico .cards .td b{margin:0 auto;padding:1px 7px;font-size:12.5px}}
 </style>
 </head>
@@ -257,7 +259,7 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 </div>
 </div>
 <div class="beta" id="beta" hidden>🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요</div>
-<p id="ver">베타 버전 2026.12.24.1201</p>
+<p id="ver">베타 버전 2026.12.24.1316</p>
 <script src="common.js"></script>
 <script src="plus.js"></script>
 <script src="voice.js"></script>
@@ -408,10 +410,10 @@ show();dot();greet();blink();addEventListener('pageshow',()=>{show();dot()});doc
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   8ecccd0518 이 화면의 버전, ./ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   0a48732fd0 이 화면의 버전, ./ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='8ecccd0518',BASE='./';let last=0,skip='',bar=null;
+  const VER='0a48732fd0',BASE='./';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

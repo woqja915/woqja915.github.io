@@ -126,7 +126,8 @@ label.opt input{width:22px;height:22px;accent-color:#ff8a2a}
   .fs .case{width:min(calc(100vw - 380px),900px,calc(100dvh - 210px))}
 }
 .fs main{max-width:none;width:100%}
-@media(max-height:520px){.fs .case{width:min(100%,calc(100dvh - 190px))}}
+@media(max-height:520px){.fs .case{width:min(100%,600px)}.fs .case>.boardwrap{width:min(100%,calc(100dvh - 190px));margin-inline:auto}}
+@media(max-width:340px){.bar .pills{flex-wrap:wrap}}
 claude-share{vertical-align:middle;margin-left:6px}
 .tabs.shoptabs{margin:4px 0 6px;flex:none}
 #shop>.card{height:min(700px,calc(100dvh - 32px));display:flex;flex-direction:column}
@@ -195,7 +196,8 @@ body:has(.modal.on) #ttlpop{top:auto;bottom:76px}   /* 창의 '뒤로'와 아래
 
 .shieldi{display:inline-grid;place-items:center;width:26px;height:26px;margin-left:2px;vertical-align:middle}
 .shieldi svg{width:24px;height:24px}
-.shieldi[hidden]{display:none}
+button svg{pointer-events:none}   /* 누르는 사이 그림이 새로 그려져도 클릭이 사라지지 않게 */
+.stat .shieldi:not([hidden]){display:inline-block;margin-left:4px;vertical-align:middle}.shieldi[hidden]{display:none}
 .hearts{display:inline-flex;vertical-align:middle}
 .case{position:relative}
 #toy{position:absolute;right:-6px;bottom:-14px;width:46px;height:46px;pointer-events:none;animation:roll 3.6s ease-in-out infinite alternate;z-index:2}
@@ -676,6 +678,7 @@ html.svc .svc-x,html.hubm #tatt,html.hubm #tgift,html.hubm #ocpn,html.hubm #ogif
   :root:not(.fs) .case>:not(.boardwrap){grid-column:2}
   :root:not(.fs) .case>.bar{flex-direction:column;align-items:stretch}
   :root:not(.fs) .case>.bar .pills{flex-wrap:wrap}
+  :root:not(.fs) .case>.bar .stat{flex-wrap:wrap;gap:8px 14px}:root:not(.fs) .case>.bar .stat>div:last-child{flex-basis:100%}   /* 하트 4개와 방석도 들어가게 목숨은 한 줄을 따로 */
   :root:not(.fs) .case>.tools{grid-template-columns:1fr 1fr;align-self:end;row-gap:8px}
   :root:not(.fs) .case>.tools #new{grid-column:1/-1}
   :root:not(.fs) .stgline{flex-direction:column;align-items:flex-start;text-align:left}
@@ -1047,7 +1050,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <h2 id="askt">문의하기</h2>
 <p>버그, 의견, 궁금한 점을 메일로 보내 주세요. 비밀번호는 적지 마세요.</p>
 <p id="askad" style="font:400 19px Jua,sans-serif;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;margin:12px 0 4px">myohan.help@gmail.com</p>
-<p class="note" id="askv">베타 버전 2026.12.24.1201</p>
+<p class="note" id="askv">베타 버전 2026.12.24.1316</p>
 <div class="tools" style="grid-template-columns:1fr 1fr;margin-top:12px">
 <button class="btn" id="askcp" type="button" style="background:#2f9bff;color:#fff">주소 복사</button>
 <a class="btn main" id="askgo" style="text-decoration:none">메일 쓰기</a>
@@ -2247,6 +2250,7 @@ function build(){
   renderRec();renderHearts();board.classList.remove('won','over','shake');board.classList.toggle('dark',!!theme().dark);board.classList.toggle('pat',!!P.pat&&!theme().mono);board.classList.toggle('mono',!!theme().mono);
 }
 function render(){
+  if(!S)return;   // 첫 판을 만드는 중 (매일 선물이나 옵션이 먼저 그리려고 할 때)
   const {n,cells}=S;
   const cats=[];cells.forEach((v,i)=>v===2&&cats.push(i));
   const blocked=new Set(),dimSet=new Set();
@@ -2283,7 +2287,7 @@ function render(){
   tick(0);
   if(!S.done&&cats.length===n)win();
 }
-function renderHearts(){$('hearts').innerHTML=Array.from({length:Math.max(maxL(),S.lives)},(_,k)=>HEART_SVG.replace('class="heart"',`class="heart${k>=S.lives?' empty':''}"`)).join('');$('hearts').setAttribute('aria-label',`남은 하트 ${S.lives}개`)}
+function renderHearts(){if(!S)return;$('hearts').innerHTML=Array.from({length:Math.max(maxL(),S.lives)},(_,k)=>HEART_SVG.replace('class="heart"',`class="heart${k>=S.lives?' empty':''}"`)).join('');$('hearts').setAttribute('aria-label',`남은 하트 ${S.lives}개`)}
 function renderOpts(){
   const ps=ITEMS.filter(it=>it.pas);
   const own=ps.filter(it=>pOwned(it.id));
@@ -4250,10 +4254,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   8ecccd0518 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   0a48732fd0 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='8ecccd0518',BASE='../';let last=0,skip='',bar=null;
+  const VER='0a48732fd0',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

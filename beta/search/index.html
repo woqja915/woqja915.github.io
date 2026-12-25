@@ -1050,7 +1050,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <h2 id="askt">문의하기</h2>
 <p>버그, 의견, 궁금한 점을 메일로 보내 주세요. 비밀번호는 적지 마세요.</p>
 <p id="askad" style="font:400 19px Jua,sans-serif;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;margin:12px 0 4px">myohan.help@gmail.com</p>
-<p class="note" id="askv">베타 버전 2026.12.26.0037</p>
+<p class="note" id="askv">베타 버전 2026.12.26.0320</p>
 <div class="tools" style="grid-template-columns:1fr 1fr;margin-top:12px">
 <button class="btn" id="askcp" type="button" style="background:#2f9bff;color:#fff">주소 복사</button>
 <a class="btn main" id="askgo" style="text-decoration:none">메일 쓰기</a>
@@ -1888,7 +1888,7 @@ function gMakeUnique(n,deadline){
 
 /* ---------- human-style logic solver ----------
    L1 singles · L2 region↔line confinement · L3 common-neighbour elimination
-   L4 pigeonhole (k=2..4 regions ↔ k rows/cols) · L5 contradiction lookahead (place + propagate L1–L3)
+   L4 pigeonhole (k=2..4 regions ↔ k rows/cols) · L5 contradiction lookahead (place + at most 4 steps of L1–L3)
    level 6 = not solvable with these techniques. */
 function lsBuild(n,reg){
   const units=[];                       // 0..n-1 rows, n..2n-1 cols, 2n..3n-1 regions
@@ -1978,18 +1978,18 @@ function lsStep(G,st,lv){
     for(let i=0;i<n*n;i++){if(!st.cand[i])continue;
       const t={cand:st.cand.slice(),cat:st.cat.slice(),done:st.done.slice(),placed:st.placed};
       lsPlace(G,t,i);
-      if(lsPropagate(G,t,3)){st.cand[i]=0;return 1}
+      if(lsPropagate(G,t,3,4)){st.cand[i]=0;return 1}   // '만약에'는 4수 안에 막히는 것만
     }
     return 0;
   }
   return 0;
 }
 function popc(m){let c=0;while(m){m&=m-1;c++}return c}
-/* apply techniques ≤ maxLv to fixpoint; returns true if a contradiction appeared */
-function lsPropagate(G,st,maxLv){
-  for(;;){
+/* apply techniques ≤ maxLv to fixpoint (or `max` steps); returns true if a contradiction appeared */
+function lsPropagate(G,st,maxLv,max){
+  for(let k=0;;k++){
     if(lsBroken(G,st))return true;
-    if(st.placed===G.n)return false;
+    if(st.placed===G.n||k===max)return false;
     let p=0;for(let lv=1;lv<=maxLv&&!p;lv++)p=lsStep(G,st,lv);
     if(!p)return false;
   }
@@ -2020,18 +2020,19 @@ function gradePuzzle(n,reg){
 /* distance of a grade from the target band (0 = hit) */
 function gTargetDist(t,g){
   const L=g.level,c4=g.counts[4],c5=g.counts[5];
+  if(L===6)return 99-Math.min(20,g.steps*.3);   // 4수 안의 '만약에'로 안 풀리는 판은 내지 않아요
+  if(c5>8)return 50+Math.min(20,c5*.3);          // '만약에'를 8번 넘게 되풀이해야 하는 판도요
   if(t==='beginner')return L<=2?0:(L-2)*10+g.score/1000;
   if(t==='intermediate')return L===3?0:L<3?(3-L)*10:(L-3)*10;
   if(t==='advanced')return L===4&&c4<6?0:L<4?(4-L)*10-g.counts[3]*0.1:(L===4?1:(L-4)*10);
-  if(t==='grandmaster'){            // boss stages: several lookahead steps, or beyond the solver
-    if((L===5&&c5>=3)||L===6)return 0;
+  if(t==='grandmaster'){            // boss stages: several short lookahead steps
+    if(L===5&&c5>=3)return 0;
     if(L===5)return 3-c5;
     return (5-L)*10+3-(L===4?c4*0.5:0);
   }
   /* master */
   if((L===5&&(c5>=2||c4>=1))||(L===4&&c4>=3))return 0;
   if(L===5)return 1;                     // single lookahead only: near miss
-  if(L===6)return 5;                     // needs deeper search than the solver: harsh, keep as fallback
   return (5-L)*10-(L===4?c4:0)-g.counts[3]*0.05;
 }
 /* move one non-solution border cell into an adjacent region, keeping connectivity + uniqueness */
@@ -2053,21 +2054,21 @@ function makeGradedPuzzle(n,target,opts){
   const budget=opts.budgetMs||2500,climb=opts.climb==null?40:opts.climb;
   const t0=Date.now();let best=null,bestD=1e9,bases=0;
   const isSol=new Uint8Array(n*n);
+  const over=()=>Date.now()-t0>(bestD>=50?budget*2:budget);   // 너무 어려운 판뿐이면 조금 더 찾아요
   while(bases<(opts.maxBases||400)){
-    const base=gMakeUnique(n,best?t0+budget:0);bases++;if(!base&&best)break;if(!base)continue;
+    const base=gMakeUnique(n,best?t0+(bestD>=50?budget*2:budget):0);bases++;if(!base&&best)break;if(!base)continue;
     let reg=base.reg,g=gradePuzzle(n,reg),d=gTargetDist(target,g);
     if(d<bestD){bestD=d;best={reg,sol:base.sol,g}}
-    if(d===0)break;
-    if(Date.now()-t0>budget)break;
+    if(d===0||over())break;
     // local search toward the target band
     isSol.fill(0);for(let r=0;r<n;r++)isSol[r*n+base.sol[r]]=1;
     for(let s=0;s<climb&&d>0;s++){
       const r2=gMutate(n,reg,isSol,base.sol,30);if(!r2)break;
       const g2=gradePuzzle(n,r2),d2=gTargetDist(target,g2);
       if(d2<=d){reg=r2;g=g2;d=d2;if(d<bestD){bestD=d;best={reg,sol:base.sol,g}}}
-      if(Date.now()-t0>budget)break;
+      if(over())break;
     }
-    if(d===0||Date.now()-t0>budget)break;
+    if(d===0||over())break;
   }
   if(!best)return null;
   // relabel regions randomly so colours don't leak the solution's row order
@@ -2096,7 +2097,7 @@ function gradedAsync(n,target){
     try{
       if(gw===false)return fin(null);
       if(!gw){
-        const src=GRADER_FUNCS.map(f=>f.toString()).join('\n')+'\nonmessage=e=>postMessage({id:e.data.id,p:makeGradedPuzzle(e.data.n,e.data.target,{budgetMs:2500})});';
+        const src=GRADER_FUNCS.map(f=>f.toString()).join('\n')+'\nonmessage=e=>postMessage({id:e.data.id,p:makeGradedPuzzle(e.data.n,e.data.target,{budgetMs:e.data.n>14?5000:2500})});';
         gw=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
         gw.onmessage=e=>{const f=gwCb[e.data.id];delete gwCb[e.data.id];f&&f(e.data.p)};
         gw.onerror=gwFail;
@@ -2538,10 +2539,10 @@ function findHint(){
         return{type:'x',key:[],x,title:'이 칸들은 고양이 자리가 아니에요',steps:groups||[
           ST('구역 몇 개가 꼭 같은 수의 줄 안에만 들어가야 해요. 그러면 그 줄들의 고양이는 모두 그 구역들 몫이에요.',{x}),
           ST('그래서 빨갛게 깜빡이는 칸에는 고양이가 올 수 없어요.',{x})]}}}}
-  // 5) 놓아 보면 막히는 칸
-  for(let i=0;i<N;i++){if(!st.cand[i])continue;
+  // 5) 놓아 보면 막히는 칸 (가장 짧은 '만약에'부터)
+  for(const max of [0,1,2,4,undefined])for(let i=0;i<N;i++){if(!st.cand[i])continue;
     const t={cand:st.cand.slice(),cat:st.cat.slice(),done:st.done.slice(),placed:st.placed};lsPlace(G,t,i);
-    if(!lsPropagate(G,t,3))continue;
+    if(!lsPropagate(G,t,3,max))continue;
     let bu=-1;for(let u=0;u<U;u++)if(!t.done[u]&&!lsCands(G,t,u).length){bu=u;break}
     const chain=t.placed-st.placed>1,lost=bu>=0?G.units[bu].filter(j=>st.cand[j]):[];
     return{type:'x',key:[],x:[i],title:'여기는 고양이 자리가 아니에요',steps:[
@@ -4051,6 +4052,10 @@ $('adsend').onclick=async()=>{
 
 /* ---------- 업데이트 소식 (새 소식은 맨 위에 추가하고 v를 바꿔요) ---------- */
 const NOTES=[
+  {v:'2026-12-26a',t:'🧩 냥서치: 너무 어려운 판은 이제 안 나와요',items:[
+    '"만약 여기 고양이가 있다면?" 하고 <b>4수보다 더 앞</b>을 봐야 하는 판은 나오지 않아요. 그런 생각을 8번 넘게 해야 하는 판도 뺐어요.',
+    '힌트는 <b>가장 짧게 확인할 수 있는 칸</b>부터 알려 줘요.',
+    '지금 풀던 판은 그대로예요. 새 판부터 바뀌어요.']},
   {v:'2026-12-25g',t:'🏷️ 게임 세 개의 이름이 바뀌었어요',items:[
     '고양이 맞추기 → <b>골골 삼총사</b>, 고양이 키우기 → <b>말랑 뚱냥</b>, 고양이 방 → <b>귤이네 방</b>이에요.',
     '이름만 바뀌었어요. 기록, 코인, 별, 칭호, 꾸민 방은 그대로예요.']},
@@ -4282,10 +4287,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   284ae3add4 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   911ddff72b 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='284ae3add4',BASE='../';let last=0,skip='',bar=null;
+  const VER='911ddff72b',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

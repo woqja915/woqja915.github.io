@@ -9,7 +9,7 @@
   // 레벨 L에서 L+1로 가려면 50+25(L-1) 경험치 (냥서치와 같아요)
   const lvAt=L=>50*(L-1)+25*(L-1)*(L-2)/2;
   const lvOf=x=>{let L=1;while(L<999&&lvAt(L+1)<=(x|0))L++;return L};
-  const OLDT={"대포 입문": "등반 입문", "대포 단골": "등반 단골", "포격 대장": "등반 대장", "달에 닿은 포수": "달에 닿은 등반가", "구름 위의 포수": "구름 위의 등반가", "퐁퐁 새내기": "맞추기 입문", "퐁퐁 콤보냥": "콤보 메이커", "퐁퐁 반짝냥": "2천점 돌파", "퐁퐁 단골손님": "맞추기 단골", "퐁퐁 폭탄냥": "폭발 전문가", "퐁퐁 콤보왕": "콤보 마스터", "퐁퐁 전설냥": "맞추기 명인", "새내기 뚱냥 집사": "키우기 입문", "말랑 뚱냥": "천점 돌파", "턱시도 뚱냥 집사": "턱시도 육성가", "성실한 뚱냥 집사": "꾸준한 집사", "포동포동 뚱냥": "3천점 돌파", "통통 뚱냥 박사": "노련한 육성가", "뚱냥왕의 친구": "왕을 키운 집사", "냥슝 새내기": "등반 입문", "거실 냥슝대장": "거실 정복자", "생선 되찾은 냥슝": "생선 탈환", "별 줍는 냥슝": "별 수집가", "와르르 별빛냥": "별빛 수집가", "한 방 냥슝": "한 발의 명수", "찍찍단 천적냥": "쥐잡이 명사수", "와르르 단골냥": "등반 단골", "첫 질주": "첫 100m", "골목 질주냥": "골목 러너", "바람 가르는 질주": "바람의 러너", "질주의 전설": "1km 러너", "생선 질주 수집가": "생선 수집가", "동네 한 바퀴 질주": "동네 한 바퀴", "쉬지 않는 질주냥": "장거리 러너", "매일매일 질주": "꾸준한 러너", "방 꾸미기 새내기": "첫 인테리어", "방 물건 수집가": "소품 수집가", "포근포근 방 장인": "인테리어 장인", "꿈의 방 건축냥": "드림 하우스", "방 손님 맞이꾼": "손님맞이", "손님 북적 방": "만석의 방", "방 밥당번": "성실한 밥당번"};
+  const OLDT={"백 마리의 출근길": "백 번의 출근길", "대포 입문": "등반 입문", "대포 단골": "등반 단골", "포격 대장": "등반 대장", "달에 닿은 포수": "달에 닿은 등반가", "구름 위의 포수": "구름 위의 등반가", "퐁퐁 새내기": "맞추기 입문", "퐁퐁 콤보냥": "콤보 메이커", "퐁퐁 반짝냥": "2천점 돌파", "퐁퐁 단골손님": "맞추기 단골", "퐁퐁 폭탄냥": "폭발 전문가", "퐁퐁 콤보왕": "콤보 마스터", "퐁퐁 전설냥": "맞추기 명인", "새내기 뚱냥 집사": "키우기 입문", "말랑 뚱냥": "천점 돌파", "턱시도 뚱냥 집사": "턱시도 육성가", "성실한 뚱냥 집사": "꾸준한 집사", "포동포동 뚱냥": "3천점 돌파", "통통 뚱냥 박사": "노련한 육성가", "뚱냥왕의 친구": "왕을 키운 집사", "냥슝 새내기": "등반 입문", "거실 냥슝대장": "거실 정복자", "생선 되찾은 냥슝": "생선 탈환", "별 줍는 냥슝": "별 수집가", "와르르 별빛냥": "별빛 수집가", "한 방 냥슝": "한 발의 명수", "찍찍단 천적냥": "쥐잡이 명사수", "와르르 단골냥": "등반 단골", "첫 질주": "첫 100m", "골목 질주냥": "골목 러너", "바람 가르는 질주": "바람의 러너", "질주의 전설": "1km 러너", "생선 질주 수집가": "생선 수집가", "동네 한 바퀴 질주": "동네 한 바퀴", "쉬지 않는 질주냥": "장거리 러너", "매일매일 질주": "꾸준한 러너", "방 꾸미기 새내기": "첫 인테리어", "방 물건 수집가": "소품 수집가", "포근포근 방 장인": "인테리어 장인", "꿈의 방 건축냥": "드림 하우스", "방 손님 맞이꾼": "손님맞이", "손님 북적 방": "만석의 방", "방 밥당번": "성실한 밥당번"};
   function load(){
     let P={};try{P=JSON.parse(localStorage.getItem(KEY+'-prefs')||'{}')||{}}catch(e){}
     if(typeof P!=='object'||Array.isArray(P))P={};
@@ -65,7 +65,7 @@
   }
 
   /* ---------- 게임별 상점 · 칭호 · 기록 ----------
-     NY.panel.init(game,{shop,ach,rec}) 뒤에 NY.panel.open('shop'|'ach'|'rec'), 상점 물건은 NY.inv / NY.use 로 써요.
+     NY.panel.init(game,{shop,ach,rec,dia:[{id,name,desc}]}) (dia는 상점 맨 아래 '준비 중' 상품) 뒤에 NY.panel.open('shop'|'ach'|'rec'), 상점 물건은 NY.inv / NY.use 로 써요.
      shop: [{id,name,desc,price,icon,kind:'cons'|'perm',max,(eff 한 줄 효과),(art 그림 svg)}]
      ach: [{id,title,desc,ok:P=>bool,coins,(prog:P=>[지금,목표])}]  rec: P=>[[이름,값],…]  괄호 안은 없어도 돼요 */
   const inv=(game,id,P)=>{P=P||load();return((P.inv||{})[game]||{})[id]|0};
@@ -154,6 +154,7 @@
 #nyp .bt.eq{background:#fff;box-shadow:inset 0 0 0 2.5px #e0a45c;font-size:15px}
 #nyp .bt.on{background:#3b9a62;color:#fff;box-shadow:none;font-size:15px}
 #nyp .bt.full{background:#d8f0dc;color:#236b41;box-shadow:none;cursor:default;font-size:15px}
+#nyp .it.dia .ic{background:#e3f7ef}#nyp .it .nydb svg{display:none}
 #nyp .it.own{background:#f3fbf3;box-shadow:0 0 0 2px #a9d8b4}#nyp .it.own .ic{background:#d8f0dc}
 #nyp .it.can{background:#fff0f5;box-shadow:0 0 0 3px #ff7ba0,0 3px 0 3px #ffc2d4}#nyp .it.can .ic{background:#ffdce7}#nyp .it.can .ic svg{animation:nypw 1.3s ease-in-out infinite}
 @keyframes nypw{0%,60%,100%{transform:none}70%{transform:rotate(-9deg)}80%{transform:rotate(9deg)}90%{transform:rotate(-5deg)}}
@@ -222,6 +223,7 @@
         return`<div class="it${full?' own':''}" data-it="${it.id}"><button class="ic" data-a="more" data-id="${it.id}" aria-label="${esc(it.name)} 설명">${pic(it)}</button><div><button class="mo" data-a="more" data-id="${it.id}" aria-expanded="${op}"><b>${esc(it.name)}</b><small>${esc(op?it.desc:eff)}${eff?` <em>${op?'접기':'자세히'}</em>`:''}</small></button>`+
           `<div class="pp"><span>${perm?(full?'계속 쓸 수 있어요':''):`가진 것 ${have}/${max}`}</span>${perm||max>9?'':Array.from({length:max},(_,i)=>`<i${i<have?' class="o"':''}></i>`).join('')}</div></div>`+
           (full?`<span class="bt full">${perm?'✓ 내 물건':'✓ 가득'}</span>`:`<button class="bt${lack>0?' off':''}" data-a="buy" data-id="${it.id}" aria-label="${esc(it.name)} ${it.price} 코인에 사기"><span>${CO}${it.price}</span><small>${lack>0?`${lack.toLocaleString()} 모자라요`:'사기'}</small></button>`)+'</div>'}).join(''):''}).join('')||'<p class="sub">아직 파는 물건이 없어요</p>')}
+    if(cur==='shop'&&PC.dia&&NY.dia.show)h+=`<div class="nsec">한 번 사면 늘 켜져 있어요</div>`+PC.dia.map(x=>`<div class="it dia"><span class="ic">${NY.dia.art(40)}</span><div><b>${esc(x.name)}</b><small>${esc(x.desc)}</small></div>${NY.dia.btn({id:'shop:'+x.id,text:'준비 중',label:x.name+' 준비 중'})}</div>`).join('');
     if(cur==='ach'){t='칭호';const g=(P.ach||{})[PG]||{},L=(PC.ach||[]).map(it=>{const got=!!g[it.id],can=!got&&!!it.ok(P),q=got||can?null:prog(it,P);return{it,got,can,q,r:q?q[0]/q[1]:0}}),n=L.filter(x=>x.got).length,tt=typeof P.gtitle==='string'?P.gtitle.trim():'',tw=(PC.ach||[]).find(x=>x.title===tt);
       h=`<div class="ntop${tt?'':' no'}">${medal(tt?'got':'go',tw&&tier(tw.coins))}<div><small>지금 대표 칭호 · 랭킹에 보여요</small><b>${tw?tchip(tt,tier(tw.coins)):tt?esc(tt):'아직 없어요'}</b><div class="nbr"><u><s style="width:${L.length?n/L.length*100:0}%"></s></u>모은 칭호 ${n}/${L.length}</div></div></div>`;const cn=L.filter(x=>x.can);if(cn.length>1)h+=`<button class="bt get all" data-a="all"><span>보상 ${cn.length}개 모두 받기</span><small>코인 +${cn.reduce((a,x)=>a+(x.it.coins|0),0)}</small></button>`;
       const row=x=>{const{it,got,can,q}=x,tr=tier(it.coins),eq=got&&P.gtitle===it.title;return`<div class="it ${got?'got':can?'can':'go'}" data-it="${it.id}"><span class="ic">${medal(got?'got':can?'can':'go',tr)}</span><div><b>${tchip(it.title,tr)}</b><small>${esc(it.desc)}</small>${q?`<div class="nbr"><u><s style="width:${Math.min(q[0]>=q[1]?96:100,q[0]/q[1]*100).toFixed(1)}%"></s></u>${q[0].toLocaleString()}/${q[1].toLocaleString()}</div>`:''}</div>`+
@@ -329,4 +331,28 @@
     const d=v<10?2:v<100?1:0,f=Math.floor(v*10**d+1e-9)/10**d;return(d?f.toFixed(d):cm(f))+UNIT[u]}
   window.NY={tie,goHome,beep,meow,sound,towerBtn,back,GAMES,BETA,KEY,lvAt,lvOf,load,update,reward,xpInfo,home:'../',svc,panel,inv,use,big};
 })();
+/* ---------- 다이아 틀 (모든 게임이 함께 써요) ----------
+   지금은 얻는 길도 쓰는 길도 없어요. 누르면 안내만 나와요. 수는 어디에도 저장하지 않아요(언제나 0)
+   NY.dia.open  정식 출시 뒤 서버 확인까지 붙인 다음에만 true
+   NY.dia.show  false면 다이아 단추·표시가 모두 사라져요 / NY.dia.ads  false면 광고 단추만 사라져요
+   NY.dia.btn({id,text,label,ad}) 단추 글(HTML)을 돌려줘요. 숨길 때는 ''. 눌림은 여기서 한꺼번에 받아요
+   NY.dia.chip() 다이아 수 표시 / NY.dia.art(크기) 그림 / NY.dia.say() 안내 글 / NY.dia.count() 0 */
+NY.dia=(()=>{const INK='#2a1608',MSG='정식 출시 후에 추가되는 기능이에요',esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  // 고양이 귀가 달린 다이아: 위쪽 두 모서리가 귀, 가운데 면이 얼굴 자리
+  const art=(n=20)=>`<svg class="nydi" width="${n}" height="${n}" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44.500L3.500 21L9.500 7L18 11H30L38.500 7L44.500 21Z" fill="#59dcb4"/><path d="M9.500 7L18 11L15 21H3.500Z" fill="#c9fbe9"/><path d="M38.500 7L30 11L33 21H44.500Z" fill="#36b993"/><path d="M15 21H33L24 44.500Z" fill="#8ff0d2"/><path d="M33 21H44.500L24 44.500Z" fill="#2fa684"/><path d="M3.500 21H44.500" stroke="${INK}" stroke-width="2" opacity=".45"/><path d="M24 44.500L3.500 21L9.500 7L18 11H30L38.500 7L44.500 21Z" fill="none" stroke="${INK}" stroke-width="3.600" stroke-linejoin="round"/></svg>`;
+  const tv=n=>`<svg class="nydi" width="${n}" height="${n}" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="9" width="40" height="28" rx="7" fill="#fff" stroke="${INK}" stroke-width="3.600"/><path d="M20 16.500v13l11-6.500z" fill="${INK}"/><path d="M16 43h16" stroke="${INK}" stroke-width="3.600" stroke-linecap="round"/></svg>`;
+  let css=0,box=null,tm=0;
+  const style=()=>{if(css)return;css=1;const s=document.createElement('style');s.textContent=`.nydb{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:44px;min-height:44px;padding:4px 10px;border-radius:14px;background:#fff7ef;color:${INK};box-shadow:inset 0 0 0 2px #2a160833;font:400 14px/1.15 Jua,sans-serif;text-align:center;word-break:keep-all;touch-action:manipulation}.nydb:active{transform:translateY(2px)}.nydb:focus-visible{outline:3px solid #7c4dff;outline-offset:2px}.nydi{flex:none;display:block}
+.nydn{display:inline-flex;align-items:center;gap:5px;font:400 16px Jua,sans-serif}
+#nydt{position:fixed;left:50%;top:50%;translate:-50% -50%;z-index:9300;box-sizing:border-box;width:max-content;max-width:calc(100vw - 40px);padding:14px 18px;border-radius:18px;background:#fffaf1;color:${INK};box-shadow:0 0 0 3px ${INK},0 10px 24px #0005;font:400 17px/1.35 Jua,sans-serif;text-align:center;word-break:keep-all;display:grid;justify-items:center;gap:6px;pointer-events:none}#nydt:empty{opacity:0}`;document.head.append(s)};
+  // 떠 있는 창 안에 넣어야 화면 읽기가 안내를 읽어요. 빈 칸을 먼저 두고 글을 나중에 넣는 것도 같은 까닭이에요
+  const say=b=>{style();const to=b&&b.closest&&b.closest('[aria-modal]')||document.body;if(!box){box=document.createElement('div');box.id='nydt';box.setAttribute('role','status')}if(box.parentNode!==to)to.append(box);
+    box.textContent='';clearTimeout(tm);tm=setTimeout(()=>{box.innerHTML=art(34)+`<span>${MSG}</span>`;tm=setTimeout(()=>{box.textContent=''},2600)},40)};
+  const D={open:false,show:true,ads:true,MSG,art,say,
+    count:()=>0,   // 출시 뒤에는 서버가 알려 준 수. 이 기기나 구글 저장에서 읽지 않아요
+    btn:({id='',text,label,ad}={})=>{if(!D.show||ad&&!D.ads)return'';style();return`<button type="button" class="nydb" data-dia="${esc(id)}"${ad?' data-ad="1"':''} aria-label="${esc(label||text)}">${ad?tv(20):art(24)}<span>${esc(text)}</span></button>`},
+    chip:()=>{if(!D.show)return'';style();return`<button type="button" class="nydb nydn" data-dia="count" aria-label="다이아 ${D.count()}개">${art(20)}<b style="font-weight:400">${D.count()}</b></button>`}};
+  // 캡처 단계에서 받아 게임의 누르기로 새지 않게 해요
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dia]');if(!b)return;e.stopPropagation();e.preventDefault();if(!D.open)say(b)},true);
+  return D})();
 try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}   // 아이폰: 듣던 노래를 끊지 않고 게임 소리를 섞어요

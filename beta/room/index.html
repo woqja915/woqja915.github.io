@@ -234,6 +234,7 @@ body{background-color:#f3d3a8;color:var(--ink);font:16px/1.5 "Gowun Dodum",syste
 .mrow{margin-top:8px;padding:7px 12px;border-radius:14px;background:#ffe6ef;font:400 14px/1.35 Jua,sans-serif;color:#8a2450}
 .mrow .hs{margin-bottom:2px}
 .mrow q{display:block;quotes:none;margin-top:4px;padding-top:4px;border-top:2px dotted #e88aa8;color:#5a2438;font:14px/1.4 "Gowun Dodum",sans-serif}.mrow q:empty{display:none}
+.dx{display:flex;gap:8px}.dx .rr2{flex:1}
 .hs{display:inline-flex;gap:2px;vertical-align:-3px}.hs svg{width:18px;height:18px;overflow:visible}
 .efoot{flex:none;padding:8px 16px 14px;background:#fff7ef;box-shadow:0 -6px 10px #fff7ef}
 .efoot .btn{margin:0;height:54px;padding:0;display:grid;place-items:center;font-size:24px;border-radius:18px;background:linear-gradient(#ff9f45,#ee7414);box-shadow:0 5px 0 #a5480a,inset 0 3px 0 #ffffff55}
@@ -1546,7 +1547,7 @@ const POP={
    body:L.map(g=>`<div class="gsay">${one?'':g.n+' · '}“${g.hi}”</div>`).join('')+(d.xp?`<div class="gx">방 경험치 +${d.xp}</div>`:''),btn:[['어서 와!',()=>{if(gu){gu.hop=time;snd('meow',0,gu.k)}}]]}},
  level(d){const P=NY.load(),room=d.g1>d.g0,i=NY.xpInfo(room?(P.gxp||{}).room|0:P.xp),nw=room?ITEMS.filter(t=>t.lv>d.g0&&t.lv<=d.g1&&!R.own.includes(t.id)):[],c=d.up+d.gup;
    return{rib:'레벨 업!',big:(room?'방 Lv.':'종합 Lv.')+(room?d.g1:d.lv1),size:52,msg:nw.length?`새 가구 ${nw.length}개를 살 수 있어요`:'귤이가 종이 왕관을 썼어요',cap:'왕관 쓴 귤이',
-    body:`<div class="rr2">받은 코인<b>${COIN} +${c}</b></div>${room&&d.lv1>d.lv0?`<div class="rr2 wide up">종합 레벨도 올랐어요<b>Lv.${d.lv1}</b></div>`:''}<div class="lbar">다음 레벨까지 ${i.cur}/${i.need}<div class="xpb"><i style="width:${i.pct}%"></i></div></div>${nw.length?`<div class="nit">${nw.map(t=>`<div><img src="${thumb(t.id)}" alt="">${t.n}</div>`).join('')}</div>`:''}`,
+    body:`<div class="dx"><div class="rr2">받은 코인<b>${COIN} +${c}</b></div>${NY.dia.btn({id:'end:room',text:'보상 더 받기',label:'다이아로 보상 더 받기'})}</div>${room&&d.lv1>d.lv0?`<div class="rr2 wide up">종합 레벨도 올랐어요<b>Lv.${d.lv1}</b></div>`:''}<div class="lbar">다음 레벨까지 ${i.cur}/${i.need}<div class="xpb"><i style="width:${i.pct}%"></i></div></div>${nw.length?`<div class="nit">${nw.map(t=>`<div><img src="${thumb(t.id)}" alt="">${t.n}</div>`).join('')}</div>`:''}`,
     btn:[['가구 보러 가기',()=>{if(nw[0])tab=nw[0].tab;setDeco(true)}],['좋아요',()=>{}]]}}
 };
 function showPop(q){const M=$('endm'),was=M.classList.contains('on'),o=POP[q.kind](q.data);endJobs();endK=q.kind;if(play)endPlay(true);
@@ -1675,10 +1676,10 @@ window.__R={look:lookOut,react:id=>react(SK.find(k=>R.slots[k]===id),id),idleNow
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   8a4f4f5fcf 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   d8cc0761a2 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='8a4f4f5fcf',BASE='../';let last=0,skip='',bar=null;
+  const VER='d8cc0761a2',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

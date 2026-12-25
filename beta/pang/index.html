@@ -99,6 +99,7 @@ button{touch-action:manipulation}
 .col{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .case{--frame:#5a2256;position:relative;flex:none;width:100%;padding:10px 6px;border-radius:28px;background:linear-gradient(#6d2f63,#4a1b4c);box-shadow:0 14px 34px #2a083055,inset 0 3px 0 #ffffff30,inset 0 -5px 0 #2a0c2e}
 .cbar{position:relative;z-index:3;height:64px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;padding:0 8px;color:#fff;font-family:Jua,sans-serif}
+.lside{display:flex;align-items:center;gap:7px;min-width:0}
 .sbox span{display:block;font-size:12px;line-height:1;color:#ffffffc4;white-space:nowrap}
 .sbox #score{display:block;width:max-content;font-size:34px;line-height:36px;font-weight:400;font-variant-numeric:tabular-nums;transform-origin:0 60%;white-space:nowrap}
 .clock{position:relative;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;--rc:#ffcf3f;background:radial-gradient(#fff7ef 57%,#fff0 59%),conic-gradient(var(--rc) calc(var(--t,1)*1turn),#ffffff25 0);box-shadow:0 3px 0 #2a0c2e}
@@ -181,7 +182,8 @@ button{touch-action:manipulation}
 @keyframes usedPop{40%{transform:scale(1.12) translateY(-3px)}}
 /* 작은 화면(360 폭·낮은 높이) */
 .compact .case{padding:8px 6px;border-radius:24px}
-.compact .cbar{height:58px;gap:6px;padding:0 6px}.compact .sbox #score{font-size:30px;line-height:31px}
+@media(max-width:400px){.case .sbox #score{font-size:27px}}
+.compact .cbar{height:58px;gap:6px;padding:0 6px}.compact .sbox #score{font-size:28px;line-height:31px}.compact .sbox #score.long{font-size:22px}
 .compact .clock{width:54px;height:54px}.compact .clock b{font-size:24px}
 .compact .cheer p{top:1px;font-size:13px;padding:2px 10px}
 .compact .tools{gap:6px;padding-top:0}.compact .tools .btn{height:64px;border-radius:14px}.compact .tools .tic{width:22px;height:22px}
@@ -334,7 +336,7 @@ button{touch-action:manipulation}
 <div class="col" id="col">
 <section class="case" id="case" aria-label="골골 삼총사 판">
 <div class="cbar">
-<div class="sbox"><span>점수</span><b id="score">0</b><span id="bestl">최고 <span id="best" style="display:inline">0</span></span><span id="sstar" class="st" hidden></span></div>
+<div class="lside"><button class="icon" id="back" type="button" aria-label="멈추고 메뉴 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sbox"><span>점수</span><b id="score">0</b><span id="bestl">최고 <span id="best" style="display:inline">0</span></span><span id="sstar" class="st" hidden></span></div></div>
 <div class="clock" id="clock" role="timer" aria-label="남은 시간"><b id="time">60</b></div>
 <div class="pills"><div><span class="pill" aria-label="코인"><span class="coin"></span><b id="coins" style="font-weight:400">0</b></span><button class="icon mutebtn" id="mute" type="button" aria-label="음량 조절"></button></div><span class="pill goal" id="goal" role="status"></span><span class="pill lvp" id="lv" style="display:none">삼총사 <em>Lv.1</em></span></div>
 </div>
@@ -1022,7 +1024,7 @@ const lowT=()=>playing&&timeLeft<=10;
 function say(t,ms=1100){const p=$('cheert');if(p.textContent!==t){p.textContent=t;if(!RM.matches)p.animate([{transform:'scale(.7)'},{transform:'scale(1.08)',offset:.6},{transform:'none'}],{duration:220,easing:'ease-out'})}clearTimeout(chT);chT=setTimeout(()=>{cface(lowT()?'wow':'idle');$('cheert').textContent=lowT()?'조금만 더!':'힘내라냥!'},ms)}
 function hop(h){if(RM.matches)return;seatEl().forEach((e,i)=>{e._a&&e._a.cancel();e._a=e.firstChild.animate([{transform:'scale(1.14,.82)'},{transform:`translateY(${-h}px) scale(.93,1.1)`,offset:.4},{transform:'scale(1.1,.88)',offset:.75},{transform:'none'}],{duration:380,delay:i*50,easing:'ease-out'})})}
 function cheer(n,size){if($('cheer').hidden)return;cface(n>=3?'wow':'pop');say(n>=5?'최고다냥!!':n>=3?'우와아!':n>=2?'좋아좋아!':size>=4?'잘한다냥!':'좋아냥!',700);hop(10+4*Math.min(n,5))}
-function setScore(){const e=$('score');e.textContent=score.toLocaleString();if(bestHit)$('best').textContent=score.toLocaleString();if(!RM.matches)e.animate([{transform:'none'},{transform:'scale(1.18) translateY(-2px)',color:'#ffe14d'},{transform:'none'}],{duration:260,easing:'ease-out'})}
+function setScore(){const e=$('score');e.textContent=score.toLocaleString();e.classList.toggle('long',score>9999);if(bestHit)$('best').textContent=score.toLocaleString();if(!RM.matches)e.animate([{transform:'none'},{transform:'scale(1.18) translateY(-2px)',color:'#ffe14d'},{transform:'none'}],{duration:260,easing:'ease-out'})}
 function toast(msg,big){$('stage').querySelectorAll('.ctoast').forEach(e=>e.remove());const t=document.createElement('div');t.className='ctoast'+(big?' huge':'');t.textContent=msg;$('stage').append(t);setTimeout(()=>t.remove(),big?1300:900)}
 
 /* ---------- 소리: 첫 터치에서 켜지고, 화면이 가려지면 쉬어요. 크기는 공통 음량(NY.sound)을 따라요 ---------- */
@@ -1182,7 +1184,7 @@ function start(si){
   const fev0=want('fever'),pack=want('pack');if(fev0)usedIt.push('🔥 피버');if(pack)usedIt.push('🎆 폭죽');left=ST?ST.mv:0;
   const yarn=want('yarn');if(yarn)usedIt.push('🧶 시작 털실');
   hintMs=NY.inv('pang','hint')?1500:3500;maxC=0;spN=0;stats=newStats();lastOk=-1e9;load=slow=0;fevG=fevT=fevN=plusT=0;fevUI();$('cheer').classList.remove('still');
-  score=0;goal=ST?null:{...goalFor(P0),n:0,ok:false};if(goal)drawGoal();$('goal').style.display=ST?'none':'';$('bestl').hidden=!!ST;$('sstar').hidden=!ST;drawSG();timeLeft=tTot;lastSec=-1;$('score').textContent=0;$('time').parentNode.setAttribute('aria-label',ST&&!ST.S?'남은 횟수':'남은 시간');clock();drawStrip();seats();clearTimeout(chT);$('cheert').textContent='힘내라냥!';$('cheert').style.visibility='';
+  score=0;goal=ST?null:{...goalFor(P0),n:0,ok:false};if(goal)drawGoal();$('goal').style.display=ST?'none':'';$('bestl').hidden=!!ST;$('sstar').hidden=!ST;drawSG();timeLeft=tTot;lastSec=-1;$('score').textContent=0;$('score').classList.remove('long');$('time').parentNode.setAttribute('aria-label',ST&&!ST.S?'남은 횟수':'남은 시간');clock();drawStrip();seats();clearTimeout(chT);$('cheert').textContent='힘내라냥!';$('cheert').style.visibility='';
   drawLeft();layout();fxTo(board,40);if(ST)freshStg(ST);else{drawDust();fresh()}
   const put=k=>{let o,n=0;do o=G[1+rnd(N-2)][1+rnd(N-2)];while((o.sp||o.tie)&&n++<80);if(!o.sp){o.sp=k;redraw(o)}};
   if(yarn)put('y');if(pack){put('b');put('h')}
@@ -1279,7 +1281,7 @@ $('go').onclick=()=>goPlay();$('gostg').onclick=()=>SM.open();
 /* ---------- 일시정지: 시계와 새 바꾸기만 멈춰요 ---------- */
 function pause(){if(!playing||paused||closed)return;paused=true;letGo();setSel(null);clearHint();snd('tap');bgm.stop(.2,true);$('pausem').classList.add('on');$('presume').focus();updTools()}
 function resume(){if(!paused)return;$('pausem').classList.remove('on');paused=false;lastT=Date.now();audio();snd('tap');bgm.start();updTools();tail()}
-$('presume').onclick=resume;$('psnd').onclick=openSound;
+$('presume').onclick=resume;$('back').onclick=()=>{$('back').blur();pause()};$('psnd').onclick=openSound;
 $('prestart').onclick=()=>goPlay(ST?ST.i:null);
 $('ptitle').onclick=()=>{const i=ST&&ST.i;snd('tap');showTitle();if(i!=null)SM.open(i<0?-i*10:i)};
 addEventListener('keydown',e=>{if(e.key==='p'||e.key==='P'){if(paused)resume();else if(playing&&!over)pause()}});
@@ -1440,10 +1442,10 @@ window.__T={finish,STG,SM,get ST(){return ST},get left(){return left},set left(v
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   2982a66d44 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   795fa288de 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='2982a66d44',BASE='../';let last=0,skip='',bar=null;
+  const VER='795fa288de',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

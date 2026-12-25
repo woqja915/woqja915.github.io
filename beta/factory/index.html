@@ -1553,9 +1553,10 @@ const nextStaff=()=>S.findIndex(s=>!G.n[s.i]&&ECON.staffOpen(G,s.i));
 const costOf=(i,k=1)=>ECON.cost(i,G.n[i],k,ECON.disc(G));
 const want=i=>mul==='1'?1:Math.max(1,Math.min(mul==='10'?10:1e9,ECON.maxBuy(i,G.n[i],G.s,ECON.disc(G))));   // 실제로 올릴 레벨 수
 // 톡 누르면 한 번, 꾹 누르면 0.4초 뒤부터 초당 6번. 목록을 밀 때는 사지 않아요
-function holdBuy(b,fn){let tm=0,rep=false,x0=0,y0=0;const stop=()=>{clearInterval(tm);clearTimeout(tm);tm=0};
-  b.addEventListener('pointerdown',e=>{stop();rep=false;x0=e.clientX;y0=e.clientY;tm=setTimeout(()=>{rep=true;tm=setInterval(()=>{if(document.hidden||anyOpen()||!fn())stop()},167)},400)});
-  b.addEventListener('pointermove',e=>{if(tm&&Math.hypot(e.clientX-x0,e.clientY-y0)>12)stop()});for(const k of['pointerup','pointercancel','pointerleave'])b.addEventListener(k,stop);b.addEventListener('contextmenu',e=>e.preventDefault());
+// PC에서는 손 뗀 신호(pointerup)를 놓칠 때가 있어서, 창을 벗어나거나 단추를 안 누른 채 마우스가 움직여도 멈춰요
+function holdBuy(b,fn){let tm=0,rep=false,on=false,x0=0,y0=0;const stop=()=>{clearInterval(tm);clearTimeout(tm);tm=0},end=()=>{stop();if(on){on=false;b.blur()}};   // blur: 밖에서 떼도 스페이스로 사지지 않게
+  b.addEventListener('pointerdown',e=>{stop();rep=false;if(e.button>0)return;on=true;x0=e.clientX;y0=e.clientY;tm=setTimeout(()=>{rep=true;tm=setInterval(()=>{if(document.hidden||anyOpen()||!fn())stop()},167)},400)});
+  b.addEventListener('pointermove',e=>{if(on&&e.pointerType==='mouse'&&!(e.buttons&1))end();else if(tm&&Math.hypot(e.clientX-x0,e.clientY-y0)>12)stop()});for(const k of['pointerup','pointercancel','pointerleave'])b.addEventListener(k,end);addEventListener('blur',end);b.addEventListener('contextmenu',e=>e.preventDefault());
   b.onclick=e=>{if(e.detail)b.blur();if(rep){rep=false;return}fn()}}
 const ROW=S.map(s=>{const li=document.createElement('li');li.className='row';li.hidden=true;li.style.order=-s.i;li.innerHTML='<button class="fc" type="button"><canvas width="124" height="124" aria-hidden="true"></canvas></button><div><div class="nm"><span></span><em></em><small></small></div><div class="pr"><b></b></div><div class="ms"><u><i></i></u><span></span></div></div><button class="buy" type="button"><small></small><i></i><b class="pz"></b></button>';$('list').append(li);const q=x=>li.querySelector(x);
   const o={li,face:q('canvas'),nm:q('.nm span'),job:q('.nm small'),cnt:q('.nm em'),pr:q('.pr b'),ms:q('.ms'),bar:q('.ms i'),nx:q('.ms span'),buy:q('.buy'),bs:q('.buy small'),bb:q('.buy b'),bi:q('.buy i'),key:'',mood:'',ok:null};const fb=q('.fc');fb.setAttribute('aria-label',s.n+' 쪽지 보기');fb.onclick=e=>{if(e.detail)fb.blur();if(!G.mx[s.i]){shake(fb);return}snd('tap');openStaff(s.i)};
@@ -2040,10 +2041,10 @@ openTab('staff');volUI();titleUI();bgm.start('title');requestAnimationFrame(loop
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   c29414dc38 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   ca90bfa789 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='c29414dc38',BASE='../';let last=0,skip='',bar=null;
+  const VER='ca90bfa789',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

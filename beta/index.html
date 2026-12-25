@@ -187,7 +187,7 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 <svg viewBox="0 0 150 120"><g data-cat="4" data-mood="idle" transform="translate(2 66) scale(0.46)"></g><g data-cat="5" data-mood="idle" transform="translate(52 70) scale(0.46)"></g><g data-cat="2" data-mood="idle" transform="translate(102 66) scale(0.46)"></g><g data-cat="0" data-mood="pop" transform="translate(0 12) scale(0.48) rotate(-8 50 50)"></g><g data-cat="0" data-mood="pop" transform="translate(50 4) scale(0.5)"></g><g data-cat="0" data-mood="pop" transform="translate(101 12) scale(0.48) rotate(8 50 50)"></g>
 <path d="M75 1v-7M50 6l-5-6M100 6l5-6M1 60l-6 4M149 60l6 4" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
 </div>
-<div class="body"><h2>고양이 맞추기</h2><p>같은 고양이를 이어서 퐁!</p>
+<div class="body"><h2>골골 삼총사</h2><p>같은 고양이를 이어서 퐁!</p>
 <div class="glv" id="l2"></div><div class="stat"><span id="s2"></span></div></div>
 </button>
 <button class="card c3" id="g3" type="button">
@@ -195,7 +195,7 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 <svg viewBox="0 0 130 120"><path d="M14 30v80h102V30" fill="#ffffff80" stroke="#2a1608" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
 <g data-cat="0" data-mood="idle" transform="translate(58 52) scale(0.57)"></g><g data-cat="4" data-mood="idle" transform="translate(18 76) scale(0.33)"></g><g data-cat="1" data-mood="idle" transform="translate(28 45) scale(0.36) rotate(-10 50 50)"></g><g data-cat="2" data-mood="wow" transform="translate(50 -1) scale(0.3)"></g><path d="M65 33v14" stroke="#2a1608" stroke-width="3" stroke-dasharray="3 5" stroke-linecap="round"/></svg>
 </div>
-<div class="body"><h2>고양이 키우기</h2><p>같은 고양이끼리 합쳐 키워요</p>
+<div class="body"><h2>말랑 뚱냥</h2><p>같은 고양이끼리 합쳐 키워요</p>
 <div class="glv" id="l3"></div><div class="stat"><span id="s3"></span></div></div>
 </button>
 <button class="card c4" id="g4" type="button">
@@ -247,7 +247,7 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 
 <path d="M134 82q-3-6 2-8q5 2 2 8z" fill="#ff5d8f"/></svg>
 </div>
-<div class="body"><h2>고양이 방</h2><p>꾸밀수록 손님 고양이가 놀러 와요</p>
+<div class="body"><h2>귤이네 방</h2><p>꾸밀수록 손님 고양이가 놀러 와요</p>
 <div class="glv" id="l5"></div><div class="stat"><span id="s5"></span></div></div>
 </button>
 <div class="card soon">
@@ -267,7 +267,7 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 </div>
 </div>
 <div class="beta" id="beta" hidden>🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요</div>
-<p id="ver">베타 버전 2026.12.25.1717</p>
+<p id="ver">베타 버전 2026.12.25.1741</p>
 <script src="common.js"></script>
 <script src="plus.js"></script>
 <script src="voice.js"></script>
@@ -421,10 +421,10 @@ show();dot();greet();blink();addEventListener('pageshow',()=>{show();dot()});doc
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   d8cc0761a2 이 화면의 버전, ./ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   c29414dc38 이 화면의 버전, ./ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='d8cc0761a2',BASE='./';let last=0,skip='',bar=null;
+  const VER='c29414dc38',BASE='./';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

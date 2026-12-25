@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
-<title>고양이 키우기</title>
+<title>말랑 뚱냥</title>
 <meta name="theme-color" content="#8fd16b">
 <link rel="icon" href="../icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -295,15 +295,15 @@ button{font-family:inherit}
 </style>
 </head>
 <body>
-<section class="title" id="title" aria-label="고양이 키우기 타이틀">
+<section class="title" id="title" aria-label="말랑 뚱냥 타이틀">
 <div class="tpaws" aria-hidden="true"></div>
 <div class="tinner">
 <div class="ttop">
-<span class="pill" aria-label="코인"><span class="c"></span><span id="tcoins">0</span></span><span class="pill lv" id="tlv">키우기 Lv.1</span>
+<span class="pill" aria-label="코인"><span class="c"></span><span id="tcoins">0</span></span><span class="pill lv" id="tlv">뚱냥 Lv.1</span>
 <button class="icon" id="tvol" type="button" aria-label="음량 조절"></button>
 </div>
 <div class="tlogo">
-<figure class="shot"><img src="../shots/merge.jpg" width="720" height="540" alt="상자 안에서 고양이를 합치는 놀이 화면"><h1>고양이 키우기</h1><p>같은 고양이를 합쳐요!</p><div class="tcats" id="tcats"></div></figure>
+<figure class="shot"><img src="../shots/merge.jpg" width="720" height="540" alt="상자 안에서 고양이를 합치는 놀이 화면"><h1>말랑 뚱냥</h1><p>같은 고양이를 합쳐요!</p><div class="tcats" id="tcats"></div></figure>
 <div class="trow"><button class="mpill" id="mpill" type="button"></button><span class="tttl" id="tttl" hidden></span></div>
 </div>
 <nav class="tmenu" aria-label="메뉴">
@@ -323,7 +323,7 @@ button{font-family:inherit}
 <div class="app" id="app">
 <div class="apaws" aria-hidden="true"></div>
 <div class="col">
-<section class="case" id="case" aria-label="고양이 키우기 판">
+<section class="case" id="case" aria-label="말랑 뚱냥 판">
 <div class="bar">
 <div class="stat">
 <button class="icon" id="back" type="button" aria-label="멈추고 메뉴 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -339,7 +339,7 @@ button{font-family:inherit}
 </div>
 <div class="pstrip" id="pstrip" hidden></div>
 <div class="sgoal" id="sgoal" aria-label="스테이지 목표" hidden></div>
-<div class="wrap" id="wrap"><div class="bd" id="bd"><span class="pill goal" id="goal" role="status"><canvas width="48" height="48" aria-hidden="true"></canvas><b></b></span><div class="fev" id="fev" aria-hidden="true"><i></i><b>피버</b></div><canvas id="bx" aria-hidden="true"></canvas><canvas id="cv" aria-label="고양이 키우기 게임판"></canvas><div class="meet" id="meet" role="status" hidden><canvas id="mtc" width="104" height="104" aria-hidden="true"></canvas><div><small>처음 만났어요!</small><b id="mtn"></b><span id="mts"></span></div></div><div class="say" id="say" hidden></div><div id="fl"></div></div><div class="pz" id="pz" hidden><span>⏸ 쉬는 중</span></div><div class="toast" id="toast" role="status" aria-live="polite"></div></div>
+<div class="wrap" id="wrap"><div class="bd" id="bd"><span class="pill goal" id="goal" role="status"><canvas width="48" height="48" aria-hidden="true"></canvas><b></b></span><div class="fev" id="fev" aria-hidden="true"><i></i><b>피버</b></div><canvas id="bx" aria-hidden="true"></canvas><canvas id="cv" aria-label="말랑 뚱냥 게임판"></canvas><div class="meet" id="meet" role="status" hidden><canvas id="mtc" width="104" height="104" aria-hidden="true"></canvas><div><small>처음 만났어요!</small><b id="mtn"></b><span id="mts"></span></div></div><div class="say" id="say" hidden></div><div id="fl"></div></div><div class="pz" id="pz" hidden><span>⏸ 쉬는 중</span></div><div class="toast" id="toast" role="status" aria-live="polite"></div></div>
 <div class="evo" id="evo"></div>
 <div class="tools" id="tools">
 <button class="btn" id="t-hammer" type="button" data-it="hammer"><span class="tic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M23 25L7 41" stroke="#2a1608" stroke-width="9" stroke-linecap="round"/><path d="M23 25L7 41" stroke="#e2a86e" stroke-width="4.5" stroke-linecap="round"/><rect x="15" y="11" width="26" height="15" rx="4.5" transform="rotate(45 28 18.5)" fill="#ffb3c7" stroke="#2a1608" stroke-width="2.6"/><path d="M24 9.5l6 6" stroke="#fff7ef" stroke-width="2.2" stroke-linecap="round" opacity=".8"/></svg></span><span class="tl">망치</span><span class="badge" id="b-hammer">0</span></button>
@@ -409,7 +409,7 @@ let vseed=(Date.now()^0x5bd1e995)>>>0;const vr=()=>(vseed=(Math.imul(vseed,16645
 let vt=1000,evs=[];const at=(ms,fn)=>evs.push({t:vt+ms,fn});
 function pump(){const d=evs.filter(e=>e.t<=vt);if(!d.length)return;evs=evs.filter(e=>e.t>vt);d.sort((a,b)=>a.t-b.t).forEach(e=>e.fn())}
 
-/* 고양이 키우기 · 11단계 그림 (canvas, 그대로 붙여 넣어 써요. 바깥 이름은 모두 C11 / c11 로 시작)
+/* 말랑 뚱냥 · 11단계 그림 (canvas, 그대로 붙여 넣어 써요. 바깥 이름은 모두 C11 / c11 로 시작)
    맞추기 cats.js 와 같은 그림체: 테두리 #2a1608, 같은 눈·코·ω 입·볼터치. 충돌 원 = 몸통 바깥 테두리(r). 귀·왕관만 최대 1.27r 까지 나가요.
    c11Ball(g,k,x,y,r,{a,mood,sx,sy,ang,px,crown})  ← 판에서 매 프레임 (미리 그린 그림을 써서 빨라요)
      a:도는 각도  sx,sy:찌그러짐(ang 방향이 sx)  px:화면 배율(dpr*S)  crown:false 면 왕관 없이
@@ -509,7 +509,7 @@ function c11Ball(g,k,x,y,r,{a=0,mood='idle',sx=1,sy=1,ang=0,px=2,crown=true}={})
   g.save();g.rotate(a);put(_spr11('b',k,px));g.restore();put(_spr11('s',k,px));g.rotate(a);put(_spr11('f',k,px,mood));if(k===10&&crown)put(_spr11('k',k,px));g.restore()}
 function c11Warm(px){const q=[];for(let k=0;k<11;k++)for(const[t,m]of[['b'],['s'],['f','idle'],['f','press'],['f','pop'],['f','wow']])q.push([t,k,px,m]);const go=d=>{while(q.length&&(!d||d.timeRemaining()>3))_spr11(...q.shift());if(q.length)(window.requestIdleCallback||(f=>setTimeout(()=>f({timeRemaining:()=>5}),30)))(go)};(window.requestIdleCallback||(f=>setTimeout(()=>f({timeRemaining:()=>5}),30)))(go)}
 
-/* 고양이 키우기 · 쫀득함 (보이는 것만. 시간은 vt. x·y·px·py·r·m 은 절대 안 고쳐요) — cats11.js 뒤에 붙여요
+/* 말랑 뚱냥 · 쫀득함 (보이는 것만. 시간은 vt. x·y·px·py·r·m 은 절대 안 고쳐요) — cats11.js 뒤에 붙여요
    매 프레임: 물리(step)가 끝난 뒤 feelStep(balls,dt) 한 번 → 그릴 때 feelDraw(g,b,px,now) */
 const FEEL={k:520,c:20,max:.22,hit:.0011,min:70,up:44,upC:9.5};   // 탄성, 멈춤, 최대 찌그러짐, 충격→찌그러짐, 최소 충격(px/초), 오뚝이
 const feelLand=[];                                              // 이번 프레임에 쿵 한 것 [{b,v}] → 소리·먼지에 써요
@@ -567,7 +567,7 @@ function handStep(aim,dt){if(!(dt>0))return;const x0=hand.x;hand.x+=(aim-hand.x)
 function handDraw(g,k,y,r,px,held,now,mood){const t=now-hand.t,s=t<260&&!RM.matches?_key(t,[[0,.3],[130,1.15],[200,.95],[260,1]]):1,br=held?0:Math.sin(now/420)*.018;
   const A=RM.matches?0:hand.a;catMove(g,k,hand.x-Math.sin(A)*r,y-r+Math.cos(A)*r,r*s,{a:A,ang:Math.PI/2,crown:1,px,mood:mood||(held&&(Math.abs(hand.a)>.2||now-hand.g<220)?'wow':'idle'),sy:1-(held?.07:br),sx:1+(held?.09:br)})}
 
-/* 고양이 키우기 소리. 맞추기와 같은 부품 (WebAudio 합성만). SND.x(t,...) 는 예약만 하므로 OfflineAudioContext 로도 돌려요 */
+/* 말랑 뚱냥 소리. 맞추기와 같은 부품 (WebAudio 합성만). SND.x(t,...) 는 예약만 하므로 OfflineAudioContext 로도 돌려요 */
 function makeSound(ac){
   const master=ac.createGain();master.gain.value=.7;
   const comp=ac.createDynamicsCompressor();comp.threshold.value=-16;comp.knee.value=12;comp.ratio.value=5;comp.attack.value=.003;comp.release.value=.12;
@@ -844,7 +844,7 @@ const nxA=(k,o)=>{if(!RM.matches)$('nx').animate(k,o)};
 function drawNext(how){const n=$('nx').getContext('2d');n.clearRect(0,0,76,76);drawCat(n,nxt,38,43,Math.min(27,T[nxt].r*.9+7));
   if(how==='swap')nxA([{transform:'rotate(-200deg) scale(.4)'},{transform:'rotate(12deg) scale(1.15)',offset:.7},{transform:'none'}],{duration:260,easing:'ease-out'});
   else if(how)nxA([{transform:'scale(0)'},{transform:'scale(.6)',offset:.01},{transform:'scale(1.1)',offset:.6},{transform:'none'}],{duration:220,delay:120,fill:'backwards',easing:'ease-out'})}
-function topUI(){const P=NY.load();itemUI(P);const lv='<span class="k">키우기 </span>Lv.'+NY.lvOf((P.gxp||{}).merge|0);
+function topUI(){const P=NY.load();itemUI(P);const lv='<span class="k">뚱냥 </span>Lv.'+NY.lvOf((P.gxp||{}).merge|0);
   $('coins').textContent=$('tcoins').textContent=(P.coins|0).toLocaleString();$('lv').innerHTML=$('tlv').innerHTML=lv;$('best').textContent=(P.mergeBest|0).toLocaleString();
   // 타이틀 정보
   $('tplays').textContent=P.mergePlays?`최고 ${(P.mergeBest|0).toLocaleString()}점`:'상자가 찰 때까지';
@@ -1300,14 +1300,14 @@ const CFG={
     {id:'skin3',name:'황금 상자',desc:'번쩍이는 황금 상자예요. 시작 화면에서 고를 수 있어요',price:3000,icon:'👑',kind:'perm',eff:'상자 꾸미기 · 황금',art:SA.sk3}
   ],
   ach:[
-    {id:'p1',title:'키우기 입문',desc:'고양이 키우기를 한 판 해 봐요',ok:P=>(P.mergePlays|0)>=1,prog:P=>[P.mergePlays|0,1],u:'판',coins:20},
+    {id:'p1',title:'키우기 입문',desc:'말랑 뚱냥을 한 판 해 봐요',ok:P=>(P.mergePlays|0)>=1,prog:P=>[P.mergePlays|0,1],u:'판',coins:20},
     {id:'s1000',title:'천점 돌파',desc:'한 판에 1,000점을 넘겨요',ok:P=>(P.mergeBest|0)>=1000,prog:P=>[P.mergeBest|0,1000],u:'점',coins:30},
     {id:'t5',title:'턱시도 육성가',desc:'턱시도냥을 만들어요',ok:P=>(P.mergeTop|0)>=5,prog:P=>[P.mergeTop|0,5],u:'단계',coins:40},
-    {id:'p20',title:'꾸준한 집사',desc:'고양이 키우기를 20판 해요',ok:P=>(P.mergePlays|0)>=20,prog:P=>[P.mergePlays|0,20],u:'판',coins:60},
+    {id:'p20',title:'꾸준한 집사',desc:'말랑 뚱냥을 20판 해요',ok:P=>(P.mergePlays|0)>=20,prog:P=>[P.mergePlays|0,20],u:'판',coins:60},
     {id:'s3000',title:'3천점 돌파',desc:'한 판에 3,000점을 넘겨요',ok:P=>(P.mergeBest|0)>=3000,prog:P=>[P.mergeBest|0,3000],u:'점',coins:80},
     {id:'t9',title:'노련한 육성가',desc:'통통냥을 만들어요',ok:P=>(P.mergeTop|0)>=9,prog:P=>[P.mergeTop|0,9],u:'단계',coins:100},
     {id:'king',title:'왕을 키운 집사',desc:'뚱냥왕을 만들어요',ok:P=>(P.mergeTop|0)>=10,prog:P=>[P.mergeTop|0,10],u:'단계',coins:150},
-     {id:'p100',title:'베테랑 집사',desc:'고양이 키우기를 100판 해요',ok:P=>(P.mergePlays|0)>=100,prog:P=>[(P.mergePlays|0),100],u:'판',coins:100},
+     {id:'p100',title:'베테랑 집사',desc:'말랑 뚱냥을 100판 해요',ok:P=>(P.mergePlays|0)>=100,prog:P=>[(P.mergePlays|0),100],u:'판',coins:100},
      {id:'king3',title:'왕실 집사',desc:'뚱냥왕을 모두 3마리 만들어요',ok:P=>(P.mergeKings|0)>=3,prog:P=>[(P.mergeKings|0),3],u:'마리',coins:200},
      {id:'king10',title:'왕국의 창시자',desc:'뚱냥왕을 모두 10마리 만들어요',ok:P=>(P.mergeKings|0)>=10,prog:P=>[(P.mergeKings|0),10],u:'마리',coins:300},
     sa('r1','상자 신입냥','스테이지를 3개 깨요',s=>SM.upto(s),3,'개',15),
@@ -1328,7 +1328,7 @@ const CFG={
     ['가장 크게 키운 고양이',P.mergePlays?catName(P.mergeTop):'아직 없어요'],['뚱냥왕 만든 횟수',(P.mergeKings|0).toLocaleString()+'번'],...(s=>[['깬 스테이지',SM.upto(s)+'/'+STG.length],['모은 별',SM.sum(s)+'/'+STG.length*3],['스테이지 점수 합계',s.b.reduce((a,b)=>a+b,0).toLocaleString()+'점']])(SM.norm(P))]
 };
 const mateSvg=n=>NYP.mate({size:n,mood:'idle'});
-const SM=stageMap({key:'mergeStg',N:STG.length,floors:FLOORS,title:'키우기 스테이지',snd:(...a)=>snd(...a),mate:mateSvg,cats:MATE.map(k=>()=>catIco(k,'pop')),dev:i=>!!DEV[i],start:i=>goPlay(i),items:i=>chips(startItems(i)),
+const SM=stageMap({key:'mergeStg',N:STG.length,floors:FLOORS,title:'말랑 뚱냥 스테이지',snd:(...a)=>snd(...a),mate:mateSvg,cats:MATE.map(k=>()=>catIco(k,'pop')),dev:i=>!!DEV[i],start:i=>goPlay(i),items:i=>chips(startItems(i)),
   info:i=>{const d=STG[i],t=DEV[i],u=unitT(d),c=[d.L&&'낮은 선',d.W&&'선풍기'].filter(Boolean).join(' · ');return{lim:(d.S?`${d.S}초 안에 해요`:`고양이 ${d.m[0]}마리로 해요`)+(c?' · '+c:''),goals:d.g.map(g=>`<span class="gc">${gIcon(g)}${gName(g)}</span>`).join(''),tip:t&&{t:t[1],d:t[2],art:devArt(t[0])},stars:d.m.map((m,k)=>k?`${(d.S||d.m[0])-m}${u} 남기기`:'깨기')}},
   special:f=>({lim:'60초 동안 가장 높은 점수에 도전해요',goals:`<span class="gc">${catIco(3+f)}${T[3+f].n}이 먼저 와 있어요</span>`,tip:null,stars:[]})});
 NY.panel.init('merge',CFG);
@@ -1374,10 +1374,10 @@ window.__M={STG,SM,get ST(){return ST},get left(){return left},set left(v){left=
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   d8cc0761a2 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   c29414dc38 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='d8cc0761a2',BASE='../';let last=0,skip='',bar=null;
+  const VER='c29414dc38',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

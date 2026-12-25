@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1">
-<title>고양이 방</title>
+<title>귤이네 방</title>
 <meta name="theme-color" content="#f3d3a8">
 <link rel="icon" href="../icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -248,7 +248,7 @@ body{background-color:#f3d3a8;color:var(--ink);font:16px/1.5 "Gowun Dodum",syste
 </style>
 </head>
 <body class="attitle">
-<section id="title" class="title" aria-label="고양이 방 타이틀">
+<section id="title" class="title" aria-label="귤이네 방 타이틀">
 <div class="tpaws" aria-hidden="true"></div>
 <div class="tinner">
 <div class="ttop">
@@ -259,7 +259,7 @@ body{background-color:#f3d3a8;color:var(--ink);font:16px/1.5 "Gowun Dodum",syste
 </div>
 <div class="tbeta" id="tbeta" hidden>🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요</div>
 <div class="tlogo">
-<div class="tshot"><h1 class="tname">고양이 방</h1><img src="../shots/room.jpg" width="720" height="450" alt="고양이들이 가구가 놓인 방에서 노는 화면"><button class="tmate" id="tmate" type="button" aria-label="내 짝꿍 꾸미기"></button></div>
+<div class="tshot"><h1 class="tname">귤이네 방</h1><img src="../shots/room.jpg" width="720" height="450" alt="고양이들이 가구가 놓인 방에서 노는 화면"><button class="tmate" id="tmate" type="button" aria-label="내 짝꿍 꾸미기"></button></div>
 <p class="tsub">가구를 놓으면 고양이들이 새 버릇을 보여 줘요.</p>
 <span class="tttl" id="tgt"></span>
 </div>
@@ -277,7 +277,7 @@ body{background-color:#f3d3a8;color:var(--ink);font:16px/1.5 "Gowun Dodum",syste
 
 <div class="app" id="app">
 <canvas id="bg" aria-hidden="true"></canvas>
-<canvas id="cv" role="img" aria-label="고양이 방. 귤이를 문지르면 쓰다듬고, 가구를 누르면 귤이가 그 가구로 가요."></canvas>
+<canvas id="cv" role="img" aria-label="귤이네 방. 귤이를 문지르면 쓰다듬고, 가구를 누르면 귤이가 그 가구로 가요."></canvas>
 <div id="tint"></div>
 <div class="top">
 <button class="back" id="ttl" type="button" aria-label="타이틀로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -440,8 +440,8 @@ const fits=(it,slot)=>it&&SLOTS[slot]&&SLOTS[slot].k===it.k;
 
 /* ---------- 손님 ---------- */
 const GUESTS=[
- {id:'g_pang',n:'퐁퐁냥',t:'고양이 맞추기에서 3,000점을 넘기면 놀러 와요',ok:(P,R)=>(P.pangBest|0)>=3000,k:11,pr:P=>[P.pangBest,3000],hi:'콤보 구경시켜 줄까냥?'},
- {id:'g_merge',n:'통통냥',t:'고양이 키우기에서 통통냥을 만들면 놀러 와요',ok:(P,R)=>(P.mergeTop|0)>=9,k:9,pr:P=>[P.mergeTop,9],hi:'문이 조금 좁았다냥'},
+ {id:'g_pang',n:'퐁퐁냥',t:'골골 삼총사에서 3,000점을 넘기면 놀러 와요',ok:(P,R)=>(P.pangBest|0)>=3000,k:11,pr:P=>[P.pangBest,3000],hi:'콤보 구경시켜 줄까냥?'},
+ {id:'g_merge',n:'통통냥',t:'말랑 뚱냥에서 통통냥을 만들면 놀러 와요',ok:(P,R)=>(P.mergeTop|0)>=9,k:9,pr:P=>[P.mergeTop,9],hi:'문이 조금 좁았다냥'},
  {id:'g_search',n:'탐정냥',t:'냥서치 퍼즐을 30개 풀면 놀러 와요',ok:(P,R)=>(P.solved|0)>=30,k:7,pr:P=>[P.solved,30],hi:'간식 냄새의 범인을 찾으러 왔다냥'},
  {id:'g_jump',n:'비행냥',t:'폴짝 캣타워에서 별을 12개 모으면 놀러 와요',ok:(P,R)=>jumpStars(P)>=12,k:12,pr:P=>[jumpStars(P),12],hi:'착륙 성공! 푹신하다냥'},
  {id:'g_cozy',n:'아늑냥',t:'방의 아늑함이 300이 되면 놀러 와요',ok:(P,R)=>cozyOf(R)>=300,k:13,pr:(P,R)=>[cozyOf(R),300],hi:'이 방, 눕자마자 졸리다냥'},
@@ -1494,7 +1494,7 @@ let ntab='fr';
 function openBook(t){if(t)ntab=t;$('bookdot').hidden=true;renderBook();$('bookm').classList.add('on');$('nb').scrollTop=0}
 function renderBook(){
   document.querySelectorAll('.nt button').forEach(b=>{const on=b.dataset.n===ntab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});const P=NY.load(),n=$('nb');
-  if(ntab==='fr'){const C=normCat(P),t=mateOf(dayN());n.innerHTML='<p class="psum">방·맞추기·폴짝 캣타워에서 함께 정이 들어요</p>'+CNAME.map((nm,i)=>{const L=loveLv(C.love[i]);return `<div class="fr"><canvas width="128" height="128"></canvas><div><b>${nm}</b>${hearts(C.love[i])}${i===t?' <span class="td">오늘 놀러 왔어요</span>':''}${STORY[i].slice(0,L).map(s=>`<p>${s}</p>`).join('')}${L<5?`<p class="lk">하트 ${L+1}칸이면 들려줄게요</p>`:''}</div></div>`}).join('');
+  if(ntab==='fr'){const C=normCat(P),t=mateOf(dayN());n.innerHTML='<p class="psum">귤이네 방·골골 삼총사·폴짝 캣타워에서 함께 정이 들어요</p>'+CNAME.map((nm,i)=>{const L=loveLv(C.love[i]);return `<div class="fr"><canvas width="128" height="128"></canvas><div><b>${nm}</b>${hearts(C.love[i])}${i===t?' <span class="td">오늘 놀러 왔어요</span>':''}${STORY[i].slice(0,L).map(s=>`<p>${s}</p>`).join('')}${L<5?`<p class="lk">하트 ${L+1}칸이면 들려줄게요</p>`:''}</div></div>`}).join('');
     n.querySelectorAll('canvas').forEach((c,i)=>faceTo(c,MATE[i]))}
   else if(ntab==='gu'){n.innerHTML=`<p class="psum">만난 손님 ${nGuest(R)} / ${GUESTS.length}마리</p><div class="gb">`+GUESTS.map(gs=>{const t=R.guests[gs.id],d=t?new Date(t):null,[a,b]=gs.pr(P,R),v=Math.min(b,a|0);
       return `<div class="gc${t?' met':''}"><canvas width="220" height="184"${t?'':' style="filter:brightness(.3) saturate(.5);opacity:.75"'}></canvas><b>${t?gs.n:'???'}</b>${t?`<span class="ok">${CHK}${t>1?`${d.getMonth()+1}월 ${d.getDate()}일에 `:''}왔어요</span>`:''}<small>${gs.t}</small>${t?'':`<div class="nbr"><u><s style="width:${(v/b*100).toFixed(1)}%"></s></u>${v.toLocaleString()}/${b.toLocaleString()}</div>`}</div>`}).join('')+'</div>';
@@ -1676,10 +1676,10 @@ window.__R={look:lookOut,react:id=>react(SK.find(k=>R.slots[k]===id),id),idleNow
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   d8cc0761a2 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   c29414dc38 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='d8cc0761a2',BASE='../';let last=0,skip='',bar=null;
+  const VER='c29414dc38',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

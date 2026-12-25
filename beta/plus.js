@@ -183,7 +183,7 @@ function game(P,c,x,g,lost){const S=st(P),q=sum(P),R={bc:0,bx:0,gift:null,why:[]
       if(S.gp>=GPITY||Math.random()*100<GP*(luck?2:1)){S.gp=0;S.tot.gift=(S.tot.gift|0)+1;R.gift=giveGift(P,S,GIFT.game)}}}
   return R}
 /* ---------- 임무 ---------- */
-const GN={search:'냥서치',pang:'고양이 맞추기',merge:'고양이 키우기',jump:'폴짝 캣타워',run:'거기 서, 쥐!'},
+const GN={search:'냥서치',pang:'골골 삼총사',merge:'말랑 뚱냥',jump:'폴짝 캣타워',run:'거기 서, 쥐!'},
   MA=[['n',4,'아무 게임이나 4판 하기',50],['c',150,'게임에서 코인 150개 벌기',60],['x',120,'게임에서 경험치 120 모으기',50],['n',6,'아무 게임이나 6판 하기',70]],
   MB=[['g:pang',2],['g:merge',1],['g:jump',2],['g:run',2],['g:search',1]].map(([k,n])=>[k,n,`${GN[k.slice(2)]} ${n}판 하기`,50]),
   MC=[['kinds',2,'서로 다른 게임 2가지 하기',40],['tg',1,'오늘의 게임 한 판 하기',40],['kinds',3,'서로 다른 게임 3가지 하기',70],['tg',3,'오늘의 게임 3판 하기',70]],
@@ -397,7 +397,7 @@ function css(){if(document.getElementById('nypluscss'))return;const s=$c('style'
 @media(max-height:700px){#nyx .mw{width:104px}#nyx .bk{height:38px}#nyx .ch{margin:3px 0}#nyx .dt{padding:7px 12px 9px}#nyx .dt small{display:none}}@media(max-width:380px){#nyx .b{padding:4px 8px;font-size:15px}#nyx .ub .b{min-width:68px}#nyx .tb button{font-size:14.500px}}
 `;document.head.append(s)}
 /* ---------- 상점·꾸미기 창 (한 창에 탭 다섯 개) ---------- */
-const TABS=[['mate','짝꿍'],['wear','장신구'],['pet','펫'],['use','아이템'],['more','더보기']],GL=[['search','냥서치','도구·고양이 옷·음악'],['pang','고양이 맞추기','시간·힌트·폭죽'],['merge','고양이 키우기','망치·바꾸기·흔들기'],['jump','폴짝 캣타워','조준·폭탄·연장'],['run','거기 서, 쥐!','방패·자석·이어달리기'],['factory','낮잠 공장','콧방울·모자·잠옷'],['room','고양이 방','가구와 소품']];
+const TABS=[['mate','짝꿍'],['wear','장신구'],['pet','펫'],['use','아이템'],['more','더보기']],GL=[['search','냥서치','도구·고양이 옷·음악'],['pang','골골 삼총사','시간·힌트·폭죽'],['merge','말랑 뚱냥','망치·바꾸기·흔들기'],['jump','폴짝 캣타워','조준·폭탄·연장'],['run','거기 서, 쥐!','방패·자석·이어달리기'],['factory','낮잠 공장','콧방울·모자·잠옷'],['room','귤이네 방','가구와 소품']];
 let X=null;
 const cur=()=>{const P=load();return{P,S:st(P)}},coinI='<i class="cn"></i>',pct=v=>`+${v}%`,
   slotOf=id=>IT[id].s,wearIds=s=>Object.keys(IT).filter(id=>s==='pet'?IT[id].s==='pet':IT[id].s!=='pet');
@@ -417,7 +417,7 @@ function drawX(top){const{P,S}=cur(),c=X.c,t=X.tab,old=c.querySelector('.bd'),ke
       ft=`<div class="dt"><div><b>${it.n}</b> <span class="lvl">${lv?`${lv}단계`:RKO[it.r]}</span><small>${it.d}</small><p>${KKO[it.k]} <b>${pct(val(i,lv||1))}</b>${lv&&!max?` → 다음 단계 <b>${pct(val(i,lv+1))}</b>`:max?' · 끝까지 강화했어요':''}</p></div><div class="bb2">${lv?B('wear',i,on?'벗기':'입히기',on?'':'g'):''}${max?'':it.only&&!lv?`<span class="on1">${it.only}</span>`:B('buy',i,`${lv?'강화':'사기'} ${coinI}${num(cost)}`,'m',P.coins<cost)+B('shard',i,`조각 ${sh}개로`,'s',S.sh<sh)}</div></div>`}}
   if(t==='use'){const f=(id,it)=>{const n=S.inv[id]|0,on=S.on[id]|0;return`<div class="ur"><span class="ua">${art(it.a)}</span><div><b>${it.n}</b><small>${it.t}</small><em>${on?`켜졌어요 · 남은 판 ${on}`:`가진 것 ${n}개`}</em></div><div class="ub">${n?it.on?`<button type="button" class="b g" data-x="on" data-v="${id}">켜기</button>`:it.open?`<button type="button" class="b g" data-x="open" data-v="${id}">열기</button>`:'':''}<button type="button" class="b m${P.coins<it.p?' off':''}" data-x="ubuy" data-v="${id}">${coinI}${it.p}</button></div></div>`};
     const od=T=>`<ul>${T.map(r=>`<li><span>${r.t}</span><b>${r.p}%</b></li>`).join('')}</ul>`;
-    h=`<p class="nt">게임이 같이 쓰는 아이템이에요. 놀기 전에 켜 두면 다음 판에 저절로 쓰여요. 고양이 방과 낮잠 공장에서는 안 쓰여요.</p>${Object.entries(USE).map(([k,v])=>f(k,v)).join('')}
+    h=`<p class="nt">게임이 같이 쓰는 아이템이에요. 놀기 전에 켜 두면 다음 판에 저절로 쓰여요. 귤이네 방과 낮잠 공장에서는 안 쓰여요.</p>${Object.entries(USE).map(([k,v])=>f(k,v)).join('')}
     <button type="button" class="ow" data-x="odds" aria-expanded="${X.odds}">상자에서 나오는 것과 확률 ${X.odds?'접기':'보기'}</button>${X.odds?`<div class="od"><h3>한 판이 끝나고 나오는 선물 상자</h3><p>코인을 받는 판마다 ${GP}% (선물 부르는 방울을 켜면 ${GP*2}%), 늦어도 ${GPITY}판 안에는 꼭 나와요. 20초 안에 다시 끝난 판은 세지 않아요.</p>${od(GIFT.game)}<h3>행운 상자 · 임무 상자</h3>${od(GIFT.box)}</div>`:''}
     <p class="nt">짝꿍·오늘의 게임·두 배 아이템이 겹치면 기본의 ${EXTRA[0]*100}%까지, 코인은 한 판에 ${COINX}개까지만 더 받아요. 진짜 돈으로 사는 것은 없어요.</p>${NY.dia.show?`<div class="ur"><span class="ua">${NY.dia.art(40)}</span><div><b>다이아 ${NY.dia.count()}개</b><small>게임에서 코인을 더 받을 때 써요</small></div>${NY.dia.btn({id:'shop:dia',text:'준비 중',label:'다이아 준비 중'})}</div>`:''}`}
   if(t==='more')h=`<div class="ur nk"><span class="ua">${art(p('M5 14H43V36H5Z','#fff',2.8)+o(13,25,4,'#ff9f4a',2)+l('M21 21h15M21 28h10',INK,2.8))}</span><div><b>닉네임 변경권</b><small>${!P.nick||P.nickAuto?'처음 정하는 이름은 무료예요':'랭킹에 보이는 이름을 한 번 바꿔요'}</small><em>지금 이름 ${esc(P.nick||'아직 없어요')} · 변경권 ${P.nickTix|0}장</em></div><div class="ub"><button type="button" class="b g" data-x="nick">이름 바꾸기</button><button type="button" class="b m${P.coins<3000?' off':''}" data-x="tix">${coinI}3,000</button></div></div>

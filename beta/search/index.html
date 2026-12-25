@@ -851,7 +851,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 </div>
 <nav class="tmenu" aria-label="메인 메뉴">
 <button class="tbtn play" id="tplay"><span class="ti"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="tl"><b id="tplayl">플레이</b><small id="tplays"></small></span></button>
-<button class="tbtn" id="tpang" type="button" hidden><span class="ti"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3.4" fill="currentColor"/><circle cx="16" cy="9" r="3.4" fill="currentColor" opacity=".7"/><circle cx="12" cy="16" r="3.4" fill="currentColor" opacity=".85"/></svg></span><span class="tl"><b>고양이 맞추기</b><small>같은 고양이 3마리 이어 터뜨리기 · 새 게임</small></span></button>
+<button class="tbtn" id="tpang" type="button" hidden><span class="ti"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3.4" fill="currentColor"/><circle cx="16" cy="9" r="3.4" fill="currentColor" opacity=".7"/><circle cx="12" cy="16" r="3.4" fill="currentColor" opacity=".85"/></svg></span><span class="tl"><b>골골 삼총사</b><small>같은 고양이 3마리 이어 터뜨리기 · 새 게임</small></span></button>
 <button class="tbtn att" id="tatt"><span class="ti"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 14.5l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tl"><b>출석 체크</b><small id="tatts"></small></span><span class="dot" id="tattdot" hidden></span></button>
 <button class="tbtn att gift" id="tgift" hidden><span class="ti"><svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 9h19M12 9v11.5M12 9c-1.5-3.6-6.2-4.6-6.2-1.8C5.8 9 12 9 12 9zm0 0c1.5-3.6 6.2-4.6 6.2-1.8C18.2 9 12 9 12 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="tl"><b>선물함</b><small id="tgifts">비어 있어요</small></span><span class="dot" id="tgiftdot" hidden></span></button>
 <button class="tbtn" id="tshop"><span class="ti"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="tl"><b>상점</b><small>게임 전에 준비해요</small></span></button>
@@ -1050,7 +1050,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <h2 id="askt">문의하기</h2>
 <p>버그, 의견, 궁금한 점을 메일로 보내 주세요. 비밀번호는 적지 마세요.</p>
 <p id="askad" style="font:400 19px Jua,sans-serif;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;margin:12px 0 4px">myohan.help@gmail.com</p>
-<p class="note" id="askv">베타 버전 2026.12.25.1717</p>
+<p class="note" id="askv">베타 버전 2026.12.25.1741</p>
 <div class="tools" style="grid-template-columns:1fr 1fr;margin-top:12px">
 <button class="btn" id="askcp" type="button" style="background:#2f9bff;color:#fff">주소 복사</button>
 <a class="btn main" id="askgo" style="text-decoration:none">메일 쓰기</a>
@@ -3068,9 +3068,9 @@ let DB=null,UA=null,UID=null,rows=[],rtab='stage',canWrite=true,writing=Promise.
 const okT=v=>typeof v==='number'&&v>0&&v<360000;
 function rnote(t){$('rnote').textContent=t;$('rnote').hidden=!t}
 // 다른 게임 최고 기록 (캣타워 안에서만 보여요). 기록은 같은 기기 저장소에서 읽어 랭킹에 올려요
-const RG=[['search','냥서치'],['pang','고양이 맞추기'],['merge','고양이 키우기'],['jump','폴짝 캣타워'],['run','거기 서, 쥐!'],['room','고양이 방']];
+const RG=[['search','냥서치'],['pang','골골 삼총사'],['merge','말랑 뚱냥'],['jump','폴짝 캣타워'],['run','거기 서, 쥐!'],['room','귤이네 방']];
 const RG_UNIT={pang:'점',merge:'점',jump:'점',run:'m',room:'아늑함'};
-const RG_NOTE={run:'거기 서, 쥐! 한 판 최고 거리',pang:'고양이 맞추기 한 판 최고 점수',merge:'고양이 키우기 한 판 최고 점수',jump:'폴짝 캣타워 스테이지 최고 점수 합계',room:'고양이 방 최고 아늑함'};
+const RG_NOTE={run:'거기 서, 쥐! 한 판 최고 거리',pang:'골골 삼총사 한 판 최고 점수',merge:'말랑 뚱냥 한 판 최고 점수',jump:'폴짝 캣타워 스테이지 최고 점수 합계',room:'귤이네 방 최고 아늑함'};
 function gameBest(){const A=k=>P.jump&&Array.isArray(P.jump[k])?P.jump[k]:[],b2=A('b2'),j=A('best').length>b2.length?A('best').map((v,i)=>Math.max(+v||0,+b2[i]||0)):b2.map((v,i)=>Math.max(+v||0,+A('best')[i]||0));   // b2: 옛 버전이 best를 8칸으로 잘라도 남는 사본
   const n=v=>Math.max(0,Math.min(9999999,Math.floor(+v||0)));
   return{pang:n(P.pangBest),merge:n(P.mergeBest),jump:n(j.reduce((a,b)=>a+(+b||0),0)),room:n(P.room&&(P.room.best||P.room.cozy)),run:n(P.runBest)}}
@@ -3372,7 +3372,7 @@ function openTtl(){ttlSeen=new Set(P.ttlNew||[]);P.ttlNew=[];saveP();renderTtl()
 function renderTtl(){
   const got=TT.filter(ttOwned).length;$('ttlcnt').textContent=`${got} / ${TT.length}`;
   const cur=TT_BY[P.eq.title];
-  $('ttlcur').innerHTML=`<small>지금 달고 있는 칭호</small>${cur&&ttOwned(cur)?ttlHTML(cur.name,cur.tier,1):gtHTML()||'<b style="font:400 16px Jua,sans-serif">칭호 없음</b>'}<div class="ttlbar"><i style="width:${got/TT.length*100}%"></i></div><small>모은 칭호 ${got}개 · 랭킹에서 이름 앞에 보여요</small><small>여기는 냥서치·묘한오락실 칭호예요. 다른 게임 칭호는 그 게임의 칭호 창에 있어요.<br>${[['pang','맞추기'],['merge','키우기'],['jump','캣타워'],['run','달리기'],['room','방'],['factory','공장']].map(([k,n])=>`${n}\u00a0${Object.keys(P.ach?.[k]||{}).length}개`).join(' · ')}</small>`;
+  $('ttlcur').innerHTML=`<small>지금 달고 있는 칭호</small>${cur&&ttOwned(cur)?ttlHTML(cur.name,cur.tier,1):gtHTML()||'<b style="font:400 16px Jua,sans-serif">칭호 없음</b>'}<div class="ttlbar"><i style="width:${got/TT.length*100}%"></i></div><small>모은 칭호 ${got}개 · 랭킹에서 이름 앞에 보여요</small><small>여기는 냥서치·묘한오락실 칭호예요. 다른 게임 칭호는 그 게임의 칭호 창에 있어요.<br>${[['pang','삼총사'],['merge','뚱냥'],['jump','캣타워'],['run','달리기'],['room','방'],['factory','공장']].map(([k,n])=>`${n}\u00a0${Object.keys(P.ach?.[k]||{}).length}개`).join(' · ')}</small>`;
   $('ttlseg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===ttlF));
   const ach=TT.filter(t=>!t.price),shop=TT.filter(t=>t.price),cl=TT.filter(ttClaimable);
   const info=$('ttlinfo');info.className='ttlinfo '+ttlF;
@@ -4051,6 +4051,9 @@ $('adsend').onclick=async()=>{
 
 /* ---------- 업데이트 소식 (새 소식은 맨 위에 추가하고 v를 바꿔요) ---------- */
 const NOTES=[
+  {v:'2026-12-25g',t:'🏷️ 게임 세 개의 이름이 바뀌었어요',items:[
+    '고양이 맞추기 → <b>골골 삼총사</b>, 고양이 키우기 → <b>말랑 뚱냥</b>, 고양이 방 → <b>귤이네 방</b>이에요.',
+    '이름만 바뀌었어요. 기록, 코인, 별, 칭호, 꾸민 방은 그대로예요.']},
   {v:'2026-12-25f',t:'🥣 낮잠 공장: 레벨, 능력, 최종 목표',items:[
     '직원 수 대신 <b>레벨</b>을 올려요. 비싼 직원일수록 같은 간식으로 더 많이 늘어요. 지금까지 부른 수는 그대로 레벨이 됐어요.',
     '<b>귤이도 레벨</b>이 생겼어요. 올릴수록 한 번 누를 때 간식이 더 나와요. 반죽이 다 부풀면 직원에게 끌어다 주세요.',
@@ -4279,10 +4282,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   d8cc0761a2 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   c29414dc38 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='d8cc0761a2',BASE='../';let last=0,skip='',bar=null;
+  const VER='c29414dc38',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

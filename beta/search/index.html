@@ -1050,7 +1050,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <h2 id="askt">문의하기</h2>
 <p>버그, 의견, 궁금한 점을 메일로 보내 주세요. 비밀번호는 적지 마세요.</p>
 <p id="askad" style="font:400 19px Jua,sans-serif;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;margin:12px 0 4px">myohan.help@gmail.com</p>
-<p class="note" id="askv">베타 버전 2026.12.25.0442</p>
+<p class="note" id="askv">베타 버전 2026.12.25.1014</p>
 <div class="tools" style="grid-template-columns:1fr 1fr;margin-top:12px">
 <button class="btn" id="askcp" type="button" style="background:#2f9bff;color:#fff">주소 복사</button>
 <a class="btn main" id="askgo" style="text-decoration:none">메일 쓰기</a>
@@ -2987,7 +2987,8 @@ const bgm0=(()=>{
   };
 })();
 /* 캣타워 게임 창 안: 기본 곡은 캣타워 것을 그대로 이어 듣고, 다른 곡을 고른 사람만 여기서 틀어요 */
-const bgm=!SH?bgm0:(()=>{let want=false,k='box';
+// 팝업(svc)은 뒤 화면이 이미 음악을 틀고 있어 소리를 내지 않아요 (겹쳐 들리던 원인). 음량은 저장되면 뒤 화면이 바로 따라가요
+const bgm=SVC?{start(){},stop(){},setTrack(){},setVol(){},pause(){},resume(){},running:true}:!SH?bgm0:(()=>{let want=false,k='box';
   const sync=()=>{const own=want&&k!=='box';if(own)bgm0.start();else bgm0.stop();const t=()=>SH.music(!(want&&k!=='box'&&bgm0.running));t();if(own)setTimeout(t,300)};
   return{start(){want=true;SH.wake();sync()},stop(){want=false;sync()},setTrack(t){k=TRK[t]?t:'box';bgm0.setTrack(k);sync()},setVol(v){bgm0.setVol(v);SH.vol(v)},
     pause(){bgm0.pause()},resume(){bgm0.resume()},get running(){return want&&(k==='box'?SH.on:bgm0.running)}}})();
@@ -4271,10 +4272,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   a00d8da028 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   8a4f4f5fcf 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='a00d8da028',BASE='../';let last=0,skip='',bar=null;
+  const VER='8a4f4f5fcf',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

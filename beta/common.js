@@ -322,14 +322,14 @@
   const goHome=()=>{SH?location.replace('../?in=1'):location.href='../'};   // 게임 창에서는 바깥 화면과 주소가 달라야 막히지 않아요
   function tie(b){if(!SH)return b;const go=b.start,end=b.stop;
     b.start=function(m,...a){if(m==='title'){end.call(b,.4);SH.music(true);return}SH.music(false);return go.call(b,m,...a)};
-    b.stop=function(s,keep){end.call(b,s,keep);if(!keep)SH.music(true)};return b}
+    b.stop=function(s=.4,keep){end.call(b,Math.min(s,.4),keep);if(!keep)SH.music(true)};return b}
   /* 큰 수를 한국식으로, 언제나 내림. NY.big(n) 짧게 '1.23만' / NY.big(n,1) 간판 '34억 2,682만' (아래 단위는 늘 네 자리). 9,999무량대수에서 멈춰요 */
   const UNIT=['','만','억','조','경','해','자','양','구','간','정','재','극','항하사','아승기','나유타','불가사의','무량대수'];
   function big(n,sign){n=n>0?Math.floor(Math.min(n,9.9999e71)):0;let u=0;while(u<17&&n>=+('1e'+4*(u+1)))u++;const b=+('1e'+4*u),cm=x=>String(x).replace(/\B(?=(\d{3})+$)/g,',');
     if(!u)return cm(n);const v=n/b;
     if(sign){const a=Math.floor(v),z=String(Math.min(9999,Math.max(0,Math.floor((n-a*b)/(b/1e4))))).padStart(4,'0');return cm(a)+UNIT[u]+' '+z[0]+','+z.slice(1)+UNIT[u-1]}
     const d=v<10?2:v<100?1:0,f=Math.floor(v*10**d+1e-9)/10**d;return(d?f.toFixed(d):cm(f))+UNIT[u]}
-  window.NY={tie,goHome,beep,meow,sound,towerBtn,back,GAMES,BETA,KEY,lvAt,lvOf,load,update,reward,xpInfo,home:'../',svc,panel,inv,use,big};
+  window.NY={shell:!!SH,tie,goHome,beep,meow,sound,towerBtn,back,GAMES,BETA,KEY,lvAt,lvOf,load,update,reward,xpInfo,home:'../',svc,panel,inv,use,big};
 })();
 /* ---------- 다이아 틀 (모든 게임이 함께 써요) ----------
    지금은 얻는 길도 쓰는 길도 없어요. 누르면 안내만 나와요. 수는 어디에도 저장하지 않아요(언제나 0)

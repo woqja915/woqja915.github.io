@@ -664,7 +664,7 @@ const volUI=()=>{const off=!NY.sound.bgm()&&!NY.sound.sfx();for(const id of['mut
 // 음량 창: 판 중이면 잠깐 세우고, 배경음악을 들으면서 맞춰요
 function openSound(){const live=playing&&!over,hold=live&&!paused;
   if(hold){paused=true;held=false;want=[]}
-  audio();snd('tap');if(!live)bgm.reset();bgm.start();
+  audio();snd('tap');if(live||!NY.shell){if(!live)bgm.reset();bgm.start()}   // 묘한오락실 안의 타이틀에서는 나오던 노래를 그대로 들려줘요 (곡이 바뀌며 겹치지 않게)
   NY.sound.open(()=>{last=performance.now();if(hold){paused=false;bgm.start();itemUI()}else bgm.stop(.3,live)})}
 $('mute').onclick=$('tvol').onclick=openSound;
 
@@ -1374,10 +1374,10 @@ window.__M={STG,SM,get ST(){return ST},get left(){return left},set left(v){left=
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   795fa288de 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   284ae3add4 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='795fa288de',BASE='../';let last=0,skip='',bar=null;
+  const VER='284ae3add4',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

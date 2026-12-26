@@ -1050,7 +1050,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <h2 id="askt">문의하기</h2>
 <p>버그, 의견, 궁금한 점을 메일로 보내 주세요. 비밀번호는 적지 마세요.</p>
 <p id="askad" style="font:400 19px Jua,sans-serif;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;margin:12px 0 4px">myohan.help@gmail.com</p>
-<p class="note" id="askv">베타 버전 2026.12.26.0320</p>
+<p class="note" id="askv">베타 버전 2026.12.26.1205</p>
 <div class="tools" style="grid-template-columns:1fr 1fr;margin-top:12px">
 <button class="btn" id="askcp" type="button" style="background:#2f9bff;color:#fff">주소 복사</button>
 <a class="btn main" id="askgo" style="text-decoration:none">메일 쓰기</a>
@@ -4052,6 +4052,9 @@ $('adsend').onclick=async()=>{
 
 /* ---------- 업데이트 소식 (새 소식은 맨 위에 추가하고 v를 바꿔요) ---------- */
 const NOTES=[
+  {v:'2026-12-26b',t:'👀 말랑 뚱냥, 낮잠 공장이 더 잘 보여요',items:[
+    '말랑 뚱냥: <b>다음 고양이</b>를 밝은 칸에 훨씬 크게 보여 줘요.',
+    '낮잠 공장: 쉬지 않고 30번 누르면 받는 간식이 <b>1.5배</b>가 돼요. 이제 그동안 귤이 옆에 <b>신났다! 1.5배</b>라고 떠요.']},
   {v:'2026-12-26a',t:'🧩 냥서치: 너무 어려운 판은 이제 안 나와요',items:[
     '"만약 여기 고양이가 있다면?" 하고 <b>4수보다 더 앞</b>을 봐야 하는 판은 나오지 않아요. 그런 생각을 8번 넘게 해야 하는 판도 뺐어요.',
     '힌트는 <b>가장 짧게 확인할 수 있는 칸</b>부터 알려 줘요.',
@@ -4287,10 +4290,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   911ddff72b 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   14e49eec3b 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='911ddff72b',BASE='../';let last=0,skip='',bar=null;
+  const VER='14e49eec3b',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

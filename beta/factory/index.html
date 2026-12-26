@@ -1401,6 +1401,7 @@ function wxBack(t){                                         // 고양이 뒤: �
 function wxFront(t){                                        // 고양이 앞: 담요, 꽃잎, 남은 시간
   if(G.tn===4)for(const i of[0,1,2,4,5,6])if(V[i].lv===3&&V[i+1].lv===3&&(i===0||i===4||V[i-1].lv!==3||(i%4)===2))put(bake('quilt',92,24,x=>{R(x,-44,-8,88,17,7,'#c8361f',2.8);for(const q of[-30,-10,10,30])Ln(x,[[q,-6],[q,7]],'#fff0d0',3);Ln(x,[[-41,0],[41,0]],'#fff0d0',2);for(let q=-40;q<44;q+=8)Ln(x,[[q,10],[q,12]],'#fff0d0',2.4)}),(S[i].x+S[i+1].x)/2-9,S[i].y-10);
   if(wx==='petal')for(let j=0;j<(RM?6:12);j++){const u=RM?j*50:t*46+j*61,x=-ox+(u+Math.sin(t*1.7+j)*9)%W,y=(j*47+(RM?0:t*21))%(YG-6);put(bake('petal',14,12,x=>{x.rotate(.5);E(x,0,0,4.8,3,'#ff9dbd',1.6)}),x,y,1,1,RM?j:t*2+j)}
+  if(L.heat>=ECON.K.heatN)tag(`신났다! ${ECON.K.heatMul}배`,236,YG-26-(L.lunch>0&&G.tn===5?25:0),15,'#ffd84a',2.6);   // 연달아 누르는 동안의 덤
   if(L.lunch>0&&G.tn===5){const n=Math.min(ECON.K.brewN,L.brew);tag(n<ECON.K.brewN?`${n}/${ECON.K.brewN}`:'별 콧방울!',236,YG-26,15,'#ffc93c',2.6)}
   if(wx)tag(`${WX[wx].n}${wx==='petal'?` ${ECON.K.petal[2]}배`:''} · ${Math.ceil(wxLeft())}초`,47,YB+78,12.5,'#ffc93c',2.2,6);
   if(L.gran>0){put(granPic(),47,YB+55+(RM?0:Math.sin(t*2)*1));tag(`부탁 ${Math.min(ECON.K.granN,L.ch?.n||0)}/${ECON.K.granN} · ${Math.ceil(L.gran)}초`,60,YB+78+(wx?17:0),12.5,'#fff7ef',2.2,6)}
@@ -2041,10 +2042,10 @@ openTab('staff');volUI();titleUI();bgm.start('title');requestAnimationFrame(loop
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   911ddff72b 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   14e49eec3b 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='911ddff72b',BASE='../';let last=0,skip='',bar=null;
+  const VER='14e49eec3b',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

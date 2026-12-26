@@ -837,6 +837,11 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 .pn.old{opacity:.75;background:light-dark(#2a16080a,#ffffff0d)}
 
 .ttlt .nyt{flex:none}
+
+/* ---------- 눈 편한 담요: 판 바깥도 눈부시지 않게 ---------- */
+html.soft{--bg:light-dark(#b5a792,#211c1a);--panel:light-dark(#e4dacb,#2e2825);--frame:light-dark(#4a3a2c,#14100e)}
+html.soft[data-scene] body{background-color:light-dark(#b5a792,#211c1a);background-image:none}
+html.soft .hintbox{background:var(--panel)}
 </style>
 </head>
 <body>
@@ -1053,7 +1058,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <h2 id="askt">문의하기</h2>
 <p>버그, 의견, 궁금한 점을 메일로 보내 주세요. 비밀번호는 적지 마세요.</p>
 <p id="askad" style="font:400 19px Jua,sans-serif;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;margin:12px 0 4px">myohan.help@gmail.com</p>
-<p class="note" id="askv">베타 버전 2026.12.26.1904</p>
+<p class="note" id="askv">베타 버전 2026.12.27.0130</p>
 <div class="tools" style="grid-template-columns:1fr 1fr;margin-top:12px">
 <button class="btn" id="askcp" type="button" style="background:#2f9bff;color:#fff">주소 복사</button>
 <a class="btn main" id="askgo" style="text-decoration:none">메일 쓰기</a>
@@ -1496,6 +1501,7 @@ const XS={
 const xHTML=()=>`<svg class="x" viewBox="0 0 10 10" aria-hidden="true">${(XS[P.eq?.xs]||XS.x).g}</svg>`;
 const THEMES={
   base:{name:'기본 파스텔',price:0,c:COLORS},
+  soft:{name:'눈 편한 담요',price:0,soft:1,desc:'눈이 덜 피곤하게 판과 배경을 은은한 색으로 바꿔요',c:['#d0c4ba','#947cb4','#767c4e','#82caa2','#b86a6c','#b2b2d2','#6a7c8a','#649484','#d694ba','#a0704e','#acb278','#a6bec6','#88767e','#9a8e7e','#dca69c','#d6ac78']},
   sakura:{name:'벚꽃 피크닉',price:100,c:['#fab8c3','#f8e183','#c8f8b5','#9ceafe','#d5b0d8','#eebd6c','#bad3ad','#bca6e9','#faaf99','#abccf9','#d9a779','#f5cee4','#e9f0cd','#f7a072','#9fd8cb','#d7d27a']},
   sea:{name:'바닷가 낮잠',price:100,c:['#9bcedf','#a9d68e','#f4f4a6','#aea6d9','#6cb9b5','#f6dbbd','#b0c7fe','#acf0dc','#f2c2c2','#d6eefc','#c0b090','#7dccac','#d8d8fd','#e8a9d0','#8fb3d9','#f9c784']},
   matcha:{name:'말차 숲',price:120,c:['#e3f491','#eee0b0','#89b892','#dfbc84','#bdd8b8','#e4cf74','#81ceb9','#e9efc8','#f5c0a0','#afc4e3','#d4a27c','#a2bd64','#efe3d0','#d9b8e0','#9fd3e0','#f2a7a7']},
@@ -2251,7 +2257,7 @@ function build(){
   board.innerHTML=reg.map((g,i)=>{const r=i/n|0,c=i%n;
     return `<div class="c" data-i="${i}" data-g="${g}" role="gridcell" style="background-color:${theme().c[g]};--d:${((r+c)*0.06).toFixed(2)}s"></div>`}).join('')+wallsSVG(n,reg);
   renderStageLine();
-  renderRec();renderHearts();board.classList.remove('won','over','shake');board.classList.toggle('dark',!!theme().dark);board.classList.toggle('pat',!!P.pat&&!theme().mono);board.classList.toggle('mono',!!theme().mono);
+  renderRec();renderHearts();board.classList.remove('won','over','shake');board.classList.toggle('dark',!!theme().dark);board.classList.toggle('pat',!!P.pat&&!theme().mono);board.classList.toggle('mono',!!theme().mono);document.documentElement.classList.toggle('soft',!!theme().soft);
 }
 function render(){
   if(!S)return;   // 첫 판을 만드는 중 (매일 선물이나 옵션이 먼저 그리려고 할 때)
@@ -2683,7 +2689,7 @@ const ITEMS=[
   EQ('title','칭호','title','','칭호 없음','칭호를 떼요',0,tile('#eee','<circle cx="24" cy="24" r="10" fill="none" stroke="#2a160855" stroke-width="2.4" stroke-dasharray="4 4"/>')),
   ...TT.filter(t=>t.price).map(t=>EQ('title','🪙 상점 칭호 · 코인으로 사서 바로 달아요 (업적 보상 없음)','title',t.id,t.name,`${TIER_KO[t.tier]} · ${t.desc}`,t.price,ttlTile(t.tier),{nameHTML:ttlHTML(t.name,t.tier)})),
   ...Object.entries(NAMECOL).map(([k,[nm,pr,c]])=>EQ('title','이름표 색 · 랭킹에 보이는 내 이름 색','name',k,nm,k==='base'?'기본 이름표':'랭킹에서 내 이름이 이 색 이름표에 담겨요',pr,tile(c||'#eee',`<rect x="8" y="16" width="32" height="16" rx="8" fill="${c||'#fff'}" stroke="#2a1608" stroke-width="2.4"/><path d="M15 24h18" stroke="${k==='night'?'#fff':'#2a1608'}" stroke-width="2.4" stroke-linecap="round"/>`))),
-  ...Object.entries(THEMES).map(([k,t])=>EQ('deco','보드 테마','theme',k,t.name,k==='base'?'기본 색':t.mono?'색 구별 없이 굵은 경계선만 보여요 · 고수용 · 업적 「색을 넘어선 냥」으로도 받아요':'퍼즐판 색이 바뀌어요',t.price,miniBoard(t.c))),
+  ...Object.entries(THEMES).map(([k,t])=>EQ('deco','보드 테마','theme',k,t.name,k==='base'?'기본 색':t.mono?'색 구별 없이 굵은 경계선만 보여요 · 고수용 · 업적 「색을 넘어선 냥」으로도 받아요':t.desc||'퍼즐판 색이 바뀌어요',t.price,miniBoard(t.c))),
   ...Object.entries(XS).map(([k,t])=>EQ('deco','✕ 모양','xs',k,t.name,k==='x'?'기본 ✕ 표시':'✕ 대신 이 모양이 그려져요',t.price,tile('#fff3a6',`<g transform="translate(9 9) scale(3)" color="#2a1608">${t.g}</g>`))),
   ...Object.entries(FXS).map(([k,t])=>EQ('deco','클리어 축하 효과','fx',k,t.name,k==='base'?'기본 축하 효과':'풀었을 때 이 효과가 터져요',t.price,t.icon)),
   EQ('deco','장난감','toy','','장난감 없음','판 옆을 비워둬요',0,tile('#eee','<circle cx="24" cy="24" r="10" fill="none" stroke="#2a160855" stroke-width="2.4" stroke-dasharray="4 4"/>')),
@@ -4061,6 +4067,9 @@ $('adsend').onclick=async()=>{
 
 /* ---------- 업데이트 소식 (새 소식은 맨 위에 추가하고 v를 바꿔요) ---------- */
 const NOTES=[
+  {v:'2026-12-27a',t:'🌙 눈이 덜 피곤한 스킨이 생겼어요',items:[
+    '새 보드 테마 <b>눈 편한 담요</b>는 판과 배경을 은은한 색으로 바꿔요. 오래 풀 때 써 보세요.',
+    '<b>상점 → 꾸미기 → 보드 테마</b>에서 무료로 고를 수 있어요.']},
   {v:'2026-12-26c',t:'💡 냥서치 힌트가 또렷해졌어요',items:[
     '설명하는 칸을 <b>같은 굵기의 테두리</b>로 또렷하게 보여 줘요. 비슷한 색 칸에서도 잘 보여요.',
     '빨간 칸과 노란 칸은 안쪽까지 색이 차서 어디를 말하는지 바로 알 수 있어요.']},
@@ -4302,10 +4311,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   8730efd81d 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   f601ab306f 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='8730efd81d',BASE='../';let last=0,skip='',bar=null;
+  const VER='f601ab306f',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

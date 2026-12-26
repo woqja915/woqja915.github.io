@@ -701,12 +701,15 @@ html.svc .svc-x,html.hubm #tatt,html.hubm #tgift,html.hubm #ocpn,html.hubm #ogif
 #board.hinting .c:not(.hl-unit):not(.hl-src):not(.hl-key):not(.hl-x){filter:brightness(.45) saturate(.5)}
 #board.hinting.dark .c:not(.hl-unit):not(.hl-src):not(.hl-key):not(.hl-x){filter:brightness(.55)}
 #board .c.hl-unit{filter:none}
-#board .c.hl-src::after{box-shadow:inset 0 0 0 3px #2f9bff}
-#board .c.hl-key::after,#board .c.hl-x::after{z-index:2;box-shadow:inset 0 0 0 3px var(--hc),0 0 10px 2px var(--hc);animation:hlRing 1s ease-in-out infinite}
-#board .c.hl-key{--hc:#ffd34d;z-index:2}#board .c.hl-x{--hc:#ff4d6d;z-index:2}
-@keyframes hlRing{0%,100%{opacity:1}50%{opacity:.35}}
+#hlv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+#hlv rect{fill:none;vector-effect:non-scaling-stroke}#hlv .o{stroke:#160c04;stroke-width:6px}#hlv .r{stroke:var(--hc);stroke-width:3px}
+#hlv .s{--hc:#4db8ff}#hlv .x{--hc:#ff4d6d}#hlv .k{--hc:#ffd34d}
+#hlv .f{stroke:none}#hlv :is(.x,.k) .f{fill:var(--hc);opacity:.6;animation:hlRing 1.2s ease-in-out infinite}
+#board.hinting .c.cur::before{display:none}
+#board.hinting .c.full:is(.hl-unit,.hl-src,.hl-key,.hl-x){background:var(--pat,none)}   /* 설명하는 칸은 빗금 없이 제 색으로 */
+@keyframes hlRing{0%,100%{opacity:.6}50%{opacity:.15}}
 @keyframes hlBulb{0%,100%{opacity:1}50%{opacity:.45}}
-@media(prefers-reduced-motion:reduce){#board .c.hl-key::after,#board .c.hl-x::after,.hbulb{animation:none}}
+@media(prefers-reduced-motion:reduce){#hlv .f,.hbulb{animation:none}}
 @media(min-width:1000px) and (min-aspect-ratio:5/4){
   :root:not(.fs) .case{grid-template-rows:auto auto auto auto auto 1fr auto}
   :root:not(.fs) .case>.bar{grid-row:1}:root:not(.fs) .case>#pstrip{grid-row:2}:root:not(.fs) .case>#tierline{grid-row:3}
@@ -1050,7 +1053,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <h2 id="askt">문의하기</h2>
 <p>버그, 의견, 궁금한 점을 메일로 보내 주세요. 비밀번호는 적지 마세요.</p>
 <p id="askad" style="font:400 19px Jua,sans-serif;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;margin:12px 0 4px">myohan.help@gmail.com</p>
-<p class="note" id="askv">베타 버전 2026.12.26.1205</p>
+<p class="note" id="askv">베타 버전 2026.12.26.1904</p>
 <div class="tools" style="grid-template-columns:1fr 1fr;margin-top:12px">
 <button class="btn" id="askcp" type="button" style="background:#2f9bff;color:#fff">주소 복사</button>
 <a class="btn main" id="askgo" style="text-decoration:none">메일 쓰기</a>
@@ -2592,6 +2595,12 @@ function paintHint(){
   const on=!!H&&!S.done&&!S.over,ks=new Set(on?H.key:[]),xs=new Set(on?H.x:[]),ss=new Set(on?H.src:[]),us=new Set(on?H.unit:[]);
   board.classList.toggle('hinting',on);
   board.querySelectorAll('.c').forEach((el,i)=>{el.classList.toggle('hl-key',ks.has(i));el.classList.toggle('hl-x',xs.has(i)&&!ks.has(i));el.classList.toggle('hl-src',ss.has(i)&&!ks.has(i)&&!xs.has(i));el.classList.toggle('hl-unit',us.has(i))});
+  // 테두리는 구역 선 위에 따로 그려요 (선에 가려 얇아지거나 같은 색 칸에 묻히지 않게)
+  let v=$('hlv');if(!on){v&&v.remove();return}
+  if(!v){v=document.createElementNS('http://www.w3.org/2000/svg','svg');v.id='hlv';v.setAttribute('aria-hidden','true');board.append(v)}
+  const n=S.n,m=.13,ring=(set,k)=>[...set].map(i=>{const q=`x="${i%n+m}" y="${(i/n|0)+m}" width="${1-2*m}" height="${1-2*m}" rx=".1"`;return`<g class="${k}"><rect class="f" ${q}/><rect class="o" ${q}/><rect class="r" ${q}/></g>`}).join('');
+  v.setAttribute('viewBox',`0 0 ${n} ${n}`);
+  v.innerHTML=ring([...ss].filter(i=>!ks.has(i)&&!xs.has(i)),'s')+ring([...xs].filter(i=>!ks.has(i)),'x')+ring(ks,'k');
 }
 $('hok').onclick=()=>{clearHint();board.focus({preventScroll:true})};
 $('hprev').onclick=()=>{if(!HL)return;HL.si=Math.max(0,(HL.si|0)-1);sfx('tap');hintPaintBox();render()};
@@ -4052,6 +4061,9 @@ $('adsend').onclick=async()=>{
 
 /* ---------- 업데이트 소식 (새 소식은 맨 위에 추가하고 v를 바꿔요) ---------- */
 const NOTES=[
+  {v:'2026-12-26c',t:'💡 냥서치 힌트가 또렷해졌어요',items:[
+    '설명하는 칸을 <b>같은 굵기의 테두리</b>로 또렷하게 보여 줘요. 비슷한 색 칸에서도 잘 보여요.',
+    '빨간 칸과 노란 칸은 안쪽까지 색이 차서 어디를 말하는지 바로 알 수 있어요.']},
   {v:'2026-12-26b',t:'👀 말랑 뚱냥, 낮잠 공장이 더 잘 보여요',items:[
     '말랑 뚱냥: <b>다음 고양이</b>를 밝은 칸에 훨씬 크게 보여 줘요.',
     '낮잠 공장: 쉬지 않고 30번 누르면 받는 간식이 <b>1.5배</b>가 돼요. 이제 그동안 귤이 옆에 <b>신났다! 1.5배</b>라고 떠요.']},
@@ -4290,10 +4302,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   14e49eec3b 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   8730efd81d 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='14e49eec3b',BASE='../';let last=0,skip='',bar=null;
+  const VER='8730efd81d',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

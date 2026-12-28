@@ -636,6 +636,7 @@ html.svc .svc-x,html.hubm #tatt,html.hubm #tgift,html.hubm #ocpn,html.hubm #ogif
 .stgline .sn{font:14px "Gowun Dodum",sans-serif;opacity:.9}
 .dtier{display:flex;align-items:center;gap:8px;margin:16px 2px 8px;font:400 17px Jua,sans-serif}
 .dtier:first-child{margin-top:2px}
+.dsize{margin:14px 4px 6px;font:400 16px Jua,sans-serif}.dsize small{display:block;font:13px/1.4 "Gowun Dodum",sans-serif;color:var(--soft)}
 .dtier small{font:13px "Gowun Dodum",sans-serif;color:var(--soft)}
 .tb{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--tc);color:#2a1608;font:400 13px/1.4 Jua,sans-serif;white-space:nowrap;box-shadow:inset 0 0 0 1.5px #2a160855;margin-right:5px;vertical-align:middle}
 .drow .dno{display:grid;place-items:center;align-content:center;height:56px;border-radius:14px;background:var(--tc);color:#2a1608;font:400 24px/1 Jua,sans-serif;box-shadow:inset 0 0 0 2px #2a160866}
@@ -782,16 +783,6 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 .hpane>h2:first-child{display:none}
 .how b{font-weight:700}
 .tips{list-style:none;padding:0;display:grid;gap:8px}.tips li{line-height:1.45}
-#zoombtn{display:none}
-@media(max-width:600px){
-  /* 판을 가리지 않게 보상 줄 오른쪽에 둬요 */
-  #zoombtn:not([hidden]){display:block;position:absolute;right:10px;z-index:2;height:28px;margin-top:-9px;padding:0 11px;border:0;border-radius:999px;background:#ffffff24;color:#f6ecff;font:400 14px Jua,sans-serif;white-space:nowrap;cursor:pointer}
-  #zoombtn::after{content:"";position:absolute;inset:-6px}
-  #zoombtn[aria-pressed="true"]{background:#ff9f4a;color:#2a1608}
-  #zoombtn:not([hidden])+.tierline{padding-right:84px}
-  .boardwrap.zoom{aspect-ratio:1;overflow:auto;overscroll-behavior:contain;border-radius:14px;-webkit-overflow-scrolling:touch}
-  .boardwrap.zoom #board{touch-action:pan-x pan-y}
-}
 .hstep{margin-left:auto;background:#ffd34d}
 .hbtns:has(#hprev:not([hidden])){grid-template-columns:1fr 1fr 1.3fr}
 #hprev{background:light-dark(#fff,#4a3a6e);color:light-dark(#2a1608,#fff7ef);box-shadow:inset 0 0 0 2px light-dark(#2a160833,#ffffff33)}
@@ -848,6 +839,8 @@ html.soft .hintbox{background:var(--panel)}
 #board.pat .c[data-g="17"]{--pat:repeating-linear-gradient(-45deg,var(--pk) 0 4px,transparent 4px 10px)}
 #board.pat .c[data-g="18"]{--pat:repeating-linear-gradient(90deg,var(--pk) 0 4px,transparent 4px 10px)}
 #board.pat .c[data-g="19"]{--pat:repeating-linear-gradient(0deg,var(--pk) 0 4px,transparent 4px 10px)}
+/* 휴대폰에서 17×17부터는 칸이 18px쯤이라 선은 얇게, 표시는 크게 */
+@media(max-width:600px){#board.big #walls path{stroke-width:2.6px}#board.big .x{width:64%;height:64%}#board.big #hlv .o{stroke-width:4px}#board.big #hlv .r{stroke-width:2px}}
 </style>
 </head>
 <body>
@@ -900,7 +893,6 @@ html.soft .hintbox{background:var(--panel)}
 </div>
 </div>
 <div class="pstrip" id="pstrip" aria-label="패시브 아이템 상태" hidden></div>
-<button id="zoombtn" type="button" hidden aria-pressed="false" aria-label="판 확대 보기">🔍 확대</button>
 <div class="tierline" id="tierline"></div>
 <div class="size stgline" id="size" aria-live="polite"></div>
 <div class="boardwrap"><div id="gen" hidden><span>퍼즐 만드는 중…</span></div><div id="board" tabindex="0" role="grid" aria-label="퍼즐 판. 화살표로 이동, 스페이스는 ✕, 엔터는 고양이"></div></div>
@@ -1064,7 +1056,7 @@ html.soft .hintbox{background:var(--panel)}
 <h2 id="askt">문의하기</h2>
 <p>버그, 의견, 궁금한 점을 메일로 보내 주세요. 비밀번호는 적지 마세요.</p>
 <p id="askad" style="font:400 19px Jua,sans-serif;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;margin:12px 0 4px">myohan.help@gmail.com</p>
-<p class="note" id="askv">베타 버전 2026.12.28.0937</p>
+<p class="note" id="askv">베타 버전 2026.12.28.0945</p>
 <div class="tools" style="grid-template-columns:1fr 1fr;margin-top:12px">
 <button class="btn" id="askcp" type="button" style="background:#2f9bff;color:#fff">주소 복사</button>
 <a class="btn main" id="askgo" style="text-decoration:none">메일 쓰기</a>
@@ -1401,7 +1393,7 @@ const sfx=(()=>{let ac,master;const KEY='nyang-mute';
 const HEART_SVG='<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path class="hw" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"/><path class="hl" d="M12 6.5C10.5 4 7.8 3 5.6 3.6 2.6 4.4 1.4 7.6 2.4 10.6 3.6 14.2 8 18 12 21L10.6 16 13 12.5 11 9Z"/><path class="hr" d="M12 6.5C13.5 4 16.2 3 18.4 3.6 21.4 4.4 22.6 7.6 21.6 10.6 20.4 14.2 16 18 12 21L10.6 16 13 12.5 11 9Z"/></svg>';
 
 const COLORS=['#ff7da6','#ede973','#9ecffc','#bbfbca','#b296fb','#efb78d','#47c3b3','#ffc6e1','#8eba53','#f7f3ea','#b5715a','#ee85d6','#6fe3f5','#ffa94d','#a8a39c','#5f7fd6','#92771d','#1d8953','#1d899b','#926e89'];
-const SIZES=[5,6,7,8,9,10,11,12,13,14,15,16,18,20];
+const SIZES=[5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
 const LIVES=3,maxL=()=>P.unlock?.clover&&pOn('clover')?4:3;
 // 패시브 아이템 켜기/끄기. 점·자동✕·흐리게는 예전 설정값을 그대로 쓰고, 나머지는 P.poff에 꺼둔 것만 기록
 const PKEY={dots:'assist',autox:'autox',dim:'dim'};
@@ -2148,10 +2140,11 @@ const FIRST_ITEMS={2:[['hint',1]],4:[['hint',1],['potion',1]],7:[['peek',1]],9:[
 // 마스터 등급 5단계: 14×14 ~ 16×16
 STAGE_LADDER.push(['마스터',14,'master'],['마스터',14,'grandmaster'],['마스터',15,'grandmaster'],['마스터',16,'normal'],['마스터',16,'extreme']);
 const STAGES=STAGE_LADDER.map(([tk,n,target],i)=>({i,t:TIERS.findIndex(x=>x.k===tk),no:i%5+1,n,target,name:STAGE_NAMES[i]}));
-// 끝없이 도전: 크기 3가지 × 난이도 3가지. 저장된 번호가 있으니 순서를 바꾸지 말고 뒤에만 더해요 (25번 = 예전부터 있던 16×16)
+// 끝없이 도전: 크기 5가지 × 난이도 3가지. 저장된 번호가 있으니 순서를 바꾸지 말고 뒤에만 더해요 (25번 = 예전부터 있던 16×16)
 const MASTER=STAGES.length,DIFF={calm:['쉬움',"'만약에' 없이 풀려요"],normal:['보통',"'만약에' 1~5번"],extreme:['어려움',"'만약에' 6번 이상"]};
-[[16,'extreme'],[16,'calm'],[16,'normal'],[18,'calm'],[18,'normal'],[18,'extreme'],[20,'calm'],[20,'normal'],[20,'extreme']].forEach(([n,target])=>
-  STAGES.push({i:STAGES.length,t:4,no:0,n,target,name:`${{16:'거대',18:'초거대',20:'우주만 한'}[n]} 퍼즐 · ${DIFF[target][0]}`,master:1}));
+[[16,'extreme'],[16,'calm'],[16,'normal'],[18,'calm'],[18,'normal'],[18,'extreme'],[20,'calm'],[20,'normal'],[20,'extreme'],
+ [17,'calm'],[17,'normal'],[17,'extreme'],[19,'calm'],[19,'normal'],[19,'extreme']].forEach(([n,target])=>
+  STAGES.push({i:STAGES.length,t:4,no:0,n,target,name:`${{16:'거대',17:'초거대',18:'하늘만 한',19:'달나라만 한',20:'우주만 한'}[n]} 퍼즐 · ${DIFF[target][0]}`,master:1}));
 const STAGE_VIEW=[...STAGES].sort((a,b)=>a.master&&b.master?a.n-b.n||'cne'.indexOf(a.target[0])-'cne'.indexOf(b.target[0]):a.i-b.i);   // 고르는 화면에 보이는 순서
 const stgOf=i=>STAGES[i]||null;
 const stgLabel=st=>st?(st.master?`${TIERS[4].ic} 마스터 ∞`:`${TIERS[st.t].ic} ${TIERS[st.t].k} ${st.no}`):'';
@@ -2270,13 +2263,11 @@ function wallsSVG(n,reg){
 }
 function build(){
   const {n,reg}=S;
-  try{zoomSync();if(ZW().classList.contains('zoom'))board.style.width=(n*40)+'px'}catch(e){}
-  setTimeout(autoZoom,0);
   board.style.gridTemplateColumns=board.style.gridTemplateRows=`repeat(${n},minmax(0,1fr))`;
   board.innerHTML=reg.map((g,i)=>{const r=i/n|0,c=i%n;
     return `<div class="c" data-i="${i}" data-g="${g}" role="gridcell" style="background-color:${theme().c[g]};--d:${((r+c)*0.06).toFixed(2)}s"></div>`}).join('')+wallsSVG(n,reg);
   renderStageLine();
-  renderRec();renderHearts();board.classList.remove('won','over','shake');board.classList.toggle('dark',!!theme().dark);board.classList.toggle('pat',!!P.pat&&!theme().mono);board.classList.toggle('mono',!!theme().mono);document.documentElement.classList.toggle('soft',!!theme().soft);
+  renderRec();renderHearts();board.classList.remove('won','over','shake');board.classList.toggle('dark',!!theme().dark);board.classList.toggle('pat',!!P.pat&&!theme().mono);board.classList.toggle('mono',!!theme().mono);board.classList.toggle('big',n>16);document.documentElement.classList.toggle('soft',!!theme().soft);
 }
 function render(){
   if(!S)return;   // 첫 판을 만드는 중 (매일 선물이나 옵션이 먼저 그리려고 할 때)
@@ -2441,7 +2432,6 @@ function giveItem(k,c,quiet){
   return 0;
 }
 function win(){
-  setZoom(false);   // 다 풀면 판 전체로 축하해요
   if(S.tut){tutWin();return}
   S.done=true;
   const n=S.n,t=S.time,b=baseCoin(),helped=S.hints>0||(S.aids|0)>0,st=stgOf(S.stage);
@@ -2610,7 +2600,6 @@ function hintPaintBox(){
   $('hstep').textContent=cnt>1?`${(h.si|0)+1}/${cnt}`:'';$('hstep').hidden=cnt<2;
   $('hprev').hidden=!(h.si|0);
   $('happly').textContent=!last?'다음 ▶':h.type==='place'?'고양이 놓아 줘요':h.type==='fix'?'✕ 지워 줘요':'✕ 표시해 줘요';
-  try{const k=stp.key[0]??stp.x[0]??stp.src[0];if(k!=null)zoomTo(k)}catch(e){}
 }
 function clearHint(){if(!HL)return;HL=null;$('hintbox').hidden=true;render();try{tutRender()}catch(e){}}
 function hintDone(){if(!HL)return false;const c=S.cells;
@@ -3445,7 +3434,7 @@ function hideTitle(){
   navGuard();
   onTitle=false;['shop','recm','rankm','helpm','vol','attm','diffm','ttlm'].forEach(closeModal);
   root.classList.remove('attitle');$('title').inert=true;document.querySelector('main').inert=false;
-  $('coins').textContent=shownCoins=P.coins;renderHearts();render();scrollTo(0,0);autoZoom();
+  $('coins').textContent=shownCoins=P.coins;renderHearts();render();scrollTo(0,0);
 }
 $('tplay').onclick=()=>{
   if(S&&S.over&&!S.quit&&S.paid&&S.pot0&&P.potions>0&&leftOf('rv')){S.pot0=0;hideTitle();gameOver();return}   // 물약으로 이어 할 수 있는 판은 한 번 더 물어봐요
@@ -3458,10 +3447,11 @@ const STARS=n=>'★'.repeat(Math.min(5,Math.max(1,n-5)))+'☆'.repeat(5-Math.min
 const GIFT_SVG='<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="6" width="12" height="8" rx="1.5" fill="#ff8a2a" stroke="#2a1608" stroke-width="1.3"/><rect x="1.5" y="4" width="13" height="3" rx="1" fill="#ffb15e" stroke="#2a1608" stroke-width="1.3"/><path d="M8 4v10" stroke="#2a1608" stroke-width="1.3"/><path d="M8 4C6 1 3.5 2 5 4M8 4c2-3 4.5-2 3 0" fill="none" stroke="#2a1608" stroke-width="1.3"/></svg>';
 function renderDiff(){
   regen();$('dfish').innerHTML=`${FISH_SVG}<span>${FISH_UNLIMITED?'∞':P.fish+'/'+FISH_MAX}</span>`;
-  let h='',cur=-1;
+  let h='',cur=-1,sz=0;
   for(const st of STAGE_VIEW){
     if(st.t!==cur){cur=st.t;const T=TIERS[st.t],ts=STAGES.filter(x=>x.t===st.t&&!x.master);
       h+=`<h3 class="dtier" style="--tc:${T.col}">${tierBadge(st.t)}<small>${T.nick}${st.master?'':` · ★ ${ts.reduce((a,x)=>a+starsOf(x.i),0)}/${ts.length*3}`}</small></h3>`}
+    if(st.master&&st.n!==sz){sz=st.n;h+=`<h4 class="dsize">${sz}×${sz}${sz>16?'<small>📱 태블릿이나 PC에서 하는 걸 권장해요</small>':''}</h4>`}
     const open=stgOpen(st.i),k=starsOf(st.i),first=!st.master&&!k,it=FIRST_ITEMS[st.i]||[];
     const best=P.best&&P.best[st.n]!=null?fmt(P.best[st.n]):'-';
     const rw=first?`<span class="rlab">${GIFT_SVG}첫 클리어</span><span class="rc coin">코인 +${TIERS[st.t].base+TIERS[st.t].first}</span>${it.map(([q,c])=>`<span class="rc">${RNAME[q]} +${c}</span>`).join('')}`
@@ -3668,25 +3658,6 @@ function tutWin(){
 }
 
 
-/* ---------- 폰 확대 보기 (12×12 이상) ---------- */
-const ZW=()=>document.querySelector('.boardwrap');
-function setZoom(on){
-  const w=ZW(),b=$('zoombtn');on=!!on&&S&&S.n>=12&&innerWidth<=600;
-  w.classList.toggle('zoom',on);b.setAttribute('aria-pressed',on);b.textContent=on?'↙ 전체':'🔍 확대';b.setAttribute('aria-label',on?'확대 끄기':'판 확대 보기');
-  board.style.width=on?(S.n*40)+'px':'';
-  if(on&&!P.zoomTip){P.zoomTip=1;saveP();toast('확대 중에는 끌면 판이 움직여요. 톡 → ✕, 톡톡 → 고양이')}
-}
-function zoomSync(){const b=$('zoombtn');b.hidden=!(S&&S.n>=12);if(b.hidden||innerWidth>600)setZoom(false)}
-function zoomTo(i){const w=ZW();if(!w.classList.contains('zoom'))return;const el=board.children[i];if(!el)return;
-  w.scrollTo({left:el.offsetLeft-w.clientWidth/2+el.offsetWidth/2,top:el.offsetTop-w.clientHeight/2+el.offsetHeight/2,behavior:'smooth'})}
-// 14×14부터는 칸이 작아서 확대로 시작해요. '전체'를 누르면 다시 열 때까지 자동으로 켜지 않아요
-let zoomPick=null;   // 직접 고른 확대(true)·전체(false)
-function autoZoom(){const w=ZW();if(zoomPick===false||onTitle||!S||S.n<(zoomPick?12:14)||S.done||S.over||innerWidth>600||w.classList.contains('zoom'))return;
-  setZoom(true);w.scrollTo((w.scrollWidth-w.clientWidth)/2,(w.scrollHeight-w.clientHeight)/2)}
-$('zoombtn').onclick=()=>{sfx('tap');const w=ZW(),on=!w.classList.contains('zoom');zoomPick=on;
-  const fx=w.scrollLeft,fy=w.scrollTop;setZoom(on);
-  if(on){const k=HL&&(HL.key[0]??HL.x[0]);if(k!=null)zoomTo(k);else w.scrollTo({left:(w.scrollWidth-w.clientWidth)/2,top:(w.scrollHeight-w.clientHeight)/2})}};
-addEventListener('resize',()=>{if(S)zoomSync()});
 
 
 /* ---------- 구글 계정 연결 (Firebase, Claude 밖에서만) ---------- */
@@ -4086,10 +4057,11 @@ $('adsend').onclick=async()=>{
 
 /* ---------- 업데이트 소식 (새 소식은 맨 위에 추가하고 v를 바꿔요) ---------- */
 const NOTES=[
-  {v:'2026-12-28b',t:'🌌 냥서치에 18×18, 20×20이 생겼어요',items:[
-    '<b>18×18</b>과 <b>20×20</b> 판이 새로 나왔어요. 마스터 5단계를 깨면 열려요.',
-    '16×16, 18×18, 20×20은 <b>쉬움 · 보통 · 어려움</b> 중에 골라서 시작해요. 어려울수록 "만약 여기 고양이가 있다면?" 하고 더 여러 번 따져 봐야 해요.',
+  {v:'2026-12-28c',t:'🌌 냥서치가 20×20까지 커졌어요',items:[
+    '<b>17×17부터 20×20</b>까지 새로 나왔어요. 마스터 5단계를 깨면 열려요. 칸이 작아서 <b>태블릿이나 PC</b>에서 하는 걸 권장해요.',
+    '16×16부터는 <b>쉬움 · 보통 · 어려움</b> 중에 골라서 시작해요. 어려울수록 "만약 여기 고양이가 있다면?" 하고 더 여러 번 따져 봐야 해요.',
     '어떤 난이도든 한 번에 <b>5수</b>까지만 내다보면 풀려요.',
+    '판 <b>확대하기</b>는 뺐어요. 이제 늘 판 전체가 한눈에 보여요.',
     '딱 맞는 판을 고르느라 처음에는 1분까지 걸릴 수 있어요. 다음 판은 노는 동안 미리 만들어 둬요.']},
   {v:'2026-12-27a',t:'🌙 눈이 덜 피곤한 스킨이 생겼어요',items:[
     '새 보드 테마 <b>눈 편한 담요</b>는 판과 배경을 은은한 색으로 바꿔요. 오래 풀 때 써 보세요.',
@@ -4335,10 +4307,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   8591503671 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   8830bbf7ee 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='8591503671',BASE='../';let last=0,skip='',bar=null;
+  const VER='8830bbf7ee',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

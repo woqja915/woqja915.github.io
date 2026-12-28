@@ -1059,7 +1059,7 @@ html.soft .hintbox{background:var(--panel)}
 <h2 id="askt">문의하기</h2>
 <p>버그, 의견, 궁금한 점을 메일로 보내 주세요. 비밀번호는 적지 마세요.</p>
 <p id="askad" style="font:400 19px Jua,sans-serif;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;margin:12px 0 4px">myohan.help@gmail.com</p>
-<p class="note" id="askv">베타 버전 2026.12.28.0910</p>
+<p class="note" id="askv">베타 버전 2026.12.28.0922</p>
 <div class="tools" style="grid-template-columns:1fr 1fr;margin-top:12px">
 <button class="btn" id="askcp" type="button" style="background:#2f9bff;color:#fff">주소 복사</button>
 <a class="btn main" id="askgo" style="text-decoration:none">메일 쓰기</a>
@@ -1985,8 +1985,8 @@ function lsStep(G,st,lv){
     return 0;
   }
   if(lv===5){
-    // '만약에'는 4수 안에 막히는 것만. 16×16은 힌트처럼 짧은 것부터 찾아 꼭 필요한 횟수만 세요
-    for(const d of n>15?[0,1,2,4]:[4])for(let i=0;i<n*n;i++){if(!st.cand[i])continue;
+    // '만약에'는 4수(16×16은 5수) 안에 막히는 것만. 16×16은 힌트처럼 짧은 것부터 찾아 꼭 필요한 횟수만 세요
+    for(const d of n>15?[0,1,2,3,4,5]:[4])for(let i=0;i<n*n;i++){if(!st.cand[i])continue;
       const t={cand:st.cand.slice(),cat:st.cat.slice(),done:st.done.slice(),placed:st.placed};
       lsPlace(G,t,i);
       if(lsPropagate(G,t,3,d)){st.cand[i]=0;return 1}
@@ -2031,7 +2031,7 @@ function gradePuzzle(n,reg){
 /* distance of a grade from the target band (0 = hit) */
 function gTargetDist(t,g){
   const L=g.level,c4=g.counts[4],c5=g.counts[5],lo=t==='extreme'?6:t==='expert'?3:0;   // 16×16 전용: '만약에'가 lo~16번
-  if(L===6)return 99-Math.min(20,g.steps*.3);   // 4수 안의 '만약에'로 안 풀리는 판은 내지 않아요
+  if(L===6)return 99-Math.min(20,g.steps*.3);   // 4수(16×16은 5수) 안의 '만약에'로 안 풀리는 판은 내지 않아요
   if(c5>(lo?16:8))return 50+Math.min(20,c5*.3);   // '만약에'를 8번(16×16은 16번) 넘게 되풀이해야 하는 판도요
   if(t==='beginner')return L<=2?0:(L-2)*10+g.score/1000;
   if(t==='intermediate')return L===3?0:L<3?(3-L)*10:(L-3)*10;
@@ -2066,10 +2066,12 @@ function makeGradedPuzzle(n,target,opts){
   const budget=opts.budgetMs||2500,climb=opts.climb==null?40:opts.climb;
   const t0=Date.now();let best=null,bestD=1e9,bases=0;
   const isSol=new Uint8Array(n*n);
-  const over=()=>Date.now()-t0>(bestD>=50?budget*2:budget);   // 너무 어려운 판뿐이면 조금 더 찾아요
+  const lim=()=>bestD>=79?Infinity:t0+(bestD>=(n>15?3:50)?budget*2:budget),over=()=>Date.now()>lim();   // 너무 어려운 판뿐이면(16×16은 쉬운 판뿐일 때도) 더 찾고, 수 제한을 넘는 판(79~)은 절대 내지 않아요
   while(bases<(opts.maxBases||400)){
-    const base=gMakeUnique(n,best?t0+(bestD>=50?budget*2:budget):0);bases++;if(!base&&best)break;if(!base)continue;
-    let reg=base.reg,g=gradePuzzle(n,reg),d=gTargetDist(target,g);
+    const base=gMakeUnique(n,lim());bases++;if(!base&&best)break;if(!base)continue;
+    // 색 번호는 채점 전에 섞어요 (답의 줄 순서가 드러나지 않게. 나중에 섞으면 채점 결과가 달라질 수 있어요)
+    const map=gShuffle([...Array(n).keys()]);
+    let reg=base.reg.map(x=>map[x]),g=gradePuzzle(n,reg),d=gTargetDist(target,g);
     if(d<bestD){bestD=d;best={reg,sol:base.sol,g}}
     if(d===0||over())break;
     // local search toward the target band
@@ -2083,9 +2085,7 @@ function makeGradedPuzzle(n,target,opts){
     if(d===0||over())break;
   }
   if(!best)return null;
-  // relabel regions randomly so colours don't leak the solution's row order
-  const map=gShuffle([...Array(n).keys()]);
-  return{n,reg:best.reg.map(x=>map[x]),sol:best.sol,level:best.g.level,score:best.g.score,
+  return{n,reg:best.reg,sol:best.sol,level:best.g.level,score:best.g.score,
     counts:best.g.counts,hit:bestD===0,ms:Date.now()-t0,bases};
 }
 
@@ -2554,7 +2554,7 @@ function findHint(){
           ST('구역 몇 개가 꼭 같은 수의 줄 안에만 들어가야 해요. 그러면 그 줄들의 고양이는 모두 그 구역들 몫이에요.',{x}),
           ST('그래서 빨갛게 깜빡이는 칸에는 고양이가 올 수 없어요.',{x})]}}}}
   // 5) 놓아 보면 막히는 칸 (가장 짧은 '만약에'부터)
-  for(const max of [0,1,2,4,undefined])for(let i=0;i<N;i++){if(!st.cand[i])continue;
+  for(const max of [0,1,2,3,4,5,undefined])for(let i=0;i<N;i++){if(!st.cand[i])continue;
     const t={cand:st.cand.slice(),cat:st.cat.slice(),done:st.done.slice(),placed:st.placed};lsPlace(G,t,i);
     if(!lsPropagate(G,t,3,max))continue;
     let bu=-1;for(let u=0;u<U;u++)if(!t.done[u]&&!lsCands(G,t,u).length){bu=u;break}
@@ -4074,7 +4074,7 @@ $('adsend').onclick=async()=>{
 const NOTES=[
   {v:'2026-12-28a',t:'🔥 냥서치 16×16이 더 어려워졌어요',items:[
     '마스터 5단계와 <b>끝없는 거대 퍼즐</b>은 "만약 여기 고양이가 있다면?" 하고 보통 <b>6번 이상</b> 따져 봐야 하는 판을 골라요. 마스터 4단계도 조금 어려워졌어요.',
-    '한 번에 <b>4수</b>까지만 내다보면 되는 건 그대로예요.',
+    '16×16은 한 번에 <b>5수</b>까지만 내다보면 풀려요. 다른 단계는 그대로 4수까지예요.',
     '어려운 판을 고르느라 처음에는 1분까지 걸릴 수 있어요. 다음 판은 노는 동안 미리 만들어 둬요.']},
   {v:'2026-12-27a',t:'🌙 눈이 덜 피곤한 스킨이 생겼어요',items:[
     '새 보드 테마 <b>눈 편한 담요</b>는 판과 배경을 은은한 색으로 바꿔요. 오래 풀 때 써 보세요.',
@@ -4320,10 +4320,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   51e9304448 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   813d1fa44b 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='51e9304448',BASE='../';let last=0,skip='',bar=null;
+  const VER='813d1fa44b',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

@@ -842,6 +842,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 html.soft{--bg:light-dark(#b5a792,#211c1a);--panel:light-dark(#e4dacb,#2e2825);--frame:light-dark(#4a3a2c,#14100e)}
 html.soft[data-scene] body{background-color:light-dark(#b5a792,#211c1a);background-image:none}
 html.soft .hintbox{background:var(--panel)}
+#gen span{white-space:pre-line;text-align:center;font-size:clamp(16px,5vw,24px);line-height:1.5}
 </style>
 </head>
 <body>
@@ -1058,7 +1059,7 @@ html.soft .hintbox{background:var(--panel)}
 <h2 id="askt">문의하기</h2>
 <p>버그, 의견, 궁금한 점을 메일로 보내 주세요. 비밀번호는 적지 마세요.</p>
 <p id="askad" style="font:400 19px Jua,sans-serif;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;margin:12px 0 4px">myohan.help@gmail.com</p>
-<p class="note" id="askv">베타 버전 2026.12.27.0130</p>
+<p class="note" id="askv">베타 버전 2026.12.28.0910</p>
 <div class="tools" style="grid-template-columns:1fr 1fr;margin-top:12px">
 <button class="btn" id="askcp" type="button" style="background:#2f9bff;color:#fff">주소 복사</button>
 <a class="btn main" id="askgo" style="text-decoration:none">메일 쓰기</a>
@@ -1984,10 +1985,11 @@ function lsStep(G,st,lv){
     return 0;
   }
   if(lv===5){
-    for(let i=0;i<n*n;i++){if(!st.cand[i])continue;
+    // '만약에'는 4수 안에 막히는 것만. 16×16은 힌트처럼 짧은 것부터 찾아 꼭 필요한 횟수만 세요
+    for(const d of n>15?[0,1,2,4]:[4])for(let i=0;i<n*n;i++){if(!st.cand[i])continue;
       const t={cand:st.cand.slice(),cat:st.cat.slice(),done:st.done.slice(),placed:st.placed};
       lsPlace(G,t,i);
-      if(lsPropagate(G,t,3,4)){st.cand[i]=0;return 1}   // '만약에'는 4수 안에 막히는 것만
+      if(lsPropagate(G,t,3,d)){st.cand[i]=0;return 1}
     }
     return 0;
   }
@@ -2028,9 +2030,9 @@ function gradePuzzle(n,reg){
 /* ---------- graded generator ---------- */
 /* distance of a grade from the target band (0 = hit) */
 function gTargetDist(t,g){
-  const L=g.level,c4=g.counts[4],c5=g.counts[5];
+  const L=g.level,c4=g.counts[4],c5=g.counts[5],lo=t==='extreme'?6:t==='expert'?3:0;   // 16×16 전용: '만약에'가 lo~16번
   if(L===6)return 99-Math.min(20,g.steps*.3);   // 4수 안의 '만약에'로 안 풀리는 판은 내지 않아요
-  if(c5>8)return 50+Math.min(20,c5*.3);          // '만약에'를 8번 넘게 되풀이해야 하는 판도요
+  if(c5>(lo?16:8))return 50+Math.min(20,c5*.3);   // '만약에'를 8번(16×16은 16번) 넘게 되풀이해야 하는 판도요
   if(t==='beginner')return L<=2?0:(L-2)*10+g.score/1000;
   if(t==='intermediate')return L===3?0:L<3?(3-L)*10:(L-3)*10;
   if(t==='advanced')return L===4&&c4<6?0:L<4?(4-L)*10-g.counts[3]*0.1:(L===4?1:(L-4)*10);
@@ -2039,6 +2041,7 @@ function gTargetDist(t,g){
     if(L===5)return 3-c5;
     return (5-L)*10+3-(L===4?c4*0.5:0);
   }
+  if(lo)return L===5?Math.max(0,lo-c5):(5-L)*10+lo-(L===4?c4*0.5:0);
   /* master */
   if((L===5&&(c5>=2||c4>=1))||(L===4&&c4>=3))return 0;
   if(L===5)return 1;                     // single lookahead only: near miss
@@ -2056,7 +2059,7 @@ function gMutate(n,reg,isSol,sol,tries){
   }
   return null;
 }
-/* target: beginner | intermediate | advanced | master | grandmaster
+/* target: beginner | intermediate | advanced | master | grandmaster | expert | extreme
    opts: {budgetMs (default 2500), maxBases (default 400), climb (default 40)} */
 function makeGradedPuzzle(n,target,opts){
   opts=opts||{};
@@ -2096,22 +2099,24 @@ var STAGE_LADDER=[
 var GRADER_FUNCS=[gShuffle,gGenSolution,gGenRegions,gFindAlt,gConnectedWithout,gForeignNbrs,gMakeUnique,
   lsBuild,lsPlace,lsCands,lsBroken,lsStep,popc,lsPropagate,logicSolve,gradePuzzle,gTargetDist,gMutate,makeGradedPuzzle];
 
-let gw=null,gwId=0;const gwCb={};
+let gw=null,gwBig=null,gwId=0;const gwCb={};   // gwBig: 오래 걸리는 16×16 전용 (다른 단계가 기다리지 않게)
 const gFallback=(n,target)=>{try{return makeGradedPuzzle(n,target,{budgetMs:600,climb:5})}catch(e){return null}};
 function gwFail(){gw=false;Object.keys(gwCb).forEach(k=>{const f=gwCb[k];delete gwCb[k];f(null)})}
 function gradedAsync(n,target){
   return new Promise(res=>{
     let done=false;const fin=p=>{if(done)return;done=true;res(p&&Array.isArray(p.reg)?{n:p.n,reg:p.reg,sol:p.sol,level:p.level}:gFallback(n,target))};
-    setTimeout(()=>fin(null),15000);   // 일꾼이 멈춰도 15초 뒤엔 직접 만들어요
+    const big=n>15;
+    setTimeout(()=>fin(null),big?130000:15000);   // 일꾼이 멈춰도 시간이 지나면 직접 만들어요
     try{
       if(gw===false)return fin(null);
-      if(!gw){
-        const src=GRADER_FUNCS.map(f=>f.toString()).join('\n')+'\nonmessage=e=>postMessage({id:e.data.id,p:makeGradedPuzzle(e.data.n,e.data.target,{budgetMs:e.data.n>14?5000:2500})});';
-        gw=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
-        gw.onmessage=e=>{const f=gwCb[e.data.id];delete gwCb[e.data.id];f&&f(e.data.p)};
-        gw.onerror=gwFail;
+      let w=big?gwBig:gw;
+      if(!w){
+        const src=GRADER_FUNCS.map(f=>f.toString()).join('\n')+'\nonmessage=e=>postMessage({id:e.data.id,p:makeGradedPuzzle(e.data.n,e.data.target,{budgetMs:e.data.n>15?30000:e.data.n>14?5000:2500})});';
+        w=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
+        w.onmessage=e=>{const f=gwCb[e.data.id];delete gwCb[e.data.id];f&&f(e.data.p)};
+        w.onerror=gwFail;if(big)gwBig=w;else gw=w;
       }
-      const id=++gwId;gwCb[id]=fin;gw.postMessage({id,n,target});
+      const id=++gwId;gwCb[id]=fin;w.postMessage({id,n,target});
     }catch(e){fin(null)}
   });
 }
@@ -2130,9 +2135,9 @@ const STAGE_NAMES=['아기 고양이 산책','털실 굴리기','박스 속 숨�
 // 첫 클리어 아이템: 등급마다 3단계·5단계
 const FIRST_ITEMS={2:[['hint',1]],4:[['hint',1],['potion',1]],7:[['peek',1]],9:[['hint',1],['potion',1]],12:[['shield',1]],14:[['hint',2],['potion',1]],17:[['shield',1],['potion',1]],19:[['gold',1]],22:[['gold',1]],24:[['gold',2]]};
 // 마스터 등급 5단계: 14×14 ~ 16×16
-STAGE_LADDER.push(['마스터',14,'master'],['마스터',14,'grandmaster'],['마스터',15,'grandmaster'],['마스터',16,'master'],['마스터',16,'grandmaster']);
+STAGE_LADDER.push(['마스터',14,'master'],['마스터',14,'grandmaster'],['마스터',15,'grandmaster'],['마스터',16,'expert'],['마스터',16,'extreme']);
 const STAGES=STAGE_LADDER.map(([tk,n,target],i)=>({i,t:TIERS.findIndex(x=>x.k===tk),no:i%5+1,n,target,name:STAGE_NAMES[i]}));
-STAGES.push({i:STAGES.length,t:4,no:0,n:16,target:'grandmaster',name:'끝없는 거대 퍼즐',master:1});
+STAGES.push({i:STAGES.length,t:4,no:0,n:16,target:'extreme',name:'끝없는 거대 퍼즐',master:1});
 const MASTER=STAGES.length-1;
 const stgOf=i=>STAGES[i]||null;
 const stgLabel=st=>st?(st.master?`${TIERS[4].ic} 마스터 ∞`:`${TIERS[st.t].ic} ${TIERS[st.t].k} ${st.no}`):'';
@@ -2162,8 +2167,8 @@ function migrateStages(){
   migrateXP();
 }
 // 다음에 열 판을 미리 만들어 둬요
-const PRE={};
-function pregen(i){const st=stgOf(i);if(!st||PRE[i]||gw===false)return;PRE[i]=gradedAsync(st.n,st.target)}
+const PRE={},preKey=st=>st.n+st.target;   // 크기와 난이도가 같은 단계는 미리 만든 판을 같이 써요
+function pregen(i){const st=stgOf(i);if(!st||PRE[preKey(st)]||gw===false)return;PRE[preKey(st)]=gradedAsync(st.n,st.target)}
 /* ---------- state ---------- */
 let busy=false,S=null,undo=[],drag=null,cur=-1,lastTap=null,shownCoins=0;
 let P={size:6,assist:false,autox:false,best:{},coins:40,hints:2,potions:1,own:{cheese:1},skin:'cheese',unlock:{},streak:0,sound:true,solved:0,perfect:0,maxStreak:0,hist:[],nick:'',peeks:0,shields:0,dim:true,lastGift:'',shopTab:'tool',eq:{},pat:false,gold:0};
@@ -2217,8 +2222,8 @@ async function newGame(si,paid){
   if(si==null||!stgOf(si))si=P.stage!=null&&stgOf(P.stage)?P.stage:0;
   const st=stgOf(si),n=st.n;P.stage=si;P.size=n;saveP(!S);
   let p;
-  const pre=PRE[si];delete PRE[si];
-  genBusy=busy=true;board.classList.add('gening');$('gen').hidden=false;
+  const pre=PRE[preKey(st)];delete PRE[preKey(st)];
+  genBusy=busy=true;board.classList.add('gening');$('gen').hidden=false;$('gen').firstElementChild.textContent=n>15?'어려운 퍼즐을 고르는 중…\n1분까지 걸릴 수 있어요':'퍼즐 만드는 중…';
   const token=S;
   p=pre?await pre:await gradedAsync(n,st.target);
   genBusy=busy=false;$('gen').hidden=true;board.classList.remove('gening');
@@ -4067,6 +4072,10 @@ $('adsend').onclick=async()=>{
 
 /* ---------- 업데이트 소식 (새 소식은 맨 위에 추가하고 v를 바꿔요) ---------- */
 const NOTES=[
+  {v:'2026-12-28a',t:'🔥 냥서치 16×16이 더 어려워졌어요',items:[
+    '마스터 5단계와 <b>끝없는 거대 퍼즐</b>은 "만약 여기 고양이가 있다면?" 하고 보통 <b>6번 이상</b> 따져 봐야 하는 판을 골라요. 마스터 4단계도 조금 어려워졌어요.',
+    '한 번에 <b>4수</b>까지만 내다보면 되는 건 그대로예요.',
+    '어려운 판을 고르느라 처음에는 1분까지 걸릴 수 있어요. 다음 판은 노는 동안 미리 만들어 둬요.']},
   {v:'2026-12-27a',t:'🌙 눈이 덜 피곤한 스킨이 생겼어요',items:[
     '새 보드 테마 <b>눈 편한 담요</b>는 판과 배경을 은은한 색으로 바꿔요. 오래 풀 때 써 보세요.',
     '<b>상점 → 꾸미기 → 보드 테마</b>에서 무료로 고를 수 있어요.']},
@@ -4311,10 +4320,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   f601ab306f 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   51e9304448 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='f601ab306f',BASE='../';let last=0,skip='',bar=null;
+  const VER='51e9304448',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

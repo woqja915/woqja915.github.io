@@ -843,6 +843,11 @@ html.soft{--bg:light-dark(#b5a792,#211c1a);--panel:light-dark(#e4dacb,#2e2825);-
 html.soft[data-scene] body{background-color:light-dark(#b5a792,#211c1a);background-image:none}
 html.soft .hintbox{background:var(--panel)}
 #gen span{white-space:pre-line;text-align:center;font-size:clamp(16px,5vw,24px);line-height:1.5}
+/* 색약 무늬: 18×18·20×20에만 나오는 구역 */
+#board.pat .c[data-g="16"]{--pat:radial-gradient(circle,transparent 2.4px,var(--pk) 2.6px 3.8px,transparent 4px) 0 0/11px 11px}
+#board.pat .c[data-g="17"]{--pat:repeating-linear-gradient(-45deg,var(--pk) 0 4px,transparent 4px 10px)}
+#board.pat .c[data-g="18"]{--pat:repeating-linear-gradient(90deg,var(--pk) 0 4px,transparent 4px 10px)}
+#board.pat .c[data-g="19"]{--pat:repeating-linear-gradient(0deg,var(--pk) 0 4px,transparent 4px 10px)}
 </style>
 </head>
 <body>
@@ -1059,7 +1064,7 @@ html.soft .hintbox{background:var(--panel)}
 <h2 id="askt">문의하기</h2>
 <p>버그, 의견, 궁금한 점을 메일로 보내 주세요. 비밀번호는 적지 마세요.</p>
 <p id="askad" style="font:400 19px Jua,sans-serif;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;margin:12px 0 4px">myohan.help@gmail.com</p>
-<p class="note" id="askv">베타 버전 2026.12.28.0922</p>
+<p class="note" id="askv">베타 버전 2026.12.28.0937</p>
 <div class="tools" style="grid-template-columns:1fr 1fr;margin-top:12px">
 <button class="btn" id="askcp" type="button" style="background:#2f9bff;color:#fff">주소 복사</button>
 <a class="btn main" id="askgo" style="text-decoration:none">메일 쓰기</a>
@@ -1395,8 +1400,8 @@ const sfx=(()=>{let ac,master;const KEY='nyang-mute';
 
 const HEART_SVG='<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path class="hw" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"/><path class="hl" d="M12 6.5C10.5 4 7.8 3 5.6 3.6 2.6 4.4 1.4 7.6 2.4 10.6 3.6 14.2 8 18 12 21L10.6 16 13 12.5 11 9Z"/><path class="hr" d="M12 6.5C13.5 4 16.2 3 18.4 3.6 21.4 4.4 22.6 7.6 21.6 10.6 20.4 14.2 16 18 12 21L10.6 16 13 12.5 11 9Z"/></svg>';
 
-const COLORS=['#ff7da6','#ede973','#9ecffc','#bbfbca','#b296fb','#efb78d','#47c3b3','#ffc6e1','#8eba53','#f7f3ea','#b5715a','#ee85d6','#6fe3f5','#ffa94d','#a8a39c','#5f7fd6'];
-const SIZES=[5,6,7,8,9,10,11,12,13,14,15,16];
+const COLORS=['#ff7da6','#ede973','#9ecffc','#bbfbca','#b296fb','#efb78d','#47c3b3','#ffc6e1','#8eba53','#f7f3ea','#b5715a','#ee85d6','#6fe3f5','#ffa94d','#a8a39c','#5f7fd6','#92771d','#1d8953','#1d899b','#926e89'];
+const SIZES=[5,6,7,8,9,10,11,12,13,14,15,16,18,20];
 const LIVES=3,maxL=()=>P.unlock?.clover&&pOn('clover')?4:3;
 // 패시브 아이템 켜기/끄기. 점·자동✕·흐리게는 예전 설정값을 그대로 쓰고, 나머지는 P.poff에 꺼둔 것만 기록
 const PKEY={dots:'assist',autox:'autox',dim:'dim'};
@@ -1502,12 +1507,12 @@ const XS={
 const xHTML=()=>`<svg class="x" viewBox="0 0 10 10" aria-hidden="true">${(XS[P.eq?.xs]||XS.x).g}</svg>`;
 const THEMES={
   base:{name:'기본 파스텔',price:0,c:COLORS},
-  soft:{name:'눈 편한 담요',price:0,soft:1,desc:'눈이 덜 피곤하게 판과 배경을 은은한 색으로 바꿔요',c:['#d0c4ba','#947cb4','#767c4e','#82caa2','#b86a6c','#b2b2d2','#6a7c8a','#649484','#d694ba','#a0704e','#acb278','#a6bec6','#88767e','#9a8e7e','#dca69c','#d6ac78']},
-  sakura:{name:'벚꽃 피크닉',price:100,c:['#fab8c3','#f8e183','#c8f8b5','#9ceafe','#d5b0d8','#eebd6c','#bad3ad','#bca6e9','#faaf99','#abccf9','#d9a779','#f5cee4','#e9f0cd','#f7a072','#9fd8cb','#d7d27a']},
-  sea:{name:'바닷가 낮잠',price:100,c:['#9bcedf','#a9d68e','#f4f4a6','#aea6d9','#6cb9b5','#f6dbbd','#b0c7fe','#acf0dc','#f2c2c2','#d6eefc','#c0b090','#7dccac','#d8d8fd','#e8a9d0','#8fb3d9','#f9c784']},
-  matcha:{name:'말차 숲',price:120,c:['#e3f491','#eee0b0','#89b892','#dfbc84','#bdd8b8','#e4cf74','#81ceb9','#e9efc8','#f5c0a0','#afc4e3','#d4a27c','#a2bd64','#efe3d0','#d9b8e0','#9fd3e0','#f2a7a7']},
-  night:{name:'별밤 지붕',price:180,dark:1,c:['#326bb3','#805867','#244c58','#5d3b7e','#5e7862','#7b6a92','#797ecb','#b6769f','#505b77','#546f16','#943842','#444a2d','#8a8340','#2f7f7a','#a0663a','#6a4fb0']},
-  mono:{name:'고수의 흑백판',price:300,mono:1,c:Array(16).fill('#efe8dc')}
+  soft:{name:'눈 편한 담요',price:0,soft:1,desc:'눈이 덜 피곤하게 판과 배경을 은은한 색으로 바꿔요',c:['#d0c4ba','#947cb4','#767c4e','#82caa2','#b86a6c','#b2b2d2','#6a7c8a','#649484','#d694ba','#a0704e','#acb278','#a6bec6','#88767e','#9a8e7e','#dca69c','#d6ac78','#4f98aa','#7f9fc8','#84c0c4','#a06480']},
+  sakura:{name:'벚꽃 피크닉',price:100,c:['#fab8c3','#f8e183','#c8f8b5','#9ceafe','#d5b0d8','#eebd6c','#bad3ad','#bca6e9','#faaf99','#abccf9','#d9a779','#f5cee4','#e9f0cd','#f7a072','#9fd8cb','#d7d27a','#b6b6b6','#fee3d1','#5cb4e6','#e3e3f5']},
+  sea:{name:'바닷가 낮잠',price:100,c:['#9bcedf','#a9d68e','#f4f4a6','#aea6d9','#6cb9b5','#f6dbbd','#b0c7fe','#acf0dc','#f2c2c2','#d6eefc','#c0b090','#7dccac','#d8d8fd','#e8a9d0','#8fb3d9','#f9c784','#d1dac8','#b6adb6','#daa489','#ece3e3']},
+  matcha:{name:'말차 숲',price:120,c:['#e3f491','#eee0b0','#89b892','#dfbc84','#bdd8b8','#e4cf74','#81ceb9','#e9efc8','#f5c0a0','#afc4e3','#d4a27c','#a2bd64','#efe3d0','#d9b8e0','#9fd3e0','#f2a7a7','#b6adad','#f5e3ec','#e3ecf5','#65b6e3']},
+  night:{name:'별밤 지붕',price:180,dark:1,c:['#326bb3','#805867','#244c58','#5d3b7e','#5e7862','#7b6a92','#797ecb','#b6769f','#505b77','#546f16','#943842','#444a2d','#8a8340','#2f7f7a','#a0663a','#6a4fb0','#898077','#c86565','#654114','#1489ad']},
+  mono:{name:'고수의 흑백판',price:300,mono:1,c:Array(20).fill('#efe8dc')}
 };
 const theme=()=>THEMES[P.eq?.theme]||THEMES.base;
 const STV=k=>(P.st&&P.st[k])|0;
@@ -1602,7 +1607,7 @@ const TT=[
 {id:"heart2000",name:"부서진 하트 왕",tier:'mythic',desc:"그래도 퍼즐이 좋아",cond:()=>(STV('heart'))>=2000,text:"하트 2000개 잃기",prog:()=>STV('heart'),goal:()=>2000},
 {id:"quit5",name:"전략적 후퇴",tier:'common',desc:"오늘은 여기까지!",cond:()=>(STV('quit'))>=5,text:"게임 중간에 5번 그만두기",prog:()=>STV('quit'),goal:()=>5},
 {id:"quit30",name:"탈주 전문가",tier:'uncommon',desc:"뒤도 안 돌아봐",cond:()=>(STV('quit'))>=30,text:"게임 중간에 30번 그만두기",prog:()=>STV('quit'),goal:()=>30},
-{id:"w10x10",name:"큰판 단골",tier:'rare',desc:"큰 판이 편해",cond:()=>[10,11,12,13,14,15,16].reduce((a,n)=>a+STV('w'+n),0)>=10,text:"10×10 이상 10번 클리어",prog:()=>[10,11,12,13,14,15,16].reduce((a,n)=>a+STV('w'+n),0),goal:()=>10},
+{id:"w10x10",name:"큰판 단골",tier:'rare',desc:"큰 판이 편해",cond:()=>SIZES.filter(n=>n>=10).reduce((a,n)=>a+STV('w'+n),0)>=10,text:"10×10 이상 10번 클리어",prog:()=>SIZES.filter(n=>n>=10).reduce((a,n)=>a+STV('w'+n),0),goal:()=>10},
 {id:"w11x30",name:"거인 조련사",tier:'epic',desc:"거인도 내 친구",cond:()=>(STV('w11'))>=30,text:"11×11 30번 클리어",prog:()=>STV('w11'),goal:()=>30},
 {id:"w11x100",name:"거인의 왕",tier:'legendary',desc:"큰 판이 일상",cond:()=>(STV('w11'))>=100,text:"11×11 100번 클리어",prog:()=>STV('w11'),goal:()=>100},
 {id:"time1h",name:"한 시간 순삭",tier:'common',desc:"벌써 한 시간?",cond:()=>(Math.floor(STV('time')/60))>=60,text:"퍼즐 푼 시간 합계 60분",prog:()=>Math.floor(STV('time')/60),goal:()=>60},
@@ -1808,15 +1813,19 @@ function gGenSolution(n){
 function gGenRegions(n,p){
   const reg=Array(n*n).fill(-1);
   p.forEach((c,r)=>reg[r*n+c]=r);
+  // 큰 판은 작은 구역을 섞어야 답이 빨리 하나로 좁혀져요 (없으면 20×20 한 판에 30초 넘게 걸려요)
+  const cap=Array(n).fill(n*n),sz=Array(n).fill(1);
+  if(n>16)gShuffle([...Array(n).keys()]).slice(0,Math.round(n*(n>18?.65:.5))).forEach(g=>cap[g]=2+(Math.random()*(n>18?6:5)|0));
   let left=n*n-n;
   while(left){
-    const cands=[];
+    let cands=[];
     for(let i=0;i<n*n;i++){if(reg[i]>=0)continue;const r=i/n|0,c=i%n;
       if(r>0&&reg[i-n]>=0)cands.push(i,reg[i-n]);
       if(r<n-1&&reg[i+n]>=0)cands.push(i,reg[i+n]);
       if(c>0&&reg[i-1]>=0)cands.push(i,reg[i-1]);
       if(c<n-1&&reg[i+1]>=0)cands.push(i,reg[i+1]);}
-    const k=(Math.random()*(cands.length/2)|0)*2;reg[cands[k]]=cands[k+1];left--;
+    if(n>16){const ok=[];for(let k=0;k<cands.length;k+=2)if(sz[cands[k+1]]<cap[cands[k+1]])ok.push(cands[k],cands[k+1]);if(ok.length)cands=ok}
+    const k=(Math.random()*(cands.length/2)|0)*2;reg[cands[k]]=cands[k+1];sz[cands[k+1]]++;left--;
   }
   return reg;
 }
@@ -1874,7 +1883,7 @@ function gMakeUnique(n,deadline){
     isSol.fill(0);for(let r=0;r<n;r++)isSol[r*n+sol[r]]=1;
     for(let it=0;it<800;it++){
       if(deadline&&(it&15)===15&&Date.now()>deadline)return null;
-      const alt=gFindAlt(n,reg,sol,n>=15?8000:n>=13?20000:0);
+      const alt=gFindAlt(n,reg,sol,n>16?2500:n>=15?8000:n>=13?20000:0);
       if(!alt)return{n,reg,sol};
       if(alt===-1)break;   // 너무 오래 걸리는 배치는 버리고 새로
       let moved=false;
@@ -1985,7 +1994,7 @@ function lsStep(G,st,lv){
     return 0;
   }
   if(lv===5){
-    // '만약에'는 4수(16×16은 5수) 안에 막히는 것만. 16×16은 힌트처럼 짧은 것부터 찾아 꼭 필요한 횟수만 세요
+    // '만약에'는 4수(16×16부터는 5수) 안에 막히는 것만. 16×16부터는 힌트처럼 짧은 것부터 찾아 꼭 필요한 횟수만 세요
     for(const d of n>15?[0,1,2,3,4,5]:[4])for(let i=0;i<n*n;i++){if(!st.cand[i])continue;
       const t={cand:st.cand.slice(),cat:st.cat.slice(),done:st.done.slice(),placed:st.placed};
       lsPlace(G,t,i);
@@ -2030,9 +2039,9 @@ function gradePuzzle(n,reg){
 /* ---------- graded generator ---------- */
 /* distance of a grade from the target band (0 = hit) */
 function gTargetDist(t,g){
-  const L=g.level,c4=g.counts[4],c5=g.counts[5],lo=t==='extreme'?6:t==='expert'?3:0;   // 16×16 전용: '만약에'가 lo~16번
-  if(L===6)return 99-Math.min(20,g.steps*.3);   // 4수(16×16은 5수) 안의 '만약에'로 안 풀리는 판은 내지 않아요
-  if(c5>(lo?16:8))return 50+Math.min(20,c5*.3);   // '만약에'를 8번(16×16은 16번) 넘게 되풀이해야 하는 판도요
+  const L=g.level,c4=g.counts[4],c5=g.counts[5],big=t==='calm'||t==='normal'||t==='extreme';   // 16×16부터 쓰는 난이도: 쉬움·보통·어려움
+  if(L===6)return 99-Math.min(20,g.steps*.3);   // 4수(16×16부터는 5수) 안의 '만약에'로 안 풀리는 판은 내지 않아요
+  if(c5>(big?16:8))return 50+Math.min(20,c5*.3);   // '만약에'를 8번(16×16부터는 16번) 넘게 되풀이해야 하는 판도요
   if(t==='beginner')return L<=2?0:(L-2)*10+g.score/1000;
   if(t==='intermediate')return L===3?0:L<3?(3-L)*10:(L-3)*10;
   if(t==='advanced')return L===4&&c4<6?0:L<4?(4-L)*10-g.counts[3]*0.1:(L===4?1:(L-4)*10);
@@ -2041,7 +2050,9 @@ function gTargetDist(t,g){
     if(L===5)return 3-c5;
     return (5-L)*10+3-(L===4?c4*0.5:0);
   }
-  if(lo)return L===5?Math.max(0,lo-c5):(5-L)*10+lo-(L===4?c4*0.5:0);
+  if(t==='calm')return L===3||L===4?0:L<3?3:10+c5;                           // 쉬움: '만약에' 없이
+  if(t==='normal')return L===5?Math.max(0,c5-5):(5-L)*10-(L===4?c4*0.5:0);     // 보통: 1~5번
+  if(t==='extreme')return L===5?Math.max(0,6-c5):(5-L)*10+6-(L===4?c4*0.5:0);  // 어려움: 6~16번
   /* master */
   if((L===5&&(c5>=2||c4>=1))||(L===4&&c4>=3))return 0;
   if(L===5)return 1;                     // single lookahead only: near miss
@@ -2054,19 +2065,19 @@ function gMutate(n,reg,isSol,sol,tries){
     const hs=gForeignNbrs(n,reg,i);if(!hs.length)continue;
     if(!gConnectedWithout(n,reg,reg[i],i))continue;
     const r2=reg.slice();r2[i]=hs[Math.random()*hs.length|0];
-    if(gFindAlt(n,r2,sol,n>=15?8000:n>=13?20000:0))continue;   // 다른 답이 있거나 확인이 너무 오래 걸리면 버려요
+    if(gFindAlt(n,r2,sol,n>16?2500:n>=15?8000:n>=13?20000:0))continue;   // 다른 답이 있거나 확인이 너무 오래 걸리면 버려요
     return r2;
   }
   return null;
 }
-/* target: beginner | intermediate | advanced | master | grandmaster | expert | extreme
+/* target: beginner | intermediate | advanced | master | grandmaster | calm | normal | extreme
    opts: {budgetMs (default 2500), maxBases (default 400), climb (default 40)} */
 function makeGradedPuzzle(n,target,opts){
   opts=opts||{};
   const budget=opts.budgetMs||2500,climb=opts.climb==null?40:opts.climb;
   const t0=Date.now();let best=null,bestD=1e9,bases=0;
   const isSol=new Uint8Array(n*n);
-  const lim=()=>bestD>=79?Infinity:t0+(bestD>=(n>15?3:50)?budget*2:budget),over=()=>Date.now()>lim();   // 너무 어려운 판뿐이면(16×16은 쉬운 판뿐일 때도) 더 찾고, 수 제한을 넘는 판(79~)은 절대 내지 않아요
+  const lim=()=>bestD>=79?Infinity:t0+(bestD>=(n>15?3:50)?budget*2:budget),over=()=>Date.now()>lim();   // 너무 어려운 판뿐이면(16×16부터는 맞는 판이 없을 때도) 더 찾고, 수 제한을 넘는 판(79~)은 절대 내지 않아요
   while(bases<(opts.maxBases||400)){
     const base=gMakeUnique(n,lim());bases++;if(!base&&best)break;if(!base)continue;
     // 색 번호는 채점 전에 섞어요 (답의 줄 순서가 드러나지 않게. 나중에 섞으면 채점 결과가 달라질 수 있어요)
@@ -2099,7 +2110,7 @@ var STAGE_LADDER=[
 var GRADER_FUNCS=[gShuffle,gGenSolution,gGenRegions,gFindAlt,gConnectedWithout,gForeignNbrs,gMakeUnique,
   lsBuild,lsPlace,lsCands,lsBroken,lsStep,popc,lsPropagate,logicSolve,gradePuzzle,gTargetDist,gMutate,makeGradedPuzzle];
 
-let gw=null,gwBig=null,gwId=0;const gwCb={};   // gwBig: 오래 걸리는 16×16 전용 (다른 단계가 기다리지 않게)
+let gw=null,gwId=0;const gwCb={};
 const gFallback=(n,target)=>{try{return makeGradedPuzzle(n,target,{budgetMs:600,climb:5})}catch(e){return null}};
 function gwFail(){gw=false;Object.keys(gwCb).forEach(k=>{const f=gwCb[k];delete gwCb[k];f(null)})}
 function gradedAsync(n,target){
@@ -2109,12 +2120,12 @@ function gradedAsync(n,target){
     setTimeout(()=>fin(null),big?130000:15000);   // 일꾼이 멈춰도 시간이 지나면 직접 만들어요
     try{
       if(gw===false)return fin(null);
-      let w=big?gwBig:gw;
+      let w=big?null:gw;   // 오래 걸리는 큰 판은 일꾼을 따로 써서 다른 판이 기다리지 않게
       if(!w){
         const src=GRADER_FUNCS.map(f=>f.toString()).join('\n')+'\nonmessage=e=>postMessage({id:e.data.id,p:makeGradedPuzzle(e.data.n,e.data.target,{budgetMs:e.data.n>15?30000:e.data.n>14?5000:2500})});';
         w=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
-        w.onmessage=e=>{const f=gwCb[e.data.id];delete gwCb[e.data.id];f&&f(e.data.p)};
-        w.onerror=gwFail;if(big)gwBig=w;else gw=w;
+        w.onmessage=e=>{if(big)e.target.terminate();const f=gwCb[e.data.id];delete gwCb[e.data.id];f&&f(e.data.p)};
+        w.onerror=gwFail;if(!big)gw=w;
       }
       const id=++gwId;gwCb[id]=fin;w.postMessage({id,n,target});
     }catch(e){fin(null)}
@@ -2135,15 +2146,18 @@ const STAGE_NAMES=['아기 고양이 산책','털실 굴리기','박스 속 숨�
 // 첫 클리어 아이템: 등급마다 3단계·5단계
 const FIRST_ITEMS={2:[['hint',1]],4:[['hint',1],['potion',1]],7:[['peek',1]],9:[['hint',1],['potion',1]],12:[['shield',1]],14:[['hint',2],['potion',1]],17:[['shield',1],['potion',1]],19:[['gold',1]],22:[['gold',1]],24:[['gold',2]]};
 // 마스터 등급 5단계: 14×14 ~ 16×16
-STAGE_LADDER.push(['마스터',14,'master'],['마스터',14,'grandmaster'],['마스터',15,'grandmaster'],['마스터',16,'expert'],['마스터',16,'extreme']);
+STAGE_LADDER.push(['마스터',14,'master'],['마스터',14,'grandmaster'],['마스터',15,'grandmaster'],['마스터',16,'normal'],['마스터',16,'extreme']);
 const STAGES=STAGE_LADDER.map(([tk,n,target],i)=>({i,t:TIERS.findIndex(x=>x.k===tk),no:i%5+1,n,target,name:STAGE_NAMES[i]}));
-STAGES.push({i:STAGES.length,t:4,no:0,n:16,target:'extreme',name:'끝없는 거대 퍼즐',master:1});
-const MASTER=STAGES.length-1;
+// 끝없이 도전: 크기 3가지 × 난이도 3가지. 저장된 번호가 있으니 순서를 바꾸지 말고 뒤에만 더해요 (25번 = 예전부터 있던 16×16)
+const MASTER=STAGES.length,DIFF={calm:['쉬움',"'만약에' 없이 풀려요"],normal:['보통',"'만약에' 1~5번"],extreme:['어려움',"'만약에' 6번 이상"]};
+[[16,'extreme'],[16,'calm'],[16,'normal'],[18,'calm'],[18,'normal'],[18,'extreme'],[20,'calm'],[20,'normal'],[20,'extreme']].forEach(([n,target])=>
+  STAGES.push({i:STAGES.length,t:4,no:0,n,target,name:`${{16:'거대',18:'초거대',20:'우주만 한'}[n]} 퍼즐 · ${DIFF[target][0]}`,master:1}));
+const STAGE_VIEW=[...STAGES].sort((a,b)=>a.master&&b.master?a.n-b.n||'cne'.indexOf(a.target[0])-'cne'.indexOf(b.target[0]):a.i-b.i);   // 고르는 화면에 보이는 순서
 const stgOf=i=>STAGES[i]||null;
 const stgLabel=st=>st?(st.master?`${TIERS[4].ic} 마스터 ∞`:`${TIERS[st.t].ic} ${TIERS[st.t].k} ${st.no}`):'';
 const stgFull=st=>st?`${stgLabel(st)} · ${st.name}`:'';
 const starsOf=i=>(P.sc&&P.sc[i])|0;
-const stgOpen=i=>i===0||starsOf(i-1)>0;
+const stgOpen=i=>i===0||starsOf(Math.min(i,MASTER)-1)>0;
 const clearedCount=()=>STAGES.filter(st=>!st.master&&starsOf(st.i)>0).length;
 const totalStars=()=>STAGES.reduce((a,st)=>a+(st.master?0:starsOf(st.i)),0);
 // 내 등급 = 열려 있는 가장 높은 단계의 등급
@@ -2233,7 +2247,7 @@ async function newGame(si,paid){
   S.cells=Array(n*n).fill(0);
   HL=null;$('hintbox').hidden=true;TS=null;$('tutbox').hidden=true;
   undo=[];cur=-1;build();render();save(true,!token);
-  setTimeout(()=>pregen(Math.min(si+1,MASTER)),400);
+  setTimeout(()=>pregen(si<MASTER?si+1:si),400);
 }
 function restart(){HL=null;$('hintbox').hidden=true;S.cells.fill(0);S.time=0;S.hints=0;S.pk=0;S.rv=0;S.miss=0;S.aids=0;S.ax={};S.shieldUsed=0;S.lives=maxL();S.logged=0;S.done=S.over=false;undo=[];build();render();save()}
 
@@ -2479,7 +2493,7 @@ function win(){
     stars:plain?stars:null,score:fmt(t),scoreLabel:'걸린 시간',isNew:rec&&old!=null,note:rec?(old!=null?`지난 기록보다 ${fmt(old-t)} 빨라졌어요`:`${n}×${n} 첫 기록이에요`):old!=null?`${n}×${n} 최고 기록 ${fmt(old)}`:'',
     rows:rows.map(([k,v,fx,pct])=>({k:pct?`${k} +${pct}%`:k,v:`+${v}`,hot:fx==='perfect'||fx==='first'})),coins:base,xp:xpGain,res:{lv0,lv1,up,g0:HUB?gl0:0,g1:HUB?gl1:0,gup:gUp,...plus},
     extra:[items.length?`<b style="font:400 15px Jua,sans-serif">첫 클리어 선물</b> ${items.map(([k,c],q)=>`${RNAME[k]} ${c}개${swapped[q]?` (가방이 꽉 차 코인 ${swapped[q]}개로)`:''}`).join(', ')}`:'',boxMsg,promo!=null?`<b style="font:400 17px Jua,sans-serif">${TIERS[promo].ic} ${TIERS[promo].k} 집사로 승급했어요!</b>`:''].filter(Boolean).join('<br>'),
-    next:plain?{text:ns!==st.i?`다음 단계 · ${stgOf(ns).name}`:'모은 별',now:totalStars(),max:(STAGES.length-1)*3}:null,
+    next:plain?{text:ns!==st.i?`다음 단계 · ${stgOf(ns).name}`:'모은 별',now:totalStars(),max:MASTER*3}:null,
     buttons:[{text:st&&ns!==st.i?'다음 단계':'한 판 더',main:1,keep:1,on(){if(startPuzzle(nextStage()))NYP.close()}},{text:'판 보기'},{text:'메뉴',on:showTitle}],onclose:showTitle};
   celebrate(board,[...board.querySelectorAll('.c')],n).then(()=>{shownCoins=P.coins;$('coins').textContent=shownCoins;if(!onTitle&&S===s){navGuard();NYP.end(q)}});
 }
@@ -2573,7 +2587,7 @@ function findHint(){
 function pigeonInfo(G,st,x){
   const n=G.n,regs=[];for(let g=0;g<n;g++){const u=2*n+g;if(st.done[u])continue;const cs=lsCands(G,st,u);if(cs.length)regs.push({g,cs})}
   for(const axis of [0,1]){const key=i=>axis?i%n:(i/n|0);
-    for(let m=1;m<1<<regs.length;m++){const pick=regs.filter((_,b)=>m>>b&1);if(pick.length<2||pick.length>4)continue;
+    for(let m=1;m<1<<regs.length;m++){const pc=popc(m);if(pc<2||pc>4)continue;const pick=regs.filter((_,b)=>m>>b&1);
       const lines=new Set();pick.forEach(r=>r.cs.forEach(i=>lines.add(key(i))));if(lines.size!==pick.length)continue;
       const gs=new Set(pick.map(r=>r.g));
       if(!x.some(i=>lines.has(key(i))&&!gs.has(G.reg[i])))continue;
@@ -3445,14 +3459,14 @@ const GIFT_SVG='<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="6" wi
 function renderDiff(){
   regen();$('dfish').innerHTML=`${FISH_SVG}<span>${FISH_UNLIMITED?'∞':P.fish+'/'+FISH_MAX}</span>`;
   let h='',cur=-1;
-  for(const st of STAGES){
+  for(const st of STAGE_VIEW){
     if(st.t!==cur){cur=st.t;const T=TIERS[st.t],ts=STAGES.filter(x=>x.t===st.t&&!x.master);
       h+=`<h3 class="dtier" style="--tc:${T.col}">${tierBadge(st.t)}<small>${T.nick}${st.master?'':` · ★ ${ts.reduce((a,x)=>a+starsOf(x.i),0)}/${ts.length*3}`}</small></h3>`}
     const open=stgOpen(st.i),k=starsOf(st.i),first=!st.master&&!k,it=FIRST_ITEMS[st.i]||[];
     const best=P.best&&P.best[st.n]!=null?fmt(P.best[st.n]):'-';
     const rw=first?`<span class="rlab">${GIFT_SVG}첫 클리어</span><span class="rc coin">코인 +${TIERS[st.t].base+TIERS[st.t].first}</span>${it.map(([q,c])=>`<span class="rc">${RNAME[q]} +${c}</span>`).join('')}`
-      :`<span class="rlab">${GIFT_SVG}다시 풀기</span><span class="rc coin">코인 +${TIERS[st.t].base}~</span>`;
-    h+=`<button class="drow${st.i===P.stage?' last':''}${open?'':' lock'}" data-d="${st.i}" style="--tc:${TIERS[st.t].col}" ${open?'':'aria-disabled="true"'}><span class="dno">${st.master?'∞':st.no}<small>${st.n}×${st.n}</small></span><span class="dmid"><b>${st.name}</b>${open?`<span class="dst3" aria-label="별 ${k}개">${st.master?'끝없이 도전':starTxt(k)}</span><span class="drw">${rw}</span>`:'<small class="dlock">🔒 앞 단계를 깨면 열려요</small>'}</span><span class="dbest"><small>${st.n}×${st.n} 최고</small>${best}</span></button>`;
+      :`${st.master?'':`<span class="rlab">${GIFT_SVG}다시 풀기</span>`}<span class="rc coin">코인 +${Math.max(TIERS[st.t].base,Math.round(st.n*st.n/4))}~</span>`;
+    h+=`<button class="drow${st.i===P.stage?' last':''}${open?'':' lock'}" data-d="${st.i}" style="--tc:${TIERS[st.t].col}" ${open?'':'aria-disabled="true"'}><span class="dno">${st.master?'∞':st.no}<small>${st.n}×${st.n}</small></span><span class="dmid"><b>${st.master?DIFF[st.target][0]:st.name}</b>${open?`<span class="dst3" aria-label="${st.master?DIFF[st.target][1]:`별 ${k}개`}">${st.master?DIFF[st.target][1]:starTxt(k)}</span><span class="drw">${rw}</span>`:'<small class="dlock">🔒 앞 단계를 깨면 열려요</small>'}</span><span class="dbest"><small>${st.n}×${st.n} 최고</small>${best}</span></button>`;
   }
   $('dlist').innerHTML=h;
   const me=$('dlist').querySelector('.last')||[...$('dlist').querySelectorAll('.drow:not(.lock)')].pop();
@@ -4072,10 +4086,11 @@ $('adsend').onclick=async()=>{
 
 /* ---------- 업데이트 소식 (새 소식은 맨 위에 추가하고 v를 바꿔요) ---------- */
 const NOTES=[
-  {v:'2026-12-28a',t:'🔥 냥서치 16×16이 더 어려워졌어요',items:[
-    '마스터 5단계와 <b>끝없는 거대 퍼즐</b>은 "만약 여기 고양이가 있다면?" 하고 보통 <b>6번 이상</b> 따져 봐야 하는 판을 골라요. 마스터 4단계도 조금 어려워졌어요.',
-    '16×16은 한 번에 <b>5수</b>까지만 내다보면 풀려요. 다른 단계는 그대로 4수까지예요.',
-    '어려운 판을 고르느라 처음에는 1분까지 걸릴 수 있어요. 다음 판은 노는 동안 미리 만들어 둬요.']},
+  {v:'2026-12-28b',t:'🌌 냥서치에 18×18, 20×20이 생겼어요',items:[
+    '<b>18×18</b>과 <b>20×20</b> 판이 새로 나왔어요. 마스터 5단계를 깨면 열려요.',
+    '16×16, 18×18, 20×20은 <b>쉬움 · 보통 · 어려움</b> 중에 골라서 시작해요. 어려울수록 "만약 여기 고양이가 있다면?" 하고 더 여러 번 따져 봐야 해요.',
+    '어떤 난이도든 한 번에 <b>5수</b>까지만 내다보면 풀려요.',
+    '딱 맞는 판을 고르느라 처음에는 1분까지 걸릴 수 있어요. 다음 판은 노는 동안 미리 만들어 둬요.']},
   {v:'2026-12-27a',t:'🌙 눈이 덜 피곤한 스킨이 생겼어요',items:[
     '새 보드 테마 <b>눈 편한 담요</b>는 판과 배경을 은은한 색으로 바꿔요. 오래 풀 때 써 보세요.',
     '<b>상점 → 꾸미기 → 보드 테마</b>에서 무료로 고를 수 있어요.']},
@@ -4320,10 +4335,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   813d1fa44b 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   8591503671 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='813d1fa44b',BASE='../';let last=0,skip='',bar=null;
+  const VER='8591503671',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;
